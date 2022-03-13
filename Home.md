@@ -5,6 +5,9 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 ## Informations sur le groupe
 
 * Membres du groupe
+  - Alexandre Doneux
+  - Mathieu Leclercq
+  - Kevin Keurvels
 * Lien vers le Docker Hub
 
 ## Répartition des tâches
@@ -13,10 +16,10 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
-| **Analyse**  | Toto (2*)  | Tutu (3*)  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  |
-| **Configuration**  |   |   |   |   |   |   |
-| **Documentation**  |   |   |   |   |   |   |
-| **Sécurisation**  |   |   |   |   |   |   |
+| **Analyse**        | Mathieu (2*)  | Alexandre (3*)  | Alexandre (2*) | Kevin (3*)  | Kevin (2*)  | Mathieu (3*)  |
+| **Configuration**  |   (2*)|   (2*)|   (3*)|   (3*)|   (3*)|   (2*)|
+| **Documentation**  |   (2*)|   (3*)|   (3*)|   (3*)|   (2*)|   (2*)|
+| **Sécurisation**   |   (2*)|   (3*)|   (2*)|   (3*)|   (2*)|   (3*)|
 
 
 ## Plan de travail
