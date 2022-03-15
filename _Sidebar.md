@@ -12,11 +12,11 @@
 * Documentation du service Web
 * Sécurisation du service Web
 
-# Service Interne 
-* Analyse service Interne
-* Etat des configurations du service Interne
-* Documentation du service Interne
-* Sécurisation du service Interne
+# Services Internes 
+* Analyse services internes
+* Etat des configurations du services internes
+* Documentation du services internes
+* Sécurisation du services internes
 
 # Service D
 * Analyse service D
