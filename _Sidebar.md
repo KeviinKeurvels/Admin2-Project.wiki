@@ -1,22 +1,22 @@
 * [[Schéma WoodyToys]]
 
-# Service A
-* [[Analyse service A]]
-* [[Etat des configurations du service A]]
-* [[Documentation du service A]]
-* [[Sécurisation du service A]]
+# Service DNS
+* [[Analyse service DNS]]
+* [[Etat des configurations du service DNS]]
+* [[Documentation du service DNS]]
+* [[Sécurisation du service DNS]]
 
-# Service B 
-* Analyse service B
-* Etat des configurations du service B
-* Documentation du service B
-* Sécurisation du service B
+# Service Web 
+* Analyse service Web
+* Etat des configurations du service Web
+* Documentation du service Web
+* Sécurisation du service Web
 
-# Service C 
-* Analyse service C
-* Etat des configurations du service C
-* Documentation du service C
-* Sécurisation du service C
+# Service Interne 
+* Analyse service Interne
+* Etat des configurations du service Interne
+* Documentation du service Interne
+* Sécurisation du service Interne
 
 # Service D
 * Analyse service D
