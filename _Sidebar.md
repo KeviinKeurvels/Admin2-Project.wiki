@@ -18,23 +18,17 @@
 * Documentation du services internes
 * Sécurisation du services internes
 
-# Service D
-* Analyse service D
-* Etat des configurations du service D
-* Documentation du service D
-* Sécurisation du service D
+# Service Mail
+* Analyse service Mail
+* Etat des configurations du service Mail
+* Documentation du service Mail
+* Sécurisation du service Mail
 
-# Service E
-* Analyse service E
-* Etat des configurations du service E
-* Documentation du service E
-* Sécurisation du service E
-
-# Service F
-* Analyse service F
-* Etat des configurations du service F
-* Documentation du service F
-* Sécurisation du service F
+# Service VoIP
+* Analyse service VoIP
+* Etat des configurations du service VoIP
+* Documentation du service VoIP
+* Sécurisation du service VoIP
 
 # Prototype
 
