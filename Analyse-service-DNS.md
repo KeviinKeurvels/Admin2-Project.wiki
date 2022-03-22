@@ -15,7 +15,7 @@ Nous devons mettre en place:
 
 Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
 
-"L’entreprise souhaite ne pas dépendre de fournisseurs de services extérieurs pour la réso- lution de noms." 
+"L’entreprise souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms." [1](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Bibliographie)
 
 
 # Identification et comparaison des solutions possibles
