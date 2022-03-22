@@ -2,10 +2,23 @@
 
 Traduction du CdC en besoins techniques.  
 
+Notre client, Mr Cooper, souhaiterais pour son réseau trois fonctionnalités principales:
+1. Un accès à internet pour tous les utilisateur du réseau interne.
+2. Un accès à l'intranet (services internes) pour tous les utilisateur du réseau interne.
+3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
 
-Par ex : Le client a besoin de sauvegarder 2000  photos chaque mois => il faut une solution de stockage avec backup, capable de sauvegarder 2000 photos * 5 Mo par mois.  Le client souhaite que sa solution soit valable au moins 4 ans => Il faut prévoir un stockage de minimum 500 Go, soit sur le cloud, soit en local.  
+Nous devons mettre en place:
+- Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
+
+- Un serveur responsable pour la zone du domaine woodytoys.be. Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable.
+
+
+Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
+
 
 # Identification et comparaison des solutions possibles
+
+-> Type de serveur DNS ? Type d'hébergement (NAS, Container sur un NAS, ....) ?
 
 Par ex : 
 
