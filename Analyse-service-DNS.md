@@ -20,9 +20,6 @@ Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP po
 
 # Identification et comparaison des solutions possibles
 
--> Type de serveur DNS ? Type d'hébergement (NAS, Container sur un NAS, ....) ?
-
-Par ex : 
 
 ## Descriptif des solutions possibles
 - A. BIND: authoritative + resolver + cache
@@ -43,13 +40,6 @@ Par ex :
 
 ## Comparatif (non finalisé)
 
-| Solution |Prix par an  	|Taille	|  Backup 	|   Autre	|
-|---   |---	|---	|---	|---	|
-| A     |   	|   	|   	|   	|
-| B  	|   	|   	|   	|   	|
-| C  	|   	|   	|   	|   	|
-| D  	|   	|   	|   	|   	|
-
 
 **_BIND9:_**
 >- DNSSEC 
@@ -68,7 +58,7 @@ Par ex :
 
 **_Google Cloud DNS:_**
 >- géré par Google !
->- payant
+>- payant, [prix](https://cloud.google.com/dns/pricing)
 
 **_Dnsmasq:_**
 >- DNSSEC
@@ -97,7 +87,7 @@ Par ex :
 >- gère IPv6
 >- split horizon
 >- DNS over HTTPS
->- payant
+>- payant, [prix](https://azure.microsoft.com/en-us/pricing/details/dns/)
 
 **_NSD:_**
 >- DNSSEC
@@ -168,13 +158,22 @@ Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augm
 Nous avons besoins de serveurs authoritative et resolver. Nous pensons qu'il est mieux que ces deux serveur aient le même software/ soient de même type. Cela supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
 
 DNSSEC et DNS over HTTPS permettent plus de sécurité. Leur présence est du coup un grand plus.
-Le principe de split horizon est très intéressant mais nous allons de toute manière séparer les deux SOA en un SOA interne et un SOA externe. La présence de split horizon n'est donc pas obligatoire. L'utilisation de IPv6 est attirante pour les évolutions à venir.
+Le principe de split horizon est très intéressant mais nous allons de toute manière séparer en deux le SOA en un SOA interne et un SOA externe. La présence de split horizon n'est donc pas obligatoire. L'utilisation de IPv6 est attirante pour les évolutions à venir.
 On enlève donc de notre liste:
 - djbdns: **PAS** de DNS over HTTPS, gère IPv6 et DNSSEC partiellement
 - MaraDNS: **PAS** de DNSSEC et gère partiellement IPv6
 - Posadis: **PAS** de DNSSEC
 
 Nous avons décidé d'éliminer Google cloud DNS de nos choix car payant et aussi dû au fait que beaucoup de choses sont gérés par Google. On configure le DNS par une interface visuelle facilement accessible. De ce fait une personne n'y connaissant rien peut très facilement y avoir accès et bousiller la configuration. 
+
+Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure64. Nous allons nous orienter vers une solution gratuite ce qui nous laisse le choix entre BIND9 et PowerDNS. Chacun a ses avantages et inconvénients mais nous avons décidé d'utiliser BIND9 .
+- IPv6
+- load balancing
+- DNSSEC
+- update dynamique entre les serveurs
+- split horizon
+- DNS over HTTPS
+- beaucoup de ressources en ligne
 
 
 
