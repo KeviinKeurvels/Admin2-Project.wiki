@@ -79,7 +79,7 @@ Par ex :
 >- split horizon
 >- gratuit 
 >- gère partiellement IPv6
->- **PAS** de TSIG, ni DNS over HTTS
+>- **PAS** de TSIG, ni DNS over HTTPS
 >- DNSSEC partiel
 > dbndns, un fork de djbdns, gère complètement IPv6
 
@@ -165,7 +165,21 @@ Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augm
 
 ## Choix, descriptif précis et justification de la solution
 
-Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>.  Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>.  Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client.  (etc.) 
+Nous avons besoins de serveurs authoritative et resolver. Nous pensons qu'il est mieux que ces deux serveur aient le même software/ soient de même type. Cela supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
+
+DNSSEC et DNS over HTTPS permettent plus de sécurité. Leur présence est du coup un grand plus.
+Le principe de split horizon est très intéressant mais nous allons de toute manière séparer les deux SOA en un SOA interne et un SOA externe. La présence de split horizon n'est donc pas obligatoire. L'utilisation de IPv6 est attirante pour les évolutions à venir.
+On enlève donc de notre liste:
+- djbdns: **PAS** de DNS over HTTPS, gère IPv6 et DNSSEC partiellement
+- MaraDNS: **PAS** de DNSSEC et gère partiellement IPv6
+- Posadis: **PAS** de DNSSEC
+
+Nous avons décidé d'éliminer Google cloud DNS de nos choix car payant et aussi dû au fait que beaucoup de choses sont gérés par Google. On configure le DNS par une interface visuelle facilement accessible. De ce fait une personne n'y connaissant rien peut très facilement y avoir accès et bousiller la configuration. 
+
+
+
+
+Malgré le choix que nous avons fait (que nous recommandons) pour implémenter le DNS, la décision finale reviendra au client.
 
 
 ## Eléments de configuration
