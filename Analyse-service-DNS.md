@@ -52,32 +52,116 @@ Par ex :
 
 
 **_BIND9:_**
+>- DNSSEC 
+>- TSIG
+>- gère IPv6
+>- split horizon
+>- DNS over HTTPS
+>- gratuit
 
 **_PowerDNS:_**
+>- DNSSEC
+>- TSIG
+>- gère IPv6
+>- DNS over HTTPS
+>- gratuit
 
 **_Google Cloud DNS:_**
+>- géré par Google !
+>- payant
 
 **_Dnsmasq:_**
+>- DNSSEC
+>- gère IPv6
+>- gratuit
 
 **_djbdns:_**
+>- split horizon
+>- gratuit 
+>- gère partiellement IPv6
+>- **PAS** de TSIG, ni DNS over HTTS
+>- DNSSEC partiel
+> dbndns, un fork de djbdns, gère complètement IPv6
 
 **_KnotDNS:_**
+>- DNSSEC
+>- TSIG
+>- gère IPv6
+>- split horizon
+>- **PAS** de DNS over HTTPS
+>- gratuit
 
 **_Microsoft DNS:_**
+>- DNSSEC
+>- TSIG
+>- gère IPv6
+>- split horizon
+>- DNS over HTTPS
+>- payant
 
 **_NSD:_**
+>- DNSSEC
+>- TSIG
+>- gère IPv6
+>- **PAS** de split horizon, ni DNS over HTTPS
+>- gratuit
 
 **_pdnsd:_**
+>- gère IPv6
+>- TSIG partiel
+>- **PAS** de DNSSEC
+>- split horizon partiel
+>- gratuit
 
 **_MaraDNS:_**
+>- IPv6 partiel
+>- **PAS** de DNSSEC, TSIG et split horizon
+>- gratuit
 
 **_Posadis:_**
+>- gère IPv6
+>- **PAS** de DNSSEC, TSIG et split horizon
+>- gratuit
 
 **_Secure64 DNS:_**
+>- DNSSEC
+>- TSIG pour Authority mais **PAS** pour Cache
+>- IPv6
+>- split horizon
+>- payant
 
 **_Unbound:_**
+>- DNSSEC
+>- IPv6
+>- split horizon
+>- DNS over HTTPS
+>- **PAS** de TSIG
 
 **_YADIFA:_**
+>- DNSSEC
+>- IPv6
+>- TSIG
+>- **PAS** de split horizon, ni DNS over HTTPS
+
+**<ins>DNSSEC:</ins>**
+
+Protocol de sécurité pour le DNS. Sécurise le canal de communication et les données de bout en bout. "DNSSEC signe cryptographiquement les enregistrements DNS et met cette signature dans le DNS."
+
+**<ins>TSIG:</ins>**
+
+"Utilisé par le DNS pour fournir une forme d'authentification pour les mises à jour dynamique des DB DNS." Il y a un hachage unidirectionnel.
+
+**<ins>split horizon:</ins>**
+
+Séparation physique ou logique des informations de DNS interne et DNS externe. On aura une paire d'adresses et en fonction de si la requête DNS vient de l'intranet ou de l'internet on répondra en donnant l'adresse IP privée ou publique. Similaire au principe d'utilisation d'un SOA interne et un SOA externe.
+
+Ajoute de la sécurité et de la confidentialité.
+- On sépare les informations privées et publiques
+- Avec une adresse privée, une machine dans l'intranet ne doit pas passer par un routeur pour en rejoindre une autre qui se trouve dans ce même l'intranet. -> limite le transfert d'informations pouvant être utilisé par quelqu'un de mal intentionné.
+
+**<ins>DNS over HTTPS:</ins>**
+
+Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augmente la sécurité et la confidentialité (empêché le ["man-in-the-middle"](https://fr.wikipedia.org/wiki/Attaque_de_l%27homme_du_milieu)), ainsi que les performances.
 
 ## Choix, descriptif précis et justification de la solution
 
