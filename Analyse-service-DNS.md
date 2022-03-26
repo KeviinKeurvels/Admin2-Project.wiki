@@ -25,10 +25,20 @@ Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP po
 Par ex : 
 
 ## Descriptif des solutions possibles
-- A. Solution Google Cloud : 2To pour 100 euros / an
-- B. Solution Cloud X : x To pour xx euros/an
-- C. Disque dur 1To + système backup : x euros
-- D. NAS de 1To : x euros 
+- A. BIND: authoritative + resolver + cache
+- B. PowerDNS: authoritative + resolver + cache
+- C. Google cloud DNS : DNS externe géré par Google
+- D. Dnsmasq: serveur de cache DNS 
+- E. djbdns: plusieurs types de serveurs différents (revolver+cache, Authoritative, blacklist, ...)
+- F. KnotDNS: authoritative
+- G. Microsoft DNS: authoritative + resolver + cache
+- H. NSD: authoritative
+- I. pdnsd: principalement utilisé pour le cache.
+- J. MaraDNS: authoritative + resolver + caching
+- K. Posadis: authoritative + resolver + caching
+- L. Secure64: Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (resolver + caching)
+- M. Unbound:  resolver + caching
+- N. Yadifa: authoritative
 
 
 ## Comparatif (non finalisé)
@@ -40,6 +50,34 @@ Par ex :
 | C  	|   	|   	|   	|   	|
 | D  	|   	|   	|   	|   	|
 
+
+**_BIND9:_**
+
+**_PowerDNS:_**
+
+**_Google Cloud DNS:_**
+
+**_Dnsmasq:_**
+
+**_djbdns:_**
+
+**_KnotDNS:_**
+
+**_Microsoft DNS:_**
+
+**_NSD:_**
+
+**_pdnsd:_**
+
+**_MaraDNS:_**
+
+**_Posadis:_**
+
+**_Secure64 DNS:_**
+
+**_Unbound:_**
+
+**_YADIFA:_**
 
 ## Choix, descriptif précis et justification de la solution
 
