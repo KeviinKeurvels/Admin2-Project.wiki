@@ -10,7 +10,9 @@ Notre client, Mr Cooper, souhaiterais pour son réseau trois fonctionnalités pr
 Nous devons mettre en place:
 - Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
 
-- Un serveur responsable pour la zone du domaine woodytoys.be. Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable.
+- Un serveur responsable pour la zone du domaine woodytoys.be (SOA privé). Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable pour des sous-domaines.
+
+- Un serveur responsable de la zone qui réponds aux requêtes venant de l'extérieur (SOA publique).
 
 
 Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
@@ -38,8 +40,7 @@ Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP po
 - N. Yadifa: authoritative
 
 
-## Comparatif (non finalisé)
-
+## Comparatif 
 
 **_BIND9:_**
 >- DNSSEC 
@@ -155,6 +156,8 @@ Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augm
 
 ## Choix, descriptif précis et justification de la solution
 
+>### BIND9
+
 Nous avons besoins de serveurs authoritative et resolver. Nous pensons qu'il est mieux que ces deux serveur aient le même software/ soient de même type. Cela supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
 
 DNSSEC et DNS over HTTPS permettent plus de sécurité. Leur présence est du coup un grand plus.
@@ -181,13 +184,13 @@ Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure6
 Malgré le choix que nous avons fait (que nous recommandons) pour implémenter le DNS, la décision finale reviendra au client.
 
 
-## Eléments de configuration
+## Eléments de configuration (à compléter)
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
 
-- [x] Installer les disques durs dans les slots prévus. 
-- [x] Connecter le NAS au réseau local et le démarrer.  Y accéder depuis le navigateur d'un autre poste via l'adresse xx.xx.xx.xx, et suivre la procédure d'installation. 
-- [ ] Sur le PC du client, installer le logiciel ZZZZ pour permettre l'intégration du NAS à l'explorateur de fichiers
+- [x]  
+- [x]  
+- [ ] 
 - [ ] ... 
 - [ ] ... 
 
