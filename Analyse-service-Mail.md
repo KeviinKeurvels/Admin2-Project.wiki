@@ -3,9 +3,9 @@
 Traduction du CdC en besoins techniques.  
 
 Notre client, Mr Cooper, souhaiterait:
-* que chacun de ses employés aient une adresses email au format **nom.prenom@woodytoys.be**
+* que chacun de ses employés ait une adresse email au format **nom.prenom@woodytoys.be**
 * avoir deux adresses mails fixes: **contact@woodytoys.be** redirigée vers la secrétaire et **b2b@woodytoys.be** redirigée vers les commerciaux
-*  que ses employés puissent consulter leurs mail via un client mail classique de type lourd et à distance.
+*  que ses employés puissent consulter leurs mails via un client mail classique de type lourd et à distance.
 
 Nous devons mettre en place:
 1. un système d'envoi de mails à distance
@@ -32,7 +32,7 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 
 **_Légende_**
 * **MUA: logiciel client en console interne**
-* **MAA: logiciel client permettant l'accés aux mails à distances**
+* **MAA: logiciel client permettant l'accès aux mails à distance**
 * **MRA: logiciel client permettant la consultation de mails à distance**
 * **MTA: connexion entre 2 MUAs**
 * **MSA: authentification d'un client**
