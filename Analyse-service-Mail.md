@@ -8,29 +8,25 @@ Notre client, Mr Cooper, souhaiterait:
 *  que ses employés puissent consulter leurs mail via un client mail classique de type lourd.
 
 Nous devons mettre en place:
-- Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
+1. un système d'envoi de mails
+2. un système de lecture de mails
+3. un système de stockage de mails (mailbox)
+4. chiffrer l'envoi et la lecture de mails
 
-- Un serveur responsable pour la zone du domaine woodytoys.be (SOA privé). Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable pour des sous-domaines.
 
-- Un serveur responsable de la zone qui réponds aux requêtes venant de l'extérieur (SOA publique).
-
-
-Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
-
-"L’entreprise souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms." [1](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Bibliographie)
-
+Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAssassin** pour ne pas réduire la possibilité d'avoir un afflux de spams dans le réseau.
 
 # Identification et comparaison des solutions possibles
 
 
 ## Descriptif des solutions possibles
-- A. BIND: authoritative + resolver + cache
-- B. PowerDNS: authoritative + resolver + cache
-- C. Google cloud DNS : DNS externe géré par Google
-- D. Dnsmasq: serveur de cache DNS 
-- E. djbdns: plusieurs types de serveurs différents (revolver+cache, Authoritative, blacklist, ...)
-- F. KnotDNS: authoritative
-- G. Microsoft DNS: authoritative + resolver + cache
+- A. mail: MUA qui peut envoyer des mails mais ne peut pas en récupérer (indisponibilité de faire de l'IMAP ou du POP)
+- B. mutt: MUA qui peut envoyer des mails et peut en récupérer facilement
+- C. Alpine: MUA écrit par l'Université de Washington qui est basé sur Pine et qui est libre.
+- D. Fetchmail : c'est un logiciel libre (MRA) que l'on retrouve sur beaucoup de systèmes d'exploitation de type UNIX.
+- E. Postfix: pour faire la partie MTA (connexion entre 2 clients) et la partie MSA (pour tout ce qui est authentification)
+- F. Dovecot: serveur POP et IMAP (MAA) permettant aussi de faire du MDA (stockage de mail)
+- G. procmail: MDA permettant de filtrer les courriels entrants (filtrer les spams, expéditeurs) 
 - H. NSD: authoritative
 - I. pdnsd: principalement utilisé pour le cache.
 - J. MaraDNS: authoritative + resolver + caching
@@ -39,6 +35,9 @@ Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP po
 - M. Unbound:  resolver + caching
 - N. Yadifa: authoritative
 
+* **MUA: logiciel client**
+* **MUA: logiciel client**
+* **MUA: logiciel client**
 
 ## Comparatif 
 
