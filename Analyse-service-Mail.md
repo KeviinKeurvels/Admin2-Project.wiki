@@ -20,7 +20,7 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 
 
 ## Descriptif des solutions possibles
-- A. mail: MUA qui peut envoyer des mails mais ne peut pas en récupérer (indisponibilité de faire de l'IMAP ou du POP)
+- A. mail: MUA qui peut envoyer des mails mais ne peut pas en récupérer
 - B. mutt: MUA qui peut envoyer des mails et peut en récupérer facilement
 - C. Alpine: MUA écrit par l'Université de Washington qui est basé sur Pine et qui est libre.
 - D. Fetchmail :  MRA que l'on retrouve sur beaucoup de systèmes d'exploitation de type UNIX.
@@ -70,7 +70,7 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 
 **_Dovecot:_**
 >- fait des requêtes POP ou IMAP
->- gère IPv6, SSl et TLS
+>- gère IPv6, SSL et TLS
 >- peut aussi stocker des mails
 >- gratuit 
 
@@ -102,32 +102,28 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 
 ## Choix, descriptif précis et justification de la solution
 
->### BIND9
+### mutt comme MUA
 
-Nous avons besoins de serveurs authoritative et resolver. Nous pensons qu'il est mieux que ces deux serveur aient le même software/ soient de même type. Cela supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
+Nous avons choisi mutt comme MUA car celui-ci permet d'envoyer et de lire ses mails facilement et rapidement. Il est aussi facile à administrer.
+Nous n'avons pas pris comme MUA:
+* mail car il ne peut récupérer les mails
+* Alpine car plus compliqué à mettre en place pour un résultat qui, dans le cas de cette société, sera équivalent
+* Fetchmail car il ne peut pas envoyer de mails
+* Roundcube car le client ne voulait pas de Webmail
 
-DNSSEC et DNS over HTTPS permettent plus de sécurité. Leur présence est du coup un grand plus.
-Le principe de split horizon est très intéressant mais nous allons de toute manière séparer en deux le SOA en un SOA interne et un SOA externe. La présence de split horizon n'est donc pas obligatoire. L'utilisation de IPv6 est attirante pour les évolutions à venir.
-On enlève donc de notre liste:
-- djbdns: **PAS** de DNS over HTTPS, gère IPv6 et DNSSEC partiellement
-- MaraDNS: **PAS** de DNSSEC et gère partiellement IPv6
-- Posadis: **PAS** de DNSSEC
+### Dovecot comme MDA et MAA
 
-Nous avons décidé d'éliminer Google cloud DNS de nos choix car payant et aussi dû au fait que beaucoup de choses sont gérés par Google. On configure le DNS par une interface visuelle facilement accessible. De ce fait une personne n'y connaissant rien peut très facilement y avoir accès et bousiller la configuration. 
+Nous avons choisi dovecot comme MDA et MAA car c'est un protocole pour lire ses mails et qu'il gère IPv6, SSL et TLS.
+Nous n'avons pas pris comme MDA:
+* procmail car, même si il permet facilement de filtrer des mails, il n'est plus mis à jour depuis près de 21 ans et cela peut poser des problèmes plus tard avec d'autres protocoles car il est trop obsolète.
 
-Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure64. Nous allons nous orienter vers une solution gratuite ce qui nous laisse le choix entre BIND9 et PowerDNS. Chacun a ses avantages et inconvénients mais nous avons décidé d'utiliser BIND9 .
-- IPv6
-- load balancing
-- DNSSEC
-- update dynamique entre les serveurs
-- split horizon
-- DNS over HTTPS
-- beaucoup de ressources en ligne
+### Postfix comme MTA et MSA
 
+Nous avons choisi postfix comme MTA et MSA car c'est un protocole très utilisé pour envoyer ses mails et qu'il gère IPv6.
+Nous n'avons pas pris comme MTA:
+* Sendmail car postfix est la même chose mais en plus sécurisé, rapide et en plus facile à administrer
 
 
-
-Malgré le choix que nous avons fait (que nous recommandons) pour implémenter le DNS, la décision finale reviendra au client.
 
 
 ## Eléments de configuration (à compléter)
