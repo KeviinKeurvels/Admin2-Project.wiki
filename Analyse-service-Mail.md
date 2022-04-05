@@ -5,11 +5,11 @@ Traduction du CdC en besoins techniques.
 Notre client, Mr Cooper, souhaiterait:
 * que chacun de ses employés aient une adresses email au format **nom.prenom@woodytoys.be**
 * avoir deux adresses mails fixes: **contact@woodytoys.be** redirigée vers la secrétaire et **b2b@woodytoys.be** redirigée vers les commerciaux
-*  que ses employés puissent consulter leurs mail via un client mail classique de type lourd.
+*  que ses employés puissent consulter leurs mail via un client mail classique de type lourd et à distance.
 
 Nous devons mettre en place:
-1. un système d'envoi de mails
-2. un système de lecture de mails
+1. un système d'envoi de mails à distance
+2. un système de lecture de mails à distance
 3. un système de stockage de mails (mailbox)
 4. chiffrer l'envoi et la lecture de mails
 
@@ -23,21 +23,20 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 - A. mail: MUA qui peut envoyer des mails mais ne peut pas en récupérer (indisponibilité de faire de l'IMAP ou du POP)
 - B. mutt: MUA qui peut envoyer des mails et peut en récupérer facilement
 - C. Alpine: MUA écrit par l'Université de Washington qui est basé sur Pine et qui est libre.
-- D. Fetchmail : c'est un logiciel libre (MRA) que l'on retrouve sur beaucoup de systèmes d'exploitation de type UNIX.
-- E. Postfix: pour faire la partie MTA (connexion entre 2 clients) et la partie MSA (pour tout ce qui est authentification)
-- F. Dovecot: serveur POP et IMAP (MAA) permettant aussi de faire du MDA (stockage de mail)
-- G. procmail: MDA permettant de filtrer les courriels entrants (filtrer les spams, expéditeurs) 
-- H. NSD: authoritative
-- I. pdnsd: principalement utilisé pour le cache.
-- J. MaraDNS: authoritative + resolver + caching
-- K. Posadis: authoritative + resolver + caching
-- L. Secure64: Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (resolver + caching)
-- M. Unbound:  resolver + caching
-- N. Yadifa: authoritative
+- D. Fetchmail :  MRA que l'on retrouve sur beaucoup de systèmes d'exploitation de type UNIX.
+- E. Dovecot: serveur POP et IMAP (MAA) permettant aussi de faire du MDA 
+- F. procmail: MDA permettant de filtrer les courriels entrants (filtrer les spams, expéditeurs) 
+- G. Sendmail: MTA descendant du logiciel ARPANET Delivermail et par défaut sur les systèmes Unix
+- H. Postfix: MTA comme une alternative plus rapide, plus facile à administrer et plus sécurisée que l'historique Sendmail.
+- I. Roundcube: Webmail écrit en PHP et Javascript
 
-* **MUA: logiciel client**
-* **MUA: logiciel client**
-* **MUA: logiciel client**
+* **MUA: logiciel client en console interne**
+* **MAA: logiciel client permettant l'accés aux mails à distances**
+* **MRA: logiciel client permettant la consultation de mails à distance**
+* **MTA: connexion entre 2 MUAs**
+* **MSA: authentification d'un client**
+* **MDA: stockage de mails**
+
 
 ## Comparatif 
 
