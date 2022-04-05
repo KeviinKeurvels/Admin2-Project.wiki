@@ -113,7 +113,7 @@ Nous n'avons pas pris comme MUA:
 
 ### Dovecot comme MDA et MAA
 
-Nous avons choisi dovecot comme MDA et MAA car c'est un protocole pour lire ses mails et qu'il gère IPv6, SSL et TLS.
+Nous avons choisi Dovecot comme MDA et MAA car c'est un protocole pour lire ses mails et qu'il gère IPv6, SSL et TLS.
 Nous n'avons pas pris comme MDA:
 * procmail car, même si il permet facilement de filtrer des mails, il n'est plus mis à jour depuis près de 21 ans et cela peut poser des problèmes plus tard avec d'autres protocoles car il est trop obsolète.
 
@@ -121,7 +121,7 @@ Nous n'avons pas pris comme MDA:
 
 Nous avons choisi postfix comme MTA et MSA car c'est un protocole très utilisé pour envoyer ses mails et qu'il gère IPv6.
 Nous n'avons pas pris comme MTA:
-* Sendmail car postfix est la même chose mais en plus sécurisé, rapide et en plus facile à administrer
+* Sendmail car Postfix est la même chose mais en plus sécurisé, rapide et en plus facile à administrer
 
 
 
@@ -130,9 +130,9 @@ Nous n'avons pas pris comme MTA:
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
 
-- [x]  
-- [x]  
-- [ ] 
-- [ ] ... 
-- [ ] ... 
+- [ ] Installer mutt, postfix et dovecot  
+- [ ] Créer des comptes pour les différents utilisateurs (y compris les adresses fixes)
+- [ ] Sécuriser les envois et les rédactions de mails avec TLS (si possible, y ajouter du S/MIME pour le chiffrement de bout en bout)
+- [ ] Installer des méthodes anti-spams tels que SPF, DKIM, le reverse DNS ou le DMARC
+- [ ] Tester la connectivité à distance
 
