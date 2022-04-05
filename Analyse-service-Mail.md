@@ -30,6 +30,7 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 - H. Postfix: MTA comme une alternative plus rapide, plus facile à administrer et plus sécurisée que l'historique Sendmail.
 - I. Roundcube: Webmail écrit en PHP et Javascript
 
+**_Légende_**
 * **MUA: logiciel client en console interne**
 * **MAA: logiciel client permettant l'accés aux mails à distances**
 * **MRA: logiciel client permettant la consultation de mails à distance**
@@ -40,117 +41,64 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 
 ## Comparatif 
 
-**_BIND9:_**
->- DNSSEC 
->- TSIG
->- gère IPv6
->- split horizon
->- DNS over HTTPS
+**_mail:_**
+>- fonctionne avec du SMTP
+>- indisponibilité de faire de l'IMAP
+>- indisponibilité de faire du POP
+>- mode console uniquement
 >- gratuit
 
-**_PowerDNS:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- DNS over HTTPS
+**_mutt:_**
+>- fonctionne avec du SMTP
+>- fonctionne avec de l'IMAP et/ou du POP
+>- facile à mettre en place et à utiliser
+>- mode console uniquement
 >- gratuit
 
-**_Google Cloud DNS:_**
->- géré par Google !
->- payant, [prix](https://cloud.google.com/dns/pricing)
+**_Alpine:_**
+>- fonctionne avec du SMTP
+>- fonctionne avec de l'IMAP et/ou du POP
+>- mode console uniquement
+>- très puissant
+>- gratuit
 
-**_Dnsmasq:_**
->- DNSSEC
+**_Fetchmail:_**
+>- fonctionne avec de l'IMAP et/ou du POP
+>- ne fonctionne pas avec du SMTP
 >- gère IPv6
 >- gratuit
 
-**_djbdns:_**
->- split horizon
+**_Dovecot:_**
+>- fait des requêtes POP ou IMAP
+>- gère IPv6, SSl et TLS
+>- peut aussi stocker des mails
 >- gratuit 
->- gère partiellement IPv6
->- **PAS** de TSIG, ni DNS over HTTPS
->- DNSSEC partiel
-> dbndns, un fork de djbdns, gère complètement IPv6
 
-**_KnotDNS:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- split horizon
->- **PAS** de DNS over HTTPS
+**_procmail:_**
+>- distributeur de mails
+>- filtrage pour éliminer le spam
+>- plus de mise à jour depuis 2001
 >- gratuit
 
-**_Microsoft DNS:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- split horizon
->- DNS over HTTPS
->- payant, [prix](https://azure.microsoft.com/en-us/pricing/details/dns/)
-
-**_NSD:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- **PAS** de split horizon, ni DNS over HTTPS
+**_Sendmail:_**
+>- fait des requêtes SMTP
+>- mis par défaut sur les systèmes Unix
+>- pas trop sécurisé
 >- gratuit
 
-**_pdnsd:_**
->- gère IPv6
->- TSIG partiel
->- **PAS** de DNSSEC
->- split horizon partiel
+**_Postfix:_**
+>- fait des requêtes SMTP
+>- beaucoup plus sécurisé que Sendmail
+>- plus rapide que Sendmail
+>- plus facile à administrer que Sendmail
+>- prend en charge IPv6
 >- gratuit
 
-**_MaraDNS:_**
->- IPv6 partiel
->- **PAS** de DNSSEC, TSIG et split horizon
+**_Roundcube:_**
+>- Webmail
+>- fait des requêtes IMAP uniquement
+>- écrit en PHP et en Javascript
 >- gratuit
-
-**_Posadis:_**
->- gère IPv6
->- **PAS** de DNSSEC, TSIG et split horizon
->- gratuit
-
-**_Secure64 DNS:_**
->- DNSSEC
->- TSIG pour Authority mais **PAS** pour Cache
->- IPv6
->- split horizon
->- payant
-
-**_Unbound:_**
->- DNSSEC
->- IPv6
->- split horizon
->- DNS over HTTPS
->- **PAS** de TSIG
-
-**_YADIFA:_**
->- DNSSEC
->- IPv6
->- TSIG
->- **PAS** de split horizon, ni DNS over HTTPS
-
-**<ins>DNSSEC:</ins>**
-
-Protocol de sécurité pour le DNS. Sécurise le canal de communication et les données de bout en bout. "DNSSEC signe cryptographiquement les enregistrements DNS et met cette signature dans le DNS."
-
-**<ins>TSIG:</ins>**
-
-"Utilisé par le DNS pour fournir une forme d'authentification pour les mises à jour dynamique des DB DNS." Il y a un hachage unidirectionnel.
-
-**<ins>split horizon:</ins>**
-
-Séparation physique ou logique des informations de DNS interne et DNS externe. On aura une paire d'adresses et en fonction de si la requête DNS vient de l'intranet ou de l'internet on répondra en donnant l'adresse IP privée ou publique. Similaire au principe d'utilisation d'un SOA interne et un SOA externe.
-
-Ajoute de la sécurité et de la confidentialité.
-- On sépare les informations privées et publiques
-- Avec une adresse privée, une machine dans l'intranet ne doit pas passer par un routeur pour en rejoindre une autre qui se trouve dans ce même l'intranet. -> limite le transfert d'informations pouvant être utilisé par quelqu'un de mal intentionné.
-
-**<ins>DNS over HTTPS:</ins>**
-
-Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augmente la sécurité et la confidentialité (empêché le ["man-in-the-middle"](https://fr.wikipedia.org/wiki/Attaque_de_l%27homme_du_milieu)), ainsi que les performances.
 
 ## Choix, descriptif précis et justification de la solution
 
