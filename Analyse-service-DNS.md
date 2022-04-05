@@ -2,9 +2,9 @@
 
 Traduction du CdC en besoins techniques.  
 
-Notre client, Mr Cooper, souhaiterais pour son réseau trois fonctionnalités principales:
-1. Un accès à internet pour tous les utilisateur du réseau interne.
-2. Un accès à l'intranet (services internes) pour tous les utilisateur du réseau interne.
+Notre client, Mr Cooper, souhaiterait pour son réseau trois fonctionnalités principales:
+1. Un accès à internet pour tous les utilisateur sdu réseau interne.
+2. Un accès à l'intranet (services internes) pour tous les utilisateurs du réseau interne.
 3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
 
 Nous devons mettre en place:
@@ -12,7 +12,7 @@ Nous devons mettre en place:
 
 - Un serveur responsable pour la zone du domaine woodytoys.be (SOA privé). Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable pour des sous-domaines.
 
-- Un serveur responsable de la zone qui réponds aux requêtes venant de l'extérieur (SOA publique).
+- Un serveur responsable de la zone qui répond aux requêtes venant de l'extérieur (SOA publique).
 
 
 Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
@@ -136,7 +136,7 @@ Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP po
 
 **<ins>DNSSEC:</ins>**
 
-Protocol de sécurité pour le DNS. Sécurise le canal de communication et les données de bout en bout. "DNSSEC signe cryptographiquement les enregistrements DNS et met cette signature dans le DNS."
+Protocole de sécurité pour le DNS. Sécurise le canal de communication et les données de bout en bout. "DNSSEC signe cryptographiquement les enregistrements DNS et met cette signature dans le DNS."
 
 **<ins>TSIG:</ins>**
 
@@ -148,7 +148,7 @@ Séparation physique ou logique des informations de DNS interne et DNS externe. 
 
 Ajoute de la sécurité et de la confidentialité.
 - On sépare les informations privées et publiques
-- Avec une adresse privée, une machine dans l'intranet ne doit pas passer par un routeur pour en rejoindre une autre qui se trouve dans ce même l'intranet. -> limite le transfert d'informations pouvant être utilisé par quelqu'un de mal intentionné.
+- Avec une adresse privée, une machine dans l'intranet ne doit pas passer par un routeur pour en rejoindre une autre qui se trouve dans ce même intranet. -> limite le transfert d'informations pouvant être utilisé par quelqu'un de mal intentionné.
 
 **<ins>DNS over HTTPS:</ins>**
 
@@ -158,7 +158,7 @@ Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augm
 
 >### BIND9
 
-Nous avons besoins de serveurs authoritative et resolver. Nous pensons qu'il est mieux que ces deux serveur aient le même software/ soient de même type. Cela supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
+Nous avons besoin de serveurs authoritative et resolver. Nous pensons qu'il est mieux que ces deux serveurs aient le même software/ soient de même type. Cela supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
 
 DNSSEC et DNS over HTTPS permettent plus de sécurité. Leur présence est du coup un grand plus.
 Le principe de split horizon est très intéressant mais nous allons de toute manière séparer en deux le SOA en un SOA interne et un SOA externe. La présence de split horizon n'est donc pas obligatoire. L'utilisation de IPv6 est attirante pour les évolutions à venir.
@@ -167,7 +167,7 @@ On enlève donc de notre liste:
 - MaraDNS: **PAS** de DNSSEC et gère partiellement IPv6
 - Posadis: **PAS** de DNSSEC
 
-Nous avons décidé d'éliminer Google cloud DNS de nos choix car payant et aussi dû au fait que beaucoup de choses sont gérés par Google. On configure le DNS par une interface visuelle facilement accessible. De ce fait une personne n'y connaissant rien peut très facilement y avoir accès et bousiller la configuration. 
+Nous avons décidé d'éliminer Google cloud DNS de nos choix car payant et aussi dû au fait que beaucoup de choses sont gérées par Google. On configure le DNS par une interface visuelle facilement accessible. De ce fait une personne n'y connaissant rien peut très facilement y avoir accès et bousiller la configuration. 
 
 Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure64. Nous allons nous orienter vers une solution gratuite ce qui nous laisse le choix entre BIND9 et PowerDNS. Chacun a ses avantages et inconvénients mais nous avons décidé d'utiliser BIND9 .
 - IPv6
