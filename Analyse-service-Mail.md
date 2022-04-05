@@ -2,10 +2,10 @@
 
 Traduction du CdC en besoins techniques.  
 
-Notre client, Mr Cooper, souhaiterais pour son réseau trois fonctionnalités principales:
-1. Un accès à internet pour tous les utilisateur du réseau interne.
-2. Un accès à l'intranet (services internes) pour tous les utilisateur du réseau interne.
-3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
+Notre client, Mr Cooper, souhaiterait:
+* que chacun de ses employés aient une adresses email au format **nom.prenom@woodytoys.be**
+* avoir deux adresses mails fixes: **contact@woodytoys.be** redirigée vers la secrétaire et **b2b@woodytoys.be** redirigée vers les commerciaux
+*  que ses employés puissent consulter leurs mail via un client mail classique de type lourd.
 
 Nous devons mettre en place:
 - Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
