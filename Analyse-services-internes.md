@@ -4,7 +4,7 @@ Traduction du CdC en besoins techniques.
 
 Notre client, Mr Cooper, souhaiterait pour son réseau interne :
 * Que chaque poste de travail des employés puisse accéder à Internet et aux réseaux internes et externes via une adresse IP adéquate
-* Ne pas dépendre de fournisseurs extérieurs pour la résolutions des noms
+* Ne pas dépendre de fournisseurs extérieurs pour la résolution des noms
 * Un contrôle du trafic web par les employés
 
 Nous devons mettre en place:
