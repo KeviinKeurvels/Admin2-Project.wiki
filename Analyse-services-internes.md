@@ -2,10 +2,10 @@
 
 Traduction du CdC en besoins techniques.  
 
-Notre client, Mr Cooper, souhaiterait pour son réseau trois fonctionnalités principales:
-1. Un accès à internet pour tous les utilisateur sdu réseau interne.
-2. Un accès à l'intranet (services internes) pour tous les utilisateurs du réseau interne.
-3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
+Notre client, Mr Cooper, souhaiterait pour son réseau interne :
+* Que chaque poste de travail des employés puisse accéder à Internet et aux réseaux internes et externes via une adresse IP adéquate
+* Ne pas dépendre de fournisseurs extérieurs pour la résolutions des noms
+* Un contrôle du trafic web par les employés
 
 Nous devons mettre en place:
 - Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
