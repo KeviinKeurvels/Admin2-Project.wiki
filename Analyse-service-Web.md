@@ -2,42 +2,24 @@
 
 Traduction du CdC en besoins techniques.  
 
-Notre client, Mr Cooper, souhaiterais pour son réseau trois fonctionnalités principales:
-1. Un accès à internet pour tous les utilisateur du réseau interne.
-2. Un accès à l'intranet (services internes) pour tous les utilisateur du réseau interne.
-3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
+Notre client, Mr Cooper, souhaiterais pour son site web:
+* Un site vitrine présentant tous les produits (www.woodytoys.be)
+* Un site de vente en ligne B2B réservé aux revendeurs (b2b.woodytoys.be)
 
 Nous devons mettre en place:
-- Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
-
-- Un serveur responsable pour la zone du domaine woodytoys.be (SOA privé). Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable pour des sous-domaines.
-
-- Un serveur responsable de la zone qui réponds aux requêtes venant de l'extérieur (SOA publique).
-
-
-Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
-
-"L’entreprise souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms." [1](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Bibliographie)
-
+- Un server contenant tous les fichiers des sites.
 
 # Identification et comparaison des solutions possibles
 
 
 ## Descriptif des solutions possibles
-- A. BIND: authoritative + resolver + cache
-- B. PowerDNS: authoritative + resolver + cache
-- C. Google cloud DNS : DNS externe géré par Google
-- D. Dnsmasq: serveur de cache DNS 
-- E. djbdns: plusieurs types de serveurs différents (revolver+cache, Authoritative, blacklist, ...)
-- F. KnotDNS: authoritative
-- G. Microsoft DNS: authoritative + resolver + cache
-- H. NSD: authoritative
-- I. pdnsd: principalement utilisé pour le cache.
-- J. MaraDNS: authoritative + resolver + caching
-- K. Posadis: authoritative + resolver + caching
-- L. Secure64: Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (resolver + caching)
-- M. Unbound:  resolver + caching
-- N. Yadifa: authoritative
+- A. Apache – 
+- B. Nginx – 
+- C. Cloudflare Server – 
+- D. Microsoft-IIS – 
+- E. LiteSpeed – 
+- F. Google Servers - 
+- G. OpenResty - 
 
 
 ## Comparatif 
