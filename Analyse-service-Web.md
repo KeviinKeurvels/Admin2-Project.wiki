@@ -29,6 +29,7 @@ Nous devons mettre en place:
 >- MultiProcessing Module
 >- Asynchrone
 >- Gratuit
+>- Axé requêtes
 
 **_Nginx:_**
 >- Mises à jour fréquentes
@@ -36,6 +37,7 @@ Nous devons mettre en place:
 >- MultiProcessing Module
 >- Asynchrone
 >- Gratuit
+>- Axé Thread
 
 **_Lighttpd:_**
 >- Asynchrone
