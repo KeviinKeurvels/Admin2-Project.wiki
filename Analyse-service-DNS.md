@@ -188,9 +188,12 @@ Malgré le choix que nous avons fait (que nous recommandons) pour implémenter l
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
 
-- [x]  
-- [x]  
-- [ ] 
-- [ ] ... 
-- [ ] ... 
+- [ ] Créer trois containers docker bind9.
+- [ ] Configurer le fichier named.conf du soa publique.
+- [ ] Configurer le fichier named.conf du soa privé.
+- [ ] Configurer le fichier named.conf du forwarder (pour l'accès internet).
+- [ ] Configurer le fichier de zone du réseau pour le soa publique.
+- [ ] Configurer le fichier de zone du réseau pour le soa privé.
+- [ ] Vérifier que le soa publique et privé répondent aux requêtes DNS.
+- [ ] Vérifier que le forwarder transmets bien les requêtes à d'autres serveurs DNS de plus haut niveau (et qu'on reçoit une réponse de ceux-ci). 
 
