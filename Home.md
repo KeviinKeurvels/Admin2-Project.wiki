@@ -16,8 +16,8 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
-| **Analyse**        | Alexandre (2*)  | Alexandre (3*)  | Mathieu (2*) | Kevin (3*)  | Kevin (2*)  | Mathieu (3*)  |
-| **Configuration**  |   (2*)|   (2*)|   (3*)|   (3*)|   (3*)|   (2*)|
+| **Analyse**        | Alexandre (2*)  | Mathieu (3*)  | Mathieu (2*) | Kevin (3*)  | Kevin (2*)  | Alexandre (3*)  |
+| **Configuration**  | Alexandre (2*)|  Kevin (2*)|   (3*)|  Mathieu  (3*)| Kevin (3*)|   (2*)|
 | **Documentation**  |   (2*)|   (3*)|   (3*)|   (3*)|   (2*)|   (2*)|
 | **Sécurisation**   |   (2*)|   (3*)|   (2*)|   (3*)|   (2*)|   (3*)|
 
