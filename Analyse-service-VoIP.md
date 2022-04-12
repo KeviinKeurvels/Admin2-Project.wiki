@@ -2,23 +2,23 @@
 
 Traduction du CdC en besoins techniques.  
 
-Notre client, Mr Cooper, souhaiterais pour son réseau trois fonctionnalités principales:
-1. Un accès à internet pour tous les utilisateur du réseau interne.
-2. Un accès à l'intranet (services internes) pour tous les utilisateur du réseau interne.
-3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
+Notre client, Mr Cooper, souhaiterais pour son réseau avoir un système de téléphonie IP qui:
+1. doit être disponible depuis Internet grâce à l'adresse contact@woodytoys.be. Tout les appels de l'extérieur de la société seront dirigé vers le poste de la secrétaire.
+2. doit garantir un échange entre plusieurs personnes dans et hors de la société. Par exemple:  
+   - Dans le hangar et dans l'atelier, il y a un poste de téléphonie IP pour joindre les autres départements **INTERNES**.
+   - La secrétaire doit pouvoir contacter n'importe qui (interne ou externe).
+   - Pour le service comptable, un numéro unique qui joindra le premier comptable disponible et un numéro par poste. Ils pourront joindre les personnes à l'extérieur ainsi que ceux à l'intérieur de l'entreprise **SAUF le directeur**
+   - Le bureau des commerciaux peuvent aussi joindre l'extérieur et l'intérieur de l'entreprise **SAUF le directeur** mais ils ont en plus des smartphones permettant de joindre l'entreprise et l'extérieur quand ils sont en déplacement.
+   - La direction pourra appeler qui elle veut mais elle ne pourra pas être jointe directement car l'appel doit d'abord aller chez la secrétaire. 
+3. disposant d'une boîte vocale.
 
-Nous devons mettre en place:
-- Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
+La fusion entre le plan d'adressage de l'entreprise et d'une autre doit pouvoir être fusionnés facilement, dans le cas d'un rachat, sans devoir faire trop de changements.
 
-- Un serveur responsable pour la zone du domaine woodytoys.be (SOA privé). Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable pour des sous-domaines.
+Finalement les 2 serveurs de téléphonies devront être configurés pour que les 2 sites puissent utiliser le nouveau plan d'adresse (explique ci-dessus).
 
-- Un serveur responsable de la zone qui réponds aux requêtes venant de l'extérieur (SOA publique).
+Dans une seconde partie, la visio-conférence, l'utilisation de passerelles SIP, etc sont des fonctionnalités qui intéresse fortement le client. 
 
-
-Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
-
-"L’entreprise souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms." [1](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Bibliographie)
-
+Nous devons mettre en place un serveur de téléphonie VoIp configuré pour répondre au point expliqué ci-dessus
 
 # Identification et comparaison des solutions possibles
 
