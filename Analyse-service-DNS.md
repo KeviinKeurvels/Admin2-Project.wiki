@@ -3,7 +3,7 @@
 Traduction du CdC en besoins techniques.  
 
 Notre client, Mr Cooper, souhaiterait pour son réseau trois fonctionnalités principales:
-1. Un accès à internet pour tous les utilisateur sdu réseau interne.
+1. Un accès à internet pour tous les utilisateur du réseau interne.
 2. Un accès à l'intranet (services internes) pour tous les utilisateurs du réseau interne.
 3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
 
