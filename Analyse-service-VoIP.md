@@ -103,14 +103,20 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 >### Asterisk
 Nous avons choisi Asterisk car c'est l'un des services VoIP les plus complets, ayant une bonne sécurité, n'étant pas trop dur à administrer et comprenant tout les points demandés par le client. De plus, vu sa documentation abondante, l'administrateur pourra facilement et **rapidement** régler un soucis lié au service.
 
+Nous n'avons pas pris:
+- Freeswitch car, bien que complet, est plus compliqué à administré pour un résultat similaire. Il dispose tout de mêmes d'outils puissants mais non demandés pour le moment par le client.
+- Yate car il n'a pas une documentation suffisante pour facilement administré le tout
+- Elastix car aucun appel ne peut être passer (seulement les messages ou fichiers)
+- Kamailio et OpenSIPs  car, même si le niveau de sécurité proposée est intéressante, ils sont trop complexes à administrer pour un résultat similaire d'un point de vue service
+- Linphone car il ne sera plus gratuit si jamais le client souhaite changer des aspects du service pour son utilisation professionnelle. 
 
 ## Eléments de configuration (à compléter)
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
 
-- [x]  
-- [x]  
-- [ ] 
-- [ ] ... 
-- [ ] ... 
+- [ ]  Installer Asterisk sur le serveur
+- [ ]  Créer les utilisateurs
+- [ ]  Configurer les utilisateurs en leurs donnant leurs droits.
+- [ ]  Tester avec plusieurs appels
+- [ ]  Sécuriser le tout avec du TLS
 
