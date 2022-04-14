@@ -101,8 +101,7 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 ## Choix, descriptif précis et justification de la solution
 
 >### Asterisk
-
-
+Nous avons choisi Asterisk car c'est l'un des services VoIP les plus complets, ayant une bonne sécurité, n'étant pas trop dur à administrer et comprenant tout les points demandés par le client. De plus, vu sa documentation abondante, l'administrateur pourra facilement et **rapidement** régler un soucis lié au service.
 
 
 ## Eléments de configuration (à compléter)
