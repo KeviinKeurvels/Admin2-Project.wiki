@@ -63,6 +63,8 @@ Nous devons mettre en place:
 >- Gratuit
 >- utilise NginX
 
+* **SingleProcessing Modules**:  les applications et le système sont tous exécutés dans un seul processus, qui appartient à l'interface utilisateur système.
+* **MultiProcessing Modules**:  permettent à l'utilisateur de choisir les fonctionnalités, les caractéristiques ou les modules qu'il souhaite inclure dans une demande de serveur. Les modules chargent ensuite ces requêtes au moment de la compilation ou de l'exécution.
 ## Choix, descriptif précis et justification de la solution
 
 >### Apache
