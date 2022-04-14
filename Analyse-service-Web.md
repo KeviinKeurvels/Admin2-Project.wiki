@@ -32,6 +32,7 @@ Nous devons mettre en place:
 >- Axé requêtes
 >- Peut gérer des des fonctionnalités supplémentaires telles que l'interprétation du langages (Perl, PHP, Python et Ruby), l'utilisation de serveur proxy, etc..
 >- Plusieurs interfaces graphiques sont disponibles pour configurer le serveur
+>- Prend en charge le contenu dynamique et statique
 
 **_Nginx:_**
 >- Mises à jour fréquentes
@@ -41,6 +42,7 @@ Nous devons mettre en place:
 >- Gratuit
 >- Axé Thread
 >- Peut être un proxy inverse
+>- Prend en charge le contenu statique mais requiert un processus externe pour le gérer (PHP)
 
 **_Lighttpd:_**
 >- Asynchrone
