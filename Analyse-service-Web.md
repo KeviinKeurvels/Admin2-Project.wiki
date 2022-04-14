@@ -78,9 +78,9 @@ Malgré le choix que nous avons fait (que nous recommandons) pour implémenter l
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
 
-- [x]  
-- [x]  
-- [ ] 
-- [ ] ... 
-- [ ] ... 
+- [x] Installer Apache2 sur le serveur
+- [x] Configurer Apache2 pour faire fonctionner un des sites demandés 
+- [x] Faire du virtual hosting pour mettre les 2 sites web sur le même serveur 
+- [x] Faire attention que chaque site web a ses fichiers de logs (dans des répertoires différents) 
+- [ ] Tester qu'un client interne a la société ait bien accès aux sites web 
 
