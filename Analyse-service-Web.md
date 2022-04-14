@@ -30,6 +30,7 @@ Nous devons mettre en place:
 >- Asynchrone
 >- Gratuit
 >- Axé requêtes
+>- Peut gérer des des fonctionnalités supplémentaires telles que l'interprétation du langages (Perl, PHP, Python et Ruby), l'utilisation de serveur proxy, etc..
 
 **_Nginx:_**
 >- Mises à jour fréquentes
