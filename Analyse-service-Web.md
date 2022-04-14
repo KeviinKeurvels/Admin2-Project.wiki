@@ -2,12 +2,12 @@
 
 Traduction du CdC en besoins techniques.  
 
-Notre client, Mr Cooper, souhaiterais pour son site web:
+Notre client, Mr Cooper, souhaiterais pour son entreprise avoir 2 sites web:
 * Un site vitrine présentant tous les produits (www.woodytoys.be)
 * Un site de vente en ligne B2B réservé aux revendeurs (b2b.woodytoys.be)
 
 Nous devons mettre en place:
-- Un server contenant tous les fichiers des sites.
+- Un serveur contenant tous les fichiers pour les 2 sites web. Ils devront être joignable depuis tout l'entreprise et depuis l'extérieur. Une base de données devra aussi être connectée pour le site réservé aux revendeurs.
 
 # Identification et comparaison des solutions possibles
 
