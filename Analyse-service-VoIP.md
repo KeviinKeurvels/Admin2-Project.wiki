@@ -25,7 +25,7 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 
 ## Descriptif des solutions possibles
 - A. Asterisk: PBX (autocommutateur téléphonique privé) open source
-- B. Freeswitch: serveur d'applications open source pour la communication en temps réel mais aussi pour de la vidéo et VoIP (Voice over Internet Protocol )
+- B. Freeswitch: serveur d'applications open source pour la communication en temps réel mais aussi pour de la vidéo et VoIP (Voice over Internet Protocol ). Il est sous licence Mozilla Public License (MPL), une licence de logiciel libre
 - C. Yate: PBX extensible sous licence GPL
 - D. Elastix: un logiciel de serveur de communications unifiées
 - E. Kamailio (OpenSER): un logiciel serveur SIP (Session Initiation Protocol) sous licence GPL-2.0 ou ultérieure .
@@ -40,42 +40,52 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 >- Transfert d'appel  et Blind Transfert (ne pas décrocher et directement transférer l'appel)
 >- Appel en attente
 >- Blacklists
->- Prends en charge plusieurs protocoles
->- Mises à jour récentes
+>- Messagerie vocale
+>- Prends en charge plusieurs protocoles (ISDN, SS7, MGCP, SIP,...)
+>- Mises à jour fréquentes
 >- Peut avoir des scripts ou des modules en langage Perl, C, Python, PHP, et Ruby.
+>- Très utilisé
 >- Gratuit
 
 **_Freeswitch:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- DNS over HTTPS
->- gratuit
+>- Peut faire des vidéoconférences avec chat
+>- Peut faire des partages d'écrans
+>- Assez stable
+>- Modulatoire
+>- Prends en charge plusieurs protocoles (STUN, SCCP, Skype, SIP,...)
+>- Peut évoluer facilement
+>- Gratuit
 
 **_Yate:_**
->- géré par Google !
->- payant, [prix](https://cloud.google.com/dns/pricing)
+>- Prends en charge plusieurs protocoles (H.323, SIP, IAX, ...)
+>- Interface graphique disponible
+>- Peut gérer de la vidéo, de la voix et des messages instantanés 
+>- Peut gérer des scripts écrits en PHP, Unix shell, Python, Perl et même en C++
+>- Une documentation pas abondante comparer aux autres services
 
 **_Elastix:_**
->- DNSSEC
->- gère IPv6
+>- Peut envoyer des mails, fax et des des messages instantanés 
+>- Certaines fonctionnalités sont basées sur projets open source tels qu'Asterisk , FreePBX , HylaFAX , Openfire et Postfix.
 >- gratuit
 
 **_Kamailio:_**
->- split horizon
->- gratuit 
->- gère partiellement IPv6
->- **PAS** de TSIG, ni DNS over HTTPS
->- DNSSEC partiel
-> dbndns, un fork de djbdns, gère complètement IPv6
+>- A une passerelle SIP IPv4-IPv6
+>- Offre une sécurité de haut niveau
+>- Peut fonctionner comme un registraire SIP, un proxy ou un serveur de redirection
+>- Peut gérer du TLS
+>- Est asynchrone en TCP et en UDP
+>- Difficile à adopté et administré (besoin de connaissance au protocole SIP)
+>- Gratuit 
 
 **_OpenSIPs:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- split horizon
->- **PAS** de DNS over HTTPS
->- gratuit
+>- Sécurité de bon niveau
+>- Est utilisé par les professionnels des serveurs SIP
+>- Gère IPv4 et IPv6
+>- Peut gérer du TLS
+>- Supporte OpenLDAP, MySQL, PostgreSQL pour les bases de données
+>- Architecture modulaire
+>- Une interface de programmation Perl est disponible
+>- Gratuit
 
 **_Linphone:_**
 >- DNSSEC
