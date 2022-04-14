@@ -42,7 +42,7 @@ Nous devons mettre en place:
 >- Gratuit
 >- Axé Thread
 >- Peut être un proxy inverse
->- Prend en charge le contenu statique mais requiert un processus externe pour le gérer (PHP)
+>- Prend en charge le contenu statique mais requiert un processus externe pour gérer le dynamique (PHP)
 
 **_Lighttpd:_**
 >- Asynchrone
