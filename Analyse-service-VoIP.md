@@ -37,6 +37,7 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 ## Comparatif 
 
 **_Asterisk:_**
+>- Documentation abondante
 >- Transfert d'appel  et Blind Transfert (ne pas décrocher et directement transférer l'appel)
 >- Appel en attente
 >- Blacklists
@@ -45,6 +46,7 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 >- Mises à jour fréquentes
 >- Peut avoir des scripts ou des modules en langage Perl, C, Python, PHP, et Ruby.
 >- Très utilisé
+>- Peut être sécuriser avec TLS
 >- Gratuit
 
 **_Freeswitch:_**
@@ -88,12 +90,12 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 >- Gratuit
 
 **_Linphone:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- split horizon
->- DNS over HTTPS
->- payant, [prix](https://azure.microsoft.com/en-us/pricing/details/dns/)
+>- Facile à installer
+>- Statistiques en temps réel via une interface de ligne de commande
+>- Notifications push
+>- Peut organiser des discussions de groupe 
+>- Les utilisateurs peuvent avoir un statut de présence en temps réel
+>- Gratuit pour une utilisation du produit sous sa forme open source
 
 
 ## Choix, descriptif précis et justification de la solution
