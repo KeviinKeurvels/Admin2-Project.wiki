@@ -69,10 +69,16 @@ Nous devons mettre en place:
 
 Nous avons choisi Apache comme server Web car celui-ci est open source, gratuit et très performant.
 
+Pour le serveur web, il est préférable qu'il utilise un multiprocessing car cela nous permettra de créer plusieurs processus séparés. Nous pouvons donc supprimé : 
 
+* Microsoft_IIS
+* Lighttpd
 
-Malgré le choix que nous avons fait (que nous recommandons) pour implémenter le DNS, la décision finale reviendra au client.
+Ensuite, il faut qu'on puisse se renseigner sur le sujet, c'est-à-dire qu'il soit assez utilisé pour qu'il y ait de la documentation en suffisance. Même si OpenResty et Litespeed sont souvent utilisés, ceux qui reviennent le plus sont Nginx et Apache. Nous avons donc décidé de retirer Openresty et Litespeed.
 
+Il ne nous reste plus que Apache et Nginx, Nginx est plus axé thread c'est-à-dire qu'il va traiter plusieurs requêtes dans un seul thread et Apache est plus axé processus c'est-à-dire qu'il va allouer un thread pour chaque requête.
+
+Nginx est plus performant pour gérer du contenu statique mais ne peut pas gérer du contenu dynamique tandis qu'Apache le fait mais est moins performant pour le contenu statique. Nous avons donc décidé de choisir Apache car il satisfait tous nos besoins.
 
 ## Eléments de configuration (à compléter)
 
@@ -82,5 +88,5 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 - [x] Configurer Apache2 pour faire fonctionner un des sites demandés 
 - [x] Faire du virtual hosting pour mettre les 2 sites web sur le même serveur 
 - [x] Faire attention que chaque site web a ses fichiers de logs (dans des répertoires différents) 
-- [ ] Tester qu'un client interne a la société ait bien accès aux sites web 
+- [ ] Tester qu'un client interne à la société ait bien accès aux sites web 
 
