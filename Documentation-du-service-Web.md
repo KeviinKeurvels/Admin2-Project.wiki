@@ -85,7 +85,11 @@ Par exemple, voici une configuration pour l'exemple susmentionné ci-dessus d'un
 
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug : 
 
-- Logs : Fichiers /X/Y/logs.log
+- Vérifier les logs: les logs sont disponibles dans le répertoire du site web qui pose problème.  
+Par exemple, pour le site web **_www.woodytoys.be_**, les logs se trouveront dans les fichiers **_/var/log/apache2/www_**.  
+**_ATTENTION_**: 2 fichiers sont disponibles:
+* _**access.log**_ pour voir toutes les tentatives d'accès au site web
+* _**error.log**_ pour voir toutes les autres erreurs qui auraient pu arriver
 - Procédure de test 1 : Taper la commande "...." pour tester la joignabilité du service.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
 - Procédure de test 2 : Taper la commande "...." pour tester si le service répond XX à une requête YY.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
 
