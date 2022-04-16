@@ -34,8 +34,50 @@ Aucune commande ne devra être encodée car le départ d'un employé ne change r
 
 ## Procédure en cas d'ajout d'une nouvelle page web
 
-<Liste des commandes avec explication de chaque étape>
+* La première chose à faire est de se rendre dans le répertoire **_/var/www/html_**
+* Ensuite, il faudra aller dans le répertoire du site où l'on veut que la page soit ajoutée. Dans la configuration du début du réseau de l'entreprise, 2 dossiers sont disponibles: **_www_** (pour www.woodytoys.be) et **_b2b_** (pour b2b.woodytoys.be)
+* Pour finir, la page pourra être déposée dans l'un des répertoire choisi à l'instruction précédente.
+* **_ATTENTION_**: le service Apache devra être relancé via la commande suivante:  
+**$ sudo apache2ctl restart**
 
+## Procédure en cas d'ajout d'un nouveau site web
+
+* La première chose à faire est de créer un répertoire dans le chemin **_/var/www/html_** qui aura le même nom que la première partie de l'intitulé du site web (par exemple, pour le site _**"test.woodytoys.be"**_, le répertoire s'appellera **test**)
+* Après cela, vous pouvez mettre les fichiers HTML dans le répertoire créer à l'étape précédente  
+* Ensuite, il faudra aller ajouter la configuration pour ce nouveau site web. Pour cela, rendez vous dans le répertoire qui a le chemin **_/etc/apache2/sites-available_** et créez un fichier portant le nom: <la première partie de l'intitulé du site web>-woodytoys.conf (par exemple, pour le site _**"test.woodytoys.be"**_, le fichier s'appellera **test-woodytoys.conf**
+* Pour la configuration de ce fichier, il faudra copié la configuration présente dans le fichier par défaut s'intitulant **_000-default.conf_**. Vous devrez changer la configuration en fonction du besoin.  
+Par exemple, voici une configuration pour l'exemple susmentionné ci-dessus d'un site s'appellant test.woodytoys.be:  
+
+>         _**<VirtualHost *:80>**_
+>                 _**# The ServerName directive sets the request scheme, hostname and port that**_
+>                 _**# the server uses to identify itself. This is used when creating**_
+>                 _**# redirection URLs. In the context of virtual hosts, the ServerName**_
+>                 _**# specifies what hostname must appear in the request's Host: header to**_
+>                 _**# match this virtual host. For the default virtual host (this file) this**_
+>                 _**# value is not decisive as it is used as a last resort host regardless.**_
+>                 _**# However, you must set it for any further virtual host explicitly.**_
+>                 _**ServerName  test.woodytoys.be**_
+>                 _**ServerAdmin webmaster@localhost**_
+>                 _**DocumentRoot /var/www/html/b2b**_
+>                 _**# Available loglevels: trace8, ..., trace1, debug, info, notice, warn,**_
+>                 _**# error, crit, alert, emerg.**_
+>                 _**# It is also possible to configure the loglevel for particular**_
+>                 _**# modules, e.g.**_
+>                 _**#LogLevel info ssl:warn**_
+>                 _**ErrorLog ${APACHE_LOG_DIR}/test/error.log**_
+>                 _**CustomLog ${APACHE_LOG_DIR}/test/access.log combined**_
+>                 _**# For most configuration files from conf-available/, which are**_
+>                 _**# enabled or disabled at a global level, it is possible to**_
+>                 _**# include a line for only one particular virtual host. For example the**_
+>                 _**# following line enables the CGI configuration for this host only**_
+>                 _**# after it has been globally disabled with "a2disconf".**_
+>                 _**#Include conf-available/serve-cgi-bin.conf**_
+>         _**</VirtualHost>**_
+>         _**# vim: syntax=apache ts=4 sw=4 sts=4 sr noe**_t
+
+* Pour finir, la page pourra être déposée dans l'un des répertoire choisi à l'instruction précédente.
+* **_ATTENTION_**: le service Apache devra être relancé via la commande suivante:  
+**$ sudo apache2ctl restart**
 # Troubleshooting
 
 ## Procédures et collecte d'information
