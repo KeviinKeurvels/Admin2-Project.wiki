@@ -26,11 +26,11 @@ Ils sont organisés de la manière suivante :
 
 ## Procédure en cas d'ajout d'un nouvel utilisateur
 
-<Liste des commandes avec explication de chaque étape>
+Aucune commande ne devra être encodée car l'arrivé d'un nouvel utilisateur ne change rien au service.
 
 ## Procédure en cas de départ d'un employé
 
-<Liste des commandes avec explication de chaque étape>
+Aucune commande ne devra être encodée car le départ d'un employé ne change rien au service.
 
 ## Procédure en cas d'ajout d'une nouvelle page web
 
