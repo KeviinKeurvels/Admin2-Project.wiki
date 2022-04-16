@@ -75,7 +75,8 @@ Par exemple, voici une configuration pour l'exemple susmentionné ci-dessus d'un
 >         _**</VirtualHost>**_
 >         _**# vim: syntax=apache ts=4 sw=4 sts=4 sr noe**_t
 
-* Pour finir, la page pourra être déposée dans l'un des répertoire choisi à l'instruction précédente.
+* Pour finir, dans le répertoire au chemin _**/var/log/apache2**_, un répertoire qui aura le même nom que la première partie de l'intitulé du site web (par exemple, pour le site _**"test.woodytoys.be"**_, le répertoire s'appellera **test**) devra être créé.
+* Il ne reste plus qu'à copier les fichiers **_access.log_** et **_error.log_** dans le répertoire créé à l'étape juste avant
 * **_ATTENTION_**: le service Apache devra être relancé via la commande suivante:  
 **$ sudo apache2ctl restart**
 # Troubleshooting
