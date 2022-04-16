@@ -13,7 +13,8 @@ Ils sont organisés de la manière suivante :
 
 ## Procédure pour mettre à jour le(s) logiciel(s) serveur
 
-<Liste des commandes avec explication de chaque étape>
+* Tout d'abord, il faut faire un backup du fichier de configuration. Cela peut-être réalisé avec la commande suivante:   
+$sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2-backup.conf
 
 ## Procédure en cas d'ajout d'un nouvel utilisateur
 
