@@ -4,14 +4,14 @@ Les fichiers de configuration du service Web se trouvent [ici](https://github.co
 
 Ils sont organisés de la manière suivante : 
 
-- Les fichier html des 2 sites sont dans leurs répertoire respectif dans le dossier **_.var.www.html_** (Exemple: pour le site b2b.woodytoys.be, il a son répertoire b2b)
-- Le fichier de configuration du service Apache se trouve dans le répertoire _**.etc.apache2**_ et se nomme **_apache2.conf_**
-- Les fichiers de configuration pour le virtual hosting (méthode pour mettre 2 sites web sur un même serveur) se trouve dans le répertoire _**.etc.apache2**_ et dans le sous répertoire **_sites-available_**
-- Un exemple des fichiers logs sont disponible pour bien montrer que chaque service doit avoir son répertoire avec ses logs propres. Ils se trouvent dans le dossier _**.var.log.apache2**_ et puis dans le sous répertoire correspondant au site voulu.
+- Les fichier html des 2 sites sont dans leurs répertoires respectifs dans le dossier **_.var.www.html_** (Exemple: pour le site _**b2b.woodytoys.be**_, il a son répertoire _**b2b**_)
+- Le fichier de configuration du service Apache se trouve dans le répertoire _**/etc/apache2**_ et se nomme **_apache2.conf_**
+- Les fichiers de configuration pour le virtual hosting (méthode pour mettre 2 sites web sur un même serveur) se trouve dans le répertoire _**/etc/apache2**_ et dans le sous répertoire **_sites-available_**
+- Un exemple des fichiers de logs sont disponible pour bien montrer que chaque service doit avoir son répertoire avec ses logs propres. Ils se trouvent dans le dossier _**/var/log/apache2**_ et puis dans le sous répertoire correspondant au site voulu.
 
 # Maintenance
 
-## Procédure pour mettre à jour le(s) logiciel(s) serveur
+## Procédure pour mettre à jour le logiciel serveur
 
 * Tout d'abord, il faut faire un backup du fichier de configuration. Cela peut-être réalisé avec la commande suivante:   
 **$ sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2-backup.conf**  
@@ -36,7 +36,7 @@ Aucune commande ne devra être encodée car le départ d'un employé ne change r
 
 * La première chose à faire est de se rendre dans le répertoire **_/var/www/html_**
 * Ensuite, il faudra aller dans le répertoire du site où l'on veut que la page soit ajoutée. Dans la configuration du début du réseau de l'entreprise, 2 dossiers sont disponibles: **_www_** (pour www.woodytoys.be) et **_b2b_** (pour b2b.woodytoys.be)
-* Pour finir, la page pourra être déposée dans l'un des répertoire choisi à l'instruction précédente.
+* Pour finir, la page pourra être déposée dans l'un des répertoires choisi à l'instruction précédente.
 * **_ATTENTION_**: le service Apache devra être relancé via la commande suivante:  
 **$ sudo apache2ctl restart**
 
@@ -44,9 +44,9 @@ Aucune commande ne devra être encodée car le départ d'un employé ne change r
 
 * La première chose à faire est de créer un répertoire dans le chemin **_/var/www/html_** qui aura le même nom que la première partie de l'intitulé du site web (par exemple, pour le site _**"test.woodytoys.be"**_, le répertoire s'appellera **test**)
 * Après cela, vous pouvez mettre les fichiers HTML dans le répertoire créer à l'étape précédente  
-* Ensuite, il faudra aller ajouter la configuration pour ce nouveau site web. Pour cela, rendez vous dans le répertoire qui a le chemin **_/etc/apache2/sites-available_** et créez un fichier portant le nom: <la première partie de l'intitulé du site web>-woodytoys.conf (par exemple, pour le site _**"test.woodytoys.be"**_, le fichier s'appellera **test-woodytoys.conf**
-* Pour la configuration de ce fichier, il faudra copié la configuration présente dans le fichier par défaut s'intitulant **_000-default.conf_**. Vous devrez changer la configuration en fonction du besoin.  
-Par exemple, voici une configuration pour l'exemple susmentionné ci-dessus d'un site s'appellant test.woodytoys.be:  
+* Ensuite, il faudra aller ajouter la configuration pour ce nouveau site web. Pour cela, rendez vous dans le répertoire qui a le chemin **_/etc/apache2/sites-available_** et créez un fichier portant le nom: **<la première partie de l'intitulé du site web>-woodytoys.conf** (par exemple, pour le site _**"test.woodytoys.be"**_, le fichier s'appellera **test-woodytoys.conf**
+* Pour la configuration de ce fichier, il faudra copier la configuration présente dans le fichier par défaut s'intitulant **_000-default.conf_**. Vous devrez changer la configuration en fonction du besoin.  
+Par exemple, voici une configuration pour l'exemple susmentionné d'un site s'appelant test.woodytoys.be:  
 
 >         _**<VirtualHost *:80>**_
 >                 _**# The ServerName directive sets the request scheme, hostname and port that**_
