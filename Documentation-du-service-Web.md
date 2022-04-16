@@ -14,7 +14,15 @@ Ils sont organisés de la manière suivante :
 ## Procédure pour mettre à jour le(s) logiciel(s) serveur
 
 * Tout d'abord, il faut faire un backup du fichier de configuration. Cela peut-être réalisé avec la commande suivante:   
-$sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2-backup.conf
+**$ sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2-backup.conf**  
+* Ensuite il faut installer certains prérequis qui vont fournir des scripts utiles pour ajouter et supprimer des PPA (ajouter et de supprimer automatiquement des référentiels). Cela peut-être réalisé avec la commande suivante:   
+**$ sudo apt-get install software-properties-common**
+* Cette étape est la suite de la précédente. Il faut créer un répertoire pour les PPA d'Apache. Cela peut-être réalisé avec la commande suivante:   
+**$ sudo add-apt-repository ppa:ondrej/apache2**
+* Enfin, il faut mettre à jour le service Apache. Cela peut-être réalisé avec la commande suivante:   
+**$ sudo apt-get upgrade**
+* Finalement, nous pouvons voir qu'Apache s'est bien mis à jour avec la commande suivante:   
+**$ sudo apache2 -v**
 
 ## Procédure en cas d'ajout d'un nouvel utilisateur
 
