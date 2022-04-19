@@ -7,7 +7,7 @@ Notre client, Mr Cooper, souhaiterais pour son entreprise avoir 2 sites web:
 * Un site de vente en ligne B2B réservé aux revendeurs (b2b.woodytoys.be)
 
 Nous devons mettre en place:
-- Un serveur contenant tous les fichiers pour les 2 sites web. Ils devront être joignable depuis tout l'entreprise et depuis l'extérieur. Une base de données devra aussi être connectée pour le site réservé aux revendeurs.
+- Un serveur contenant tous les fichiers pour les 2 sites web. Ils devront être joignable depuis toute l'entreprise et depuis l'extérieur. Une base de données devra aussi être connectée pour le site réservé aux revendeurs.
 
 # Identification et comparaison des solutions possibles
 
