@@ -4,10 +4,9 @@ Toutes les fonctionnalités ont été configurées (cfr [lien vers la liste des 
 
 Voici les fonctionnalités qui fonctionnent : 
 
-- Fonctionnalité 1
-- Fonctionnalité 2
+- Un dig vers un une machine présente dans le fichier de zone renverra une bonne adresse IP (ex: dig www.l1-3.ephec-ti.be).
 - ... 
 
 Ne fonctionnent pas : 
 
-- Fonctionnalité X : Accès refusés aux clients internes.  Message de log : <..... >.  Pistes suivies : <........ >
+- RR SRV pour la VoIP pas encore mis. Besoin de recherche dessus.
