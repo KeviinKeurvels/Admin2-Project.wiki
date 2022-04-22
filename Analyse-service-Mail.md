@@ -125,14 +125,15 @@ Nous avons choisi mutt comme MUA car celui-ci permet d'envoyer et de lire ses ma
 Nous n'avons pas pris comme MUA:
 * mail car il ne peut récupérer les mails
 * Alpine car plus compliqué à mettre en place pour un résultat qui, dans le cas de cette société, sera équivalent
-* Fetchmail car il ne peut pas envoyer de mails
-* Roundcube car le client ne voulait pas de Webmail
 
-### Dovecot comme MDA et MAA
+### Dovecot comme MAA et MDA
 
-Nous avons choisi Dovecot comme MDA et MAA car c'est un protocole pour lire ses mails et qu'il gère IPv6, SSL et TLS.
+Nous avons choisi Dovecot comme MDA et MAA car c'est un protocole pour consulter ses mails et qu'il gère IPv6, SSL et TLS. Il permet aussi d'être là en tant MDA, c'(est-à-dire pour le stockage de mails. Il permet donc de faire 2 choses avec un seul protocole.
 Nous n'avons pas pris comme MDA:
 * procmail car, même si il permet facilement de filtrer des mails, il n'est plus mis à jour depuis près de 21 ans et cela peut poser des problèmes plus tard avec d'autres protocoles car il est trop obsolète.
+Nous n'avons pas pris comme MRA/MAA:  
+* Fetchmail car il ne peut pas envoyer de mails
+* Roundcube car le client ne voulait pas de Webmail
 
 ### Postfix comme MTA et MSA
 
@@ -140,7 +141,9 @@ Nous avons choisi postfix comme MTA et MSA car c'est un protocole très utilisé
 Nous n'avons pas pris comme MTA:
 * Sendmail car Postfix est la même chose mais en plus sécurisé, rapide et en plus facile à administrer
 
-
+### Schéma du réseau
+Voici un schéma de ce à quoi va ressembler le réseau:
+![mail](https://user-images.githubusercontent.com/93135833/164708036-f6e70858-1b89-4faf-9864-8326c6ef9896.png)
 
 
 ## Eléments de configuration (à compléter)
