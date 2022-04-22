@@ -20,15 +20,20 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 
 
 ## Descriptif des solutions possibles
+### Pour les MUAs 
 - A. mail: MUA qui peut envoyer des mails mais ne peut pas en récupérer
 - B. mutt: MUA qui peut envoyer des mails et peut en récupérer facilement
 - C. Alpine: MUA écrit par l'Université de Washington qui est basé sur Pine et qui est libre.
-- D. Fetchmail :  MRA que l'on retrouve sur beaucoup de systèmes d'exploitation de type UNIX.
-- E. Dovecot: serveur POP et IMAP (MAA) permettant aussi de faire du MDA 
-- F. procmail: MDA permettant de filtrer les courriels entrants (filtrer les spams, expéditeurs) 
-- G. Sendmail: MTA descendant du logiciel ARPANET Delivermail et par défaut sur les systèmes Unix
-- H. Postfix: MTA comme une alternative plus rapide, plus facile à administrer et plus sécurisée que l'historique Sendmail.
-- I. Roundcube: Webmail écrit en PHP et Javascript
+### Entre un MRA et un MAA
+- A. Fetchmail :  MRA que l'on retrouve sur beaucoup de systèmes d'exploitation de type UNIX.
+- B. Dovecot: serveur POP et IMAP (MAA) permettant aussi de faire du MDA 
+- C. Roundcube: Webmail écrit en PHP et Javascript
+### Pour les MDAs
+- A. Dovecot: serveur POP et IMAP (MAA) permettant aussi de faire du MDA 
+- B. procmail: MDA permettant de filtrer les courriels entrants (filtrer les spams, expéditeurs) 
+### Pour les MTAs
+- A. Sendmail: MTA descendant du logiciel ARPANET Delivermail et par défaut sur les systèmes Unix
+- B. Postfix: MTA comme une alternative plus rapide, plus facile à administrer et plus sécurisée que l'historique Sendmail.
 
 **_Légende_**
 * **MUA: logiciel client en console interne**
@@ -40,7 +45,7 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 
 
 ## Comparatif 
-
+### Pour les MUAs 
 **_mail:_**
 >- fonctionne avec du SMTP
 >- indisponibilité de faire de l'IMAP
@@ -62,6 +67,8 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 >- très puissant
 >- gratuit
 
+### Entre un MRA et un MAA
+
 **_Fetchmail:_**
 >- fonctionne avec de l'IMAP et/ou du POP
 >- ne fonctionne pas avec du SMTP
@@ -74,11 +81,27 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 >- peut aussi stocker des mails
 >- gratuit 
 
+**_Roundcube:_**
+>- Webmail
+>- fait des requêtes IMAP uniquement
+>- écrit en PHP et en Javascript
+>- gratuit
+
+### Pour les MDAs
+
+**_Dovecot:_**
+>- fait des requêtes POP ou IMAP
+>- gère IPv6, SSL et TLS
+>- peut aussi stocker des mails
+>- gratuit
+
 **_procmail:_**
 >- distributeur de mails
 >- filtrage pour éliminer le spam
 >- plus de mise à jour depuis 2001
 >- gratuit
+
+### Pour les MTAs
 
 **_Sendmail:_**
 >- fait des requêtes SMTP
@@ -92,12 +115,6 @@ Il est également envisageable d'utiliser un filtrage de spams tel que **SpamAss
 >- plus rapide que Sendmail
 >- plus facile à administrer que Sendmail
 >- prend en charge IPv6
->- gratuit
-
-**_Roundcube:_**
->- Webmail
->- fait des requêtes IMAP uniquement
->- écrit en PHP et en Javascript
 >- gratuit
 
 ## Choix, descriptif précis et justification de la solution
