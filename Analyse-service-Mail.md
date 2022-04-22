@@ -8,9 +8,9 @@ Notre client, Mr Cooper, souhaiterait:
 *  que ses employés puissent consulter leurs mails via un client mail classique de type lourd et à distance.
 
 Nous devons mettre en place:
-1. un système d'envoi de mails à distance
-2. un système de lecture de mails à distance
-3. un système de stockage de mails (mailbox)
+1. un système d'envoi de mails à distance permettant d'envoyer un mail au serveur depuis un poste client présent dans l'entreprise mais aussi depuis leur domicile ou en déplacement. Le serveur doit donc être joignable depuis l'extérieur.
+2. un système de stockage de mails (mailbox) sur le serveur mail.
+3. un système de lecture de mails à distance permettant de consulter ses mails stockés sur le serveur depuis un poste client présent dans l'entreprise mais aussi depuis leur domicile ou en déplacement. Le serveur doit donc, aussi, être joignable depuis l'extérieur pour la consultation de mails.
 4. chiffrer l'envoi et la lecture de mails
 
 
