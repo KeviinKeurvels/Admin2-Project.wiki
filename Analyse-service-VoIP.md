@@ -36,44 +36,15 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 
 ## Comparatif 
 
-| | Documentation | Fonctionnalités | Mises à jour | Utilisation | Protocole(s) supporté(s) | 
-| Asterisk | Documentation | Fonctionnalités | Mises à jour | Utilisation | Protocole(s) supporté(s) | 
+|   | Documentation | Fonctionnalités | Mises à jour | Utilisation | Protocole(s) supporté(s) | Module(s) supporté(s) | License|
+|---|---|---|---|---|---|---|---|
+| **Asterisk** | Documentation abondante| Transfert d'appel, Blind Transfert (ne pas décrocher et directement transférer l'appel), Appel en attente, Blacklists, Messagerie vocale| fréquentes | Très utilisé| IAX, SIP, H.323, MGCP, Skinny/SCCP, UNISTIM | Peut avoir des scripts ou des modules en langage Perl, C, Python, PHP, et Ruby | Libre et propriétaire (publié sous double licence GPLv2 ou commerciale6)|
+| **Freeswitch** | Documentation abondante| Partage de documents, Messagerie de groupe, Vidéo conférence, Partage de fichiers, Partage d’écran, Chat interne| fréquentes | Très utilisé| STUN, SCCP, Skype, PSTN , SIP , WebRTC et beaucoup d'autres | plusieurs modules peuvent être installés | Essai gratuit mais sinon payant|
+| **Yate** | Documentation insuffisante| Peut gérer de la vidéo, de la voix et des messages instantanés, Interface graphique disponible| assez fréquentes | normale| H.323, SIP, IAXs | Peut gérer des scripts écrits en PHP, Unix shell, Python, Perl et même en C++ | Gratuit|
+| **Elastix** | Documentation suffisante | Peut envoyer des mails, fax et des messages instantanés (certaines fonctionnalités sont basées sur projets open source tels qu'Asterisk , FreePBX , HylaFAX , Openfire et Postfix). Interface WEB disponible| Dernière il y a 6 ans | Très utilisé| SIP | plusieurs modules peuvent être installés | Open Source|
+| **Kamailio** | Documentation suffisante | Peut envoyer des mails, fax et des messages instantanés (certaines fonctionnalités sont basées sur projets open source tels qu'Asterisk , FreePBX , HylaFAX , Openfire et Postfix). Interface WEB disponible| Dernière il y a 6 ans | Très utilisé| SIP | plusieurs modules peuvent être installés | Open Source|
 
-**_:_**
->- Documentation abondante
->- Transfert d'appel  et Blind Transfert (ne pas décrocher et directement transférer l'appel)
->- Appel en attente
->- Blacklists
->- Messagerie vocale
->- Prends en charge plusieurs protocoles (ISDN, SS7, MGCP, SIP,...)
->- Mises à jour fréquentes
->- Peut avoir des scripts ou des modules en langage Perl, C, Python, PHP, et Ruby.
->- Très utilisé
->- Peut être sécuriser avec TLS
->- Gratuit
-
-**_Freeswitch:_**
->- Peut faire des vidéoconférences avec chat
->- Peut faire des partages d'écrans
->- Assez stable
->- Modulatoire
->- Prends en charge plusieurs protocoles (STUN, SCCP, Skype, SIP,...)
->- Peut évoluer facilement
->- Gratuit
-
-**_Yate:_**
->- Prends en charge plusieurs protocoles (H.323, SIP, IAX, ...)
->- Interface graphique disponible
->- Peut gérer de la vidéo, de la voix et des messages instantanés 
->- Peut gérer des scripts écrits en PHP, Unix shell, Python, Perl et même en C++
->- Une documentation pas abondante comparer aux autres services
-
-**_Elastix:_**
->- Peut envoyer des mails, fax et des des messages instantanés 
->- Certaines fonctionnalités sont basées sur projets open source tels qu'Asterisk , FreePBX , HylaFAX , Openfire et Postfix.
->- gratuit
-
-**_Kamailio:_**
+**:_**
 >- A une passerelle SIP IPv4-IPv6
 >- Offre une sécurité de haut niveau
 >- Peut fonctionner comme un registraire SIP, un proxy ou un serveur de redirection
