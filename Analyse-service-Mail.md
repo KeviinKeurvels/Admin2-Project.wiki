@@ -156,3 +156,28 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 - [ ] Installer des méthodes anti-spams tels que SPF, DKIM, le reverse DNS ou le DMARC
 - [ ] Tester la connectivité à distance
 
+## Bibliographie 
+| N°  | Titre | Lien | 
+|---|---|---|
+| 4 | Apache HTTP Server - Wikipedia | https://fr.wikipedia.org/wiki/Apache_HTTP_Server | 
+| 4 | Alpine - Wikipedia | https://fr.wikipedia.org/wiki/Alpine |
+| 1 | Cours Administration II | https://moodle.ephec.be/pluginfile.php/373598/mod_resource/content/0/Admin-Res-Sys-II_6_Mail.pdf |
+| 4 | Dovecot - Wikipedia | https://fr.wikipedia.org/wiki/Dovecot |
+| 4 | Email - Mail User Agent (MUA) - Mail Client | https://datacadamia.com/marketing/email/mua |
+| 4 | Fetchmail - Wikipedia | https://fr.wikipedia.org/wiki/Fetchmail |
+| 4 | Fonctionnement du courrier électronique (MTA, MDA, MUA) | https://www.commentcamarche.net/contents/172-fonctionnement-du-courrier-electronique-mta-mda-mua | 
+| 3 | How To Configure the Apache Web Server on an Ubuntu or Debian VPS | https://www.digitalocean.com/community/tutorials/how-to-configure-the-apache-web-server-on-an-ubuntu-or-debian-vps |
+| 4 | mailx - Wikipedia | https://fr.wikipedia.org/wiki/Mailx |  
+| 4 | mutt - Wikipedia| https://fr.wikipedia.org/wiki/Mutt |
+| 4 | procmail | https://fr.wikipedia.org/wiki/Procmail |
+| 4 | Roundcube - Wikipedia | https://fr.wikipedia.org/wiki/Roundcube |
+| 4 | TP9 : Configuration Apache | https://moodle.ephec.be/mod/book/view.php?id=220478&chapterid=44118 | 
+| 2 | Updating Apache to the Latest Version in Linux | https://docs.rackspace.com/support/how-to/updating-apache-to-the-latest-version-in-linux/ | 
+
+
+| 4 |  |  |
+| 4 |  |  |
+| 4 |  |  |
+| 4 |  |  |
+| 4 |  |  |
+
