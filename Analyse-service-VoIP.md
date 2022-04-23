@@ -63,19 +63,19 @@ Nous n'avons pas pris:
 Voici un schéma de ce à quoi va ressembler le réseau pour la partie VoIP:
 ![voip](https://user-images.githubusercontent.com/93135833/164914829-14be4ea1-ffe5-4ea9-954f-fc0b182c54fb.png)
 
-**Légende:**
-1 - Poste du directeur
-2 - Poste de la secrétaire
-3 - Poste du hangar
-4 - Poste de l'atelier
-5 - Service comptable
-6 - Bureau des commerciaux
-7 - Téléphones des commerciaux externes
-8 - Téléphones des clients
-9 - Firewall
-10 - Serveur VoIP
+**Légende:**  
+1 - Poste du directeur  
+2 - Poste de la secrétaire  
+3 - Poste du hangar  
+4 - Poste de l'atelier  
+5 - Service comptable  
+6 - Bureau des commerciaux  
+7 - Téléphones des commerciaux externes  
+8 - Téléphones des clients  
+9 - Firewall  
+10 - Serveur VoIP  
 
-**Explication:**
+**Explication:**  
 Tout les postes internes à l'entreprise sont reliés dans un grand LAN qui est relié au serveur. Pour tout les contact extérieurs qui veulent joindre l'entreprise, les appels passeront par Internet pour joindre le serveur VoIP. Un firewall devra être mis entre Internet et le serveur pour plus de sécurité.
 
 ## Eléments de configuration (à compléter)
