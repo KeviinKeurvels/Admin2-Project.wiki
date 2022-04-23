@@ -142,7 +142,7 @@ Nous n'avons pas pris comme MTA:
 * Sendmail car Postfix est la même chose mais en plus sécurisé, rapide et en plus facile à administrer
 
 ### Schéma du réseau
-Voici un schéma de ce à quoi va ressembler le réseau:
+Voici un schéma de ce à quoi va ressembler le réseau pour la partie mail:
 ![mail](https://user-images.githubusercontent.com/93135833/164708036-f6e70858-1b89-4faf-9864-8326c6ef9896.png)
 
 
