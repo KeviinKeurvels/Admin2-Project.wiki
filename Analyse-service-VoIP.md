@@ -94,3 +94,26 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 - [ ]  Tester avec plusieurs appels
 - [ ]  Sécuriser le tout avec du TLS
 
+## Bibliographie 
+| N°  | Titre | Lien | 
+|---|---|---|
+| 1 | Asterisk (logiciel) - Wikipedia | https://fr.wikipedia.org/wiki/Asterisk_(logiciel) |
+| 2 | Asterisk: The Future of Telephony, 2nd Edition | https://www.oreilly.com/library/view/asterisk-the-future/9780596510480/ch08.html| 
+| 3 | FreeSWITCH- Wikipedia (Français)| https://fr.wikipedia.org/wiki/FreeSWITCH |
+| 4 | Site officiel de FreeSWITCH | https://freeswitch.com |
+| 5 | FreeSWITCH - Wikipedia (Anglais)| https://en.wikipedia.org/wiki/FreeSWITCH |
+| 6 | FreeSWITCH : Avis Clients, Tarif, Fonctionnalités & Alternatives| https://www.comparatif-logiciels.fr/logiciel/freeswitch/ |
+| 7 | Yate documentation officielle | https://docs.yate.ro/wiki/VoIP_Client |
+| 8 | Site officiel de Yate | http://yate.ro | 
+| 9 | Elastix - Wikipedia | https://en.wikipedia.org/wiki/Elastix |
+| 10 | Elastix Setup Guide | https://www.whichvoip.com/articles/elastix-setup-guide.htm |
+| 11 | Installation et Configuration d’Elastix | https://www.tutos.atomit.fr/2016/10/installation-et-configuration-delastix/ |  
+| 12 | Liste des modules pour Elastix | https://elastix.lumc.nl/doxygen/modules.html |
+
+| 13 | Postfix - Wikipedia | https://fr.wikipedia.org/wiki/Postfix |
+| 14 | procmail - Wikipedia | https://fr.wikipedia.org/wiki/Procmail |
+| 15 | Roundcube - Wikipedia | https://fr.wikipedia.org/wiki/Roundcube |
+| 16 | Sendmail - Wikipedia | https://fr.wikipedia.org/wiki/Sendmail |
+| 17 | TP9 : Configuration Apache | https://moodle.ephec.be/mod/book/view.php?id=220478&chapterid=44118 | 
+| 18 | Updating Apache to the Latest Version in Linux | https://docs.rackspace.com/support/how-to/updating-apache-to-the-latest-version-in-linux/ | 
+
