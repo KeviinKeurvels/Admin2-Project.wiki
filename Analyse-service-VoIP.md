@@ -59,6 +59,24 @@ Nous n'avons pas pris:
 - Elastix car aucun appel ne peut être passer (seulement les messages ou fichiers)
 - Kamailio et OpenSIPs  car, même si le niveau de sécurité proposée est intéressante, ils sont trop complexes à administrer pour un résultat similaire d'un point de vue service. De plus, ils est payant.
 - Linphone car il ne sera plus gratuit si jamais le client souhaite changer des aspects du service pour son utilisation professionnelle. 
+## Schéma du réseau
+Voici un schéma de ce à quoi va ressembler le réseau pour la partie VoIP:
+![voip](https://user-images.githubusercontent.com/93135833/164914829-14be4ea1-ffe5-4ea9-954f-fc0b182c54fb.png)
+
+**Légende:**
+1 - Poste du directeur
+2 - Poste de la secrétaire
+3 - Poste du hangar
+4 - Poste de l'atelier
+5 - Service comptable
+6 - Bureau des commerciaux
+7 - Téléphones des commerciaux externes
+8 - Téléphones des clients
+9 - Firewall
+10 - Serveur VoIP
+
+**Explication:**
+Tout les postes internes à l'entreprise sont reliés dans un grand LAN qui est relié au serveur. Pour tout les contact extérieurs qui veulent joindre l'entreprise, les appels passeront par Internet pour joindre le serveur VoIP. Un firewall devra être mis entre Internet et le serveur pour plus de sécurité.
 
 ## Eléments de configuration (à compléter)
 
@@ -81,18 +99,20 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 | 6 | FreeSWITCH : Avis Clients, Tarif, Fonctionnalités & Alternatives| https://www.comparatif-logiciels.fr/logiciel/freeswitch/ | 
 | 7 | FreeSWITCH - Wikipedia (Anglais)| https://en.wikipedia.org/wiki/FreeSWITCH|
 | 8 | FreeSWITCH- Wikipedia (Français)| https://fr.wikipedia.org/wiki/FreeSWITCH |
-| 9 | Installation et Configuration d’Elastix | https://www.tutos.atomit.fr/2016/10/installation-et-configuration-delastix/ | 
-| 10 | Linphone - Wikipedia| https://fr.wikipedia.org/wiki/Linphone | 
-| 11 | Liste des modules pour Elastix | https://elastix.lumc.nl/doxygen/modules.html |
-| 12 | Kamailio - Wikipedia | https://en.wikipedia.org/wiki/Kamailio |
-| 13 | Modules Kamailio | http://www.kamailio.net/docs/modules/5.2.x/modules/websocket.html |
-| 14 | Modules Linphone| https://download.linphone.org/releases/docs/liblinphone/4.5/c/modules.html |
-| 15 | OpenSIPS - Wikipedia | https://fr.wikipedia.org/wiki/OpenSIPS |
-| 16 | Site officiel de FreeSWITCH | https://freeswitch.com |
-| 17| Site officiel Linphone | https://linphone.org/ |
-| 18 | Site officiel OpenSIPS | https://www.opensips.org | 
-| 19 | Site officiel de Yate | http://yate.ro | 
-| 20 | Yate documentation officielle | https://docs.yate.ro/wiki/VoIP_Client |
+| 9 | Guide to the Public Switched Telephone Network (PSTN)| https://telnyx.com/resources/what-is-pstn |
+| 10 | Installation et Configuration d’Elastix | https://www.tutos.atomit.fr/2016/10/installation-et-configuration-delastix/ | 
+| 11 | Linphone - Wikipedia| https://fr.wikipedia.org/wiki/Linphone | 
+| 12 | Liste des modules pour Elastix | https://elastix.lumc.nl/doxygen/modules.html |
+| 13 | Kamailio - Wikipedia | https://en.wikipedia.org/wiki/Kamailio |
+| 14 | Modules Kamailio | http://www.kamailio.net/docs/modules/5.2.x/modules/websocket.html |
+| 15 | Modules Linphone| https://download.linphone.org/releases/docs/liblinphone/4.5/c/modules.html |
+| 16 | OpenSIPS - Wikipedia | https://fr.wikipedia.org/wiki/OpenSIPS |
+| 17 | Site officiel de FreeSWITCH | https://freeswitch.com |
+| 18| Site officiel Linphone | https://linphone.org/ |
+| 19 | Site officiel OpenSIPS | https://www.opensips.org | 
+| 20 | Site officiel de Yate | http://yate.ro | 
+| 21 | Qu'est ce qu'un système PBX ? | https://voxsun.com/fr/news/quest-ce-quun-systeme-pbx/ | 
+| 22 | Yate documentation officielle | https://docs.yate.ro/wiki/VoIP_Client |
 
 
 
