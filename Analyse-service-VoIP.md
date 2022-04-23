@@ -36,7 +36,10 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 
 ## Comparatif 
 
-**_Asterisk:_**
+| | Documentation | Fonctionnalités | Mises à jour | Utilisation | Protocole(s) supporté(s) | 
+| Asterisk | Documentation | Fonctionnalités | Mises à jour | Utilisation | Protocole(s) supporté(s) | 
+
+**_:_**
 >- Documentation abondante
 >- Transfert d'appel  et Blind Transfert (ne pas décrocher et directement transférer l'appel)
 >- Appel en attente
