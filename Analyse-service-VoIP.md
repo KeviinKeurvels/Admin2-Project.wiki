@@ -54,11 +54,11 @@ Nous devons mettre en place un serveur de téléphonie VoIp configuré pour rép
 Nous avons choisi Asterisk car c'est l'un des services VoIP les plus complets, ayant une bonne sécurité, n'étant pas trop dur à administrer et comprenant tout les points demandés par le client. De plus, vu sa documentation abondante, l'administrateur pourra facilement et **rapidement** régler un soucis lié au service.
 
 Nous n'avons pas pris:
-- Freeswitch car, bien que complet, est plus compliqué à administré pour un résultat similaire. Il dispose tout de mêmes d'outils puissants mais non demandés pour le moment par le client. Il est aussi payant pour une utilisation professionel.
+- Freeswitch car, bien que complet, est plus compliqué à administré pour un résultat similaire. Il dispose tout de mêmes d'outils puissants mais non demandés pour le moment par le client. Il est aussi payant pour une utilisation professionnelle.[6]
 - Yate car il n'a pas une documentation suffisante pour facilement administré le tout
-- Elastix car aucun appel ne peut être passer (seulement les messages ou fichiers)
-- Kamailio et OpenSIPs  car, même si le niveau de sécurité proposée est intéressante, ils sont trop complexes à administrer pour un résultat similaire d'un point de vue service. De plus, ils est payant.
-- Linphone car il ne sera plus gratuit si jamais le client souhaite changer des aspects du service pour son utilisation professionnelle. 
+- Elastix car aucun appel ne peut être passer (seulement les messages ou fichiers)[5]
+- Kamailio et OpenSIPs  car, même si le niveau de sécurité proposée est intéressante, ils sont trop complexes à administrer pour un résultat similaire d'un point de vue service. De plus, ils est payant.[13]
+- Linphone car il ne sera plus gratuit si jamais le client souhaite changer des aspects du service pour son utilisation professionnelle[19]. 
 ## Schéma du réseau
 Voici un schéma de ce à quoi va ressembler le réseau pour la partie VoIP:
 ![voip](https://user-images.githubusercontent.com/93135833/164914829-14be4ea1-ffe5-4ea9-954f-fc0b182c54fb.png)
