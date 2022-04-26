@@ -100,7 +100,16 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 - [ ]  Créer les utilisateurs
 - [ ]  Configurer les utilisateurs en leurs donnant leurs droits.
 - [ ]  Tester avec plusieurs appels
+- [ ]  Configurer une boîte vocale un poste
+- [ ]  Tester avec plusieurs messages sur le répondeur
+- [ ]  Configurer une boîte vocale par poste
+- [ ]  Configurer la possibilité d'avoir des appels de groupe pour 3 personnes
+- [ ]  Configurer la possibilité d'avoir des appels de groupe pour plusieurs personnes
+- [ ]  Configurer les appels venant de l'extérieur pour un poste de l'entreprise
+- [ ]  Configurer les appels venant de l'intérieur de l'entreprise vers un numéro hors de l'entreprise
 - [ ]  Sécuriser le tout avec du TLS
+- [ ]  **Optionnel:** Configurer pour les appels en visio-conférences entre deux postes internes
+- [ ]  **Optionnel:** Configurer pour les appels en visio-conférences entre un poste interne et un poste externe
 
 ## Bibliographie 
 | N°  | Titre | Lien | 
