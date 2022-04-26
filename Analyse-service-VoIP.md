@@ -76,9 +76,21 @@ Voici un schéma de ce à quoi va ressembler le réseau pour la partie VoIP:
 10 - Serveur VoIP  
 
 **Explication:**  
-Tout les postes internes à l'entreprise sont reliés dans un grand LAN qui est relié au serveur. Pour tout les contact extérieurs qui veulent joindre l'entreprise, les appels passeront par Internet pour joindre le serveur VoIP. Un firewall devra être mis entre Internet et le serveur pour plus de sécurité.
+Tout les postes internes à l'entreprise sont reliés dans un grand LAN qui est relié au serveur. Pour tout les contact extérieurs qui veulent joindre l'entreprise, les appels passeront par Internet pour joindre le serveur VoIP. Un firewall devra être mis entre Internet et le serveur pour plus de sécurité.  
+Pour le plan de numérotation, nous avons décidé de prendre des codes à 3 chiffres pour garantir que, même si l'entreprise s'agrandi, nous ne devrons pas changer tout les numéros.
 
 Pour le schéma complet, [cliquez-ici](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Sch%C3%A9ma-WoodyToys)
+
+**Plan de numérotation:**  
+| Poste | Numérotation | Justification |
+|---|---|---|
+| Poste de la direction| 001 | Nous avons mis le numéro 001 pour la direction car c'est l'un des numéros prioritaires qui doivent, du coup, être les premiers numéros |
+| Poste de la secrétaire| 002 |  Nous avons mis le numéro 002 pour la secrétaire car c'est l'un des numéros prioritaires qui doivent, du coup, être les premiers numéros  | 
+| Poste du hangar | 040 | Nous avons mis le numéro 040 pour le hangar pour laisser les numéros entre 002 et 040 pour les numéros/postes importants| 
+| Poste de l'atelier  | 041 | Nous avons mis le numéro 041 pour l'atelier car il est fréquemment en contact avec le hangar. Cela facilite la mémorisation des numéros| 
+| Service comptable (joindre le premier comptable disponible) | 100 | Nous avons mis le numéro 100 pour joindre le premier comptable car le service comptable occupe tout les numéros de 100 à 199. Vu que c'est le premier numéro dans la liste, cela sera plus simple pour la numérotation |
+| Service comptable (postes) | 101-199| Nous avons mis les numéros 101 à 199 pour les postes du service comptable car le service comptable occupe tout les numéros de la première centaine mais que le premier est pris par le numéro pour joindre rapidement le premier comptable disponible|
+| Bureau des commerciaux (postes) | 200-299| Nous avons mis les numéros 200 à 299 pour les postes du bureau des commerciaux car, de cette façon, ils peuvent occuper toute la deuxième centaine et c'est plus facile pour la mémorisation | 
 
 ## Eléments de configuration (à compléter)
 
