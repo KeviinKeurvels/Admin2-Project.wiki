@@ -4,10 +4,9 @@ Toutes les fonctionnalités ont été configurées ([Liste des tâches à faire]
 
 Voici les fonctionnalités qui fonctionnent : 
 
-- Fonctionnalité 1
-- Fonctionnalité 2
-- ... 
+- Le site www.l1-3.be fonctionne et est consultable
+- Le site b2b.l1-3.be fonctionne et est consultable
 
 Ne fonctionnent pas : 
 
-- Fonctionnalité X : Accès refusés aux clients internes.  Message de log : <..... >.  Pistes suivies : <........ >
+Tout fonctionne :)
