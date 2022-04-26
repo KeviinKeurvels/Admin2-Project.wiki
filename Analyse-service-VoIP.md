@@ -78,6 +78,8 @@ Voici un schéma de ce à quoi va ressembler le réseau pour la partie VoIP:
 **Explication:**  
 Tout les postes internes à l'entreprise sont reliés dans un grand LAN qui est relié au serveur. Pour tout les contact extérieurs qui veulent joindre l'entreprise, les appels passeront par Internet pour joindre le serveur VoIP. Un firewall devra être mis entre Internet et le serveur pour plus de sécurité.
 
+Pour le schéma complet, [cliquez-ici](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Sch%C3%A9ma-WoodyToys)
+
 ## Eléments de configuration (à compléter)
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
