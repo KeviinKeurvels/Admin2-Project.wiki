@@ -2,7 +2,7 @@ Ceci est l'analyse du DNS publique. Tout ce qui concerne les DNS privé, forward
 
 # Besoins techniques
  
-Nous devons mettre en place un name server qui réponds aux requêtes venant de l'extérieur, un soa publique. 
+Nous devons mettre en place un name server qui réponds aux requêtes venant de l'extérieur, un soa publique. Celui-ci doit pouvoir indiquer les IP des machines suivantes : serveur web, serveur VoIP, serveur Mail.
 
 # Identification et comparaison des solutions possibles
 
@@ -26,11 +26,19 @@ Nous devons mettre en place un name server qui réponds aux requêtes venant de 
 
 ## Comparatif 
 
+Nous voulons aussi mettre en place un service DNS interne (SOA privé, forwarder, resolver) et nous avons décidé d'utiliser le même type de serveur pour tous. Il nous faut donc un type de serveur qui puisse être serveur autoritaire, et servir de forwarder. Être cache est avantageux pour garder en mémoire des résultats de requêtes. Cela améliore la rapidité.
+
+Google Cloud DNS est entièrement géré par Google. Nous ne pouvons donc pas prendre ce choix. On configure le DNS par une interface visuelle facilement accessible. De ce fait une personne n'y connaissant rien peut très facilement y avoir accès et bousiller la configuration. 
+
+La présence de DNSSEC, DNS over HTTPS et TSIG permet plus de sécurité. Leur présence est du coup un grand plus.
+Le principe de split horizon est très intéressant mais nous allons de toute manière séparer en deux le SOA en un SOA interne et un SOA externe. La présence de split horizon n'est donc pas obligatoire. L'utilisation de IPv6 est attirante pour les évolutions à venir.
+
+La possibilité d'utiliser IPv6 est avantageuse dans le cas où notre client utilise IPv6 dans son réseau. L'avoir ou pas n'est pas forcément un élément qui va définir notre choix mais nous nous le notons quand même.
+
 |   | Fonction | DNSSEC | TSIG | split horizon | DNS over HTTPS | IPv6 | Accessibilité |
 |---|---|---|---|---|---|---|---|
 | BIND | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
 | PowerDNS | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
-| Google Coud DNS | Géré par Google | DNSSEC | TSIG | split horizon | DNS over HTTPS | IPv6 | payant |
 | Dnsmasq | Cache | oui | non | partiel | / | oui | gratuit |
 | djbdns | Différents types (forwarder+cache, Authoritative, blacklist, ...) | partiel | non | oui | non | partiel/oui | gratuit|
 | KnotDNS | Authoritative | oui | oui | oui | non | oui | gratuit |
@@ -67,20 +75,18 @@ Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augm
 
 ## Choix, descriptif précis et justification de la solution
 
->### BIND9
 
-Nous avons besoin de serveurs authoritative et resolver. Nous pensons qu'il est mieux que ces deux serveurs aient le même software/ soient de même type. Cela supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
+Comme dit plus haut nous supprimons Google Cloud DNS des choix car tout est entièrement géré par Google.
+En voulant prendre un serveur DNS pouvant servir supprime déjà Dnsmasq, KnotDNS, NSD, pdnsd, Unbound et Yadifa de notre liste.
 
-DNSSEC et DNS over HTTPS permettent plus de sécurité. Leur présence est du coup un grand plus.
-Le principe de split horizon est très intéressant mais nous allons de toute manière séparer en deux le SOA en un SOA interne et un SOA externe. La présence de split horizon n'est donc pas obligatoire. L'utilisation de IPv6 est attirante pour les évolutions à venir.
-On enlève donc de notre liste:
+On enlève également des choix:
 - djbdns: **PAS** de DNS over HTTPS, gère IPv6 et DNSSEC partiellement
 - MaraDNS: **PAS** de DNSSEC et gère partiellement IPv6
 - Posadis: **PAS** de DNSSEC
 
-Nous avons décidé d'éliminer Google cloud DNS de nos choix car payant et aussi dû au fait que beaucoup de choses sont gérées par Google. On configure le DNS par une interface visuelle facilement accessible. De ce fait une personne n'y connaissant rien peut très facilement y avoir accès et bousiller la configuration. 
-
 Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure64. Nous allons nous orienter vers une solution gratuite ce qui nous laisse le choix entre BIND9 et PowerDNS. Chacun a ses avantages et inconvénients mais nous avons décidé d'utiliser BIND9 .
+
+>### BIND9
 - IPv6
 - load balancing
 - DNSSEC
@@ -92,19 +98,38 @@ Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure6
 
 
 
-Malgré le choix que nous avons fait (que nous recommandons) pour implémenter le DNS, la décision finale reviendra au client.
-
-
 ## Eléments de configuration (à compléter)
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
 
-- [ ] Créer trois containers docker bind9.
-- [ ] Configurer le fichier named.conf du soa publique.
-- [ ] Configurer le fichier named.conf du soa privé.
-- [ ] Configurer le fichier named.conf du forwarder (pour l'accès internet).
-- [ ] Configurer le fichier de zone du réseau pour le soa publique.
-- [ ] Configurer le fichier de zone du réseau pour le soa privé.
-- [ ] Vérifier que le soa publique et privé répondent aux requêtes DNS.
-- [ ] Vérifier que le forwarder transmets bien les requêtes à d'autres serveurs DNS de plus haut niveau (et qu'on reçoit une réponse de ceux-ci). 
+- [X] Installer bind9 sur le serveur.
+- [X] Configurer le fichier named.conf.
+- [X] Configurer le fichier de zone du réseau.
+- [X] Vérifier que le soa publique réponds à des requêtes venant de l'extérieur (ex : dig www.woodytoys.be)
 
+
+## Bibliographie 
+| N°  | Auteur | Date | Titre | Lien | 
+|---|---|---|---|---|
+| 1 |La communauté mais validé par des administrateurs|5 Mai 2021| Asterisk (logiciel) - Wikipedia | https://fr.wikipedia.org/wiki/Asterisk_(logiciel) |
+| 2 |Jim Van Meggelen|Août  2007| Asterisk: The Future of Telephony, 2nd Edition | https://www.oreilly.com/library/view/asterisk-the-future/9780596510480/ch08.html|
+| 3 |Inconnu |23 Décembre 2020| Comparatifs des logiciels VoIP - Kamailio | https://open-source-guide.com/Solutions/Infrastructure/Voip-telephonie/Kamailio |
+| 4 |Inconnu |Inconnu | Elastix Setup Guide | https://www.whichvoip.com/articles/elastix-setup-guide.htm |
+| 5 |La communauté mais validé par des administrateurs|5 Avril 2022| Elastix - Wikipedia | https://en.wikipedia.org/wiki/Elastix |
+| 6 |Inconnu |Inconnu | FreeSWITCH : Avis Clients, Tarif, Fonctionnalités & Alternatives| https://www.comparatif-logiciels.fr/logiciel/freeswitch/ | 
+| 7 |La communauté mais validé par des administrateurs|20 Janvier 2022| FreeSWITCH - Wikipedia (Anglais)| https://en.wikipedia.org/wiki/FreeSWITCH|
+| 8 |La communauté mais validé par des administrateurs|11 Mars 2022| FreeSWITCH- Wikipedia (Français)| https://fr.wikipedia.org/wiki/FreeSWITCH |
+| 9 |Brian Segal|15 Février 2021| Guide to the Public Switched Telephone Network (PSTN)| https://telnyx.com/resources/what-is-pstn |
+| 10 |joel (pseudo)|17 Octobre 2016| Installation et Configuration d’Elastix | https://www.tutos.atomit.fr/2016/10/installation-et-configuration-delastix/ | 
+| 11 |La communauté mais validé par des administrateurs|1 Avril 2022| Linphone - Wikipedia| https://fr.wikipedia.org/wiki/Linphone | 
+| 12 |Inconnu|14 Juin 2021| Liste des modules pour Elastix | https://elastix.lumc.nl/doxygen/modules.html |
+| 13 |La communauté mais validé par des administrateurs|23 Août 2021| Kamailio - Wikipedia | https://en.wikipedia.org/wiki/Kamailio |
+| 14 |Peter Dunkley|Inconnu| Modules Kamailio | http://www.kamailio.net/docs/modules/5.2.x/modules/websocket.html |
+| 15 |Inconnu|Inconnu| Modules Linphone| https://download.linphone.org/releases/docs/liblinphone/4.5/c/modules.html |
+| 16 |La communauté mais validé par des administrateurs|27 Mai 2013| OpenSIPS - Wikipedia | https://fr.wikipedia.org/wiki/OpenSIPS |
+| 17 |Inconnu|2020| Site officiel de FreeSWITCH | https://freeswitch.com |
+| 18|Inconnu|2020| Site officiel Linphone | https://linphone.org/ |
+| 19 |Inconnu|23 Avril 2022| Site officiel OpenSIPS | https://www.opensips.org | 
+| 20 |Inconnu|Inconnu| Site officiel de Yate | http://yate.ro | 
+| 21 |Inconnu|Inconnu| Qu'est ce qu'un système PBX ? | https://voxsun.com/fr/news/quest-ce-quun-systeme-pbx/ | 
+| 22 |Inconnu|3 Avril 2013| Yate documentation officielle | https://docs.yate.ro/wiki/VoIP_Client |
