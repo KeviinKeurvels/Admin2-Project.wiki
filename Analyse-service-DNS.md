@@ -1,138 +1,49 @@
+Ceci est l'analyse du DNS publique. Tout ce qui concerne les DNS privé, forwarder et resolver se trouve dans la section [Services internes](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Analyse-services-internes).
+
 # Besoins techniques
-
-Traduction du CdC en besoins techniques.  
-
-Notre client, Mr Cooper, souhaiterait pour son réseau trois fonctionnalités principales:
-1. Un accès à internet pour tous les utilisateur du réseau interne.
-2. Un accès à l'intranet (services internes) pour tous les utilisateurs du réseau interne.
-3. Un accès au site web de l'entreprise, www.woodytoys.be, par toute personne externe au réseau.
-
-Nous devons mettre en place:
-- Un resolver : Effectue des requêtes vers le SOA interne pour l'accès intranet + vers des SOA en dehors du domaine pour l'accès internet
-
-- Un serveur responsable pour la zone du domaine woodytoys.be (SOA privé). Il n'y a pas de sous-domaines, il ne faut donc pas d'autres name servers responsable pour des sous-domaines.
-
-- Un serveur responsable de la zone qui répond aux requêtes venant de l'extérieur (SOA publique).
-
-
-Il est également envisageable d'utiliser un Forwarder ainsi qu'un Proxy HTTP pour augmenter la sécurité. Cet aspect sera vu plus tard pour la sécurisation du DNS.
-
-"L’entreprise souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms." [1](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Bibliographie)
-
+ 
+Nous devons mettre en place un name server qui réponds aux requêtes venant de l'extérieur, un soa publique. 
 
 # Identification et comparaison des solutions possibles
 
 
 ## Descriptif des solutions possibles
-- A. BIND: authoritative + resolver + cache
-- B. PowerDNS: authoritative + resolver + cache
+- A. BIND: authoritative + forwarder + cache
+- B. PowerDNS: authoritative + forwarder + cache
 - C. Google cloud DNS : DNS externe géré par Google
 - D. Dnsmasq: serveur de cache DNS 
-- E. djbdns: plusieurs types de serveurs différents (revolver+cache, Authoritative, blacklist, ...)
+- E. djbdns: plusieurs types de serveurs différents (forwarder+cache, Authoritative, blacklist, ...)
 - F. KnotDNS: authoritative
-- G. Microsoft DNS: authoritative + resolver + cache
+- G. Microsoft DNS: authoritative + forwarder + cache
 - H. NSD: authoritative
 - I. pdnsd: principalement utilisé pour le cache.
-- J. MaraDNS: authoritative + resolver + caching
-- K. Posadis: authoritative + resolver + caching
-- L. Secure64: Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (resolver + caching)
-- M. Unbound:  resolver + caching
+- J. MaraDNS: authoritative + forwarder + caching
+- K. Posadis: authoritative + forwarder + caching
+- L. Secure64: Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (forwarder + caching)
+- M. Unbound:  forwarder + caching
 - N. Yadifa: authoritative
 
 
 ## Comparatif 
 
-**_BIND9:_**
->- DNSSEC 
->- TSIG
->- gère IPv6
->- split horizon
->- DNS over HTTPS
->- gratuit
+|   | Fonction | DNSSEC | TSIG | split horizon | DNS over HTTPS | IPv6 | Accessibilité |
+|---|---|---|---|---|---|---|---|
+| BIND | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
+| PowerDNS | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
+| Google Coud DNS | Géré par Google | DNSSEC | TSIG | split horizon | DNS over HTTPS | IPv6 | payant |
+| Dnsmasq | Cache | oui | non | partiel | / | oui | gratuit |
+| djbdns | Différents types (forwarder+cache, Authoritative, blacklist, ...) | partiel | non | oui | non | partiel/oui | gratuit|
+| KnotDNS | Authoritative | oui | oui | oui | non | oui | gratuit |
+| Microsoft DNS | Authoritative/Forwarder/Cache | oui | oui | oui | non | oui | payant |
+| NSD | Authoritative | oui | oui | non | non | oui | gratuit |
+| pdnsd | Principalement utilisé pour le cache | non | partiel | partiel | / | oui | gratuit |
+| MaraDNS | Authoritative/Forwarder/Cache | non | non | non | / | partiel | gratuit |
+| Posadis | Authoritative/Forwarder/Cache | non | non | non | / | oui | gratuit |
+| Secure64 | Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (forwarder + caching) | oui |  Authority oui, Cache non | oui | / | oui | payant |
+| Unbound | Forwarder/Cache | oui | non | oui | oui | oui | gratuit |
+| Yadifa | Authoritative | oui | oui | non | non | oui | gratuit |
 
-**_PowerDNS:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- DNS over HTTPS
->- gratuit
 
-**_Google Cloud DNS:_**
->- géré par Google !
->- payant, [prix](https://cloud.google.com/dns/pricing)
-
-**_Dnsmasq:_**
->- DNSSEC
->- gère IPv6
->- gratuit
-
-**_djbdns:_**
->- split horizon
->- gratuit 
->- gère partiellement IPv6
->- **PAS** de TSIG, ni DNS over HTTPS
->- DNSSEC partiel
-> dbndns, un fork de djbdns, gère complètement IPv6
-
-**_KnotDNS:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- split horizon
->- **PAS** de DNS over HTTPS
->- gratuit
-
-**_Microsoft DNS:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- split horizon
->- DNS over HTTPS
->- payant, [prix](https://azure.microsoft.com/en-us/pricing/details/dns/)
-
-**_NSD:_**
->- DNSSEC
->- TSIG
->- gère IPv6
->- **PAS** de split horizon, ni DNS over HTTPS
->- gratuit
-
-**_pdnsd:_**
->- gère IPv6
->- TSIG partiel
->- **PAS** de DNSSEC
->- split horizon partiel
->- gratuit
-
-**_MaraDNS:_**
->- IPv6 partiel
->- **PAS** de DNSSEC, TSIG et split horizon
->- gratuit
-
-**_Posadis:_**
->- gère IPv6
->- **PAS** de DNSSEC, TSIG et split horizon
->- gratuit
-
-**_Secure64 DNS:_**
->- DNSSEC
->- TSIG pour Authority mais **PAS** pour Cache
->- IPv6
->- split horizon
->- payant
-
-**_Unbound:_**
->- DNSSEC
->- IPv6
->- split horizon
->- DNS over HTTPS
->- **PAS** de TSIG
-
-**_YADIFA:_**
->- DNSSEC
->- IPv6
->- TSIG
->- **PAS** de split horizon, ni DNS over HTTPS
 
 **<ins>DNSSEC:</ins>**
 
