@@ -3,9 +3,30 @@ Cette section affiche le schéma WoodyToys global et présente les éléments gl
 ## Schéma physique
 Ce schéma représente le réseau woodytoys.be tel qu'il sera une fois installé chez le client.
 
-![schema_physique](https://user-images.githubusercontent.com/94830560/165656554-587a31fa-4d79-45d4-a143-e2ff34a070d3.png)
+![schema_physique](https://user-images.githubusercontent.com/94830560/165722210-b3f04043-3121-4362-afd5-091c78a6da53.png)
 
-Soit 156.32.187.21, l'adresse publique du réseau woodytoys.be.
+On a ici une vue du réseau privé woodytoys. Ce réseau à l'adresse 172.19.0.0 /16.
+
+156.32.187.21 est l'adresse publique du réseau woodytoys.be.
+
+### DMZ (172.19.1.0 /24) :
+Ensemble des machines ayant un contact direct avec l'extérieur.
+- ns.woodytoys.be, 172.19.1.1, SOA publique, serveur autoritaire du domaine. (zone?)
+- web.woodytoys.be, 172.19.1.2, serveur web. 
+- mail.woodytoys.be, 172.19.1.3, serveur mail.
+- voip.woodytoys.be
+
+### Postes utilisateurs (172.19.2.0 /24) :
+Contient tous les postes client (ordinateurs, téléphones, ...) du réseau. On les regroupe par localisation : 
+1) Direction
+2) Secrétariat
+3) Service comptable
+4) Bureaux des commerciaux
+5) Atelier
+6) Hangar
+
+### Secured zone : / Autres serveurs : 
+-> ?????? Voir avec Kevin
 
 
 
