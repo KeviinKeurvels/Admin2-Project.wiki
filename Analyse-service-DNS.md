@@ -22,6 +22,7 @@ Nous devons mettre en place un name server qui réponds aux requêtes venant de 
 - L. Secure64: Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (forwarder + caching)
 - M. Unbound:  forwarder + caching
 - N. Yadifa: authoritative
+
 [2]
 
 
@@ -38,42 +39,44 @@ La possibilité d'utiliser IPv6 est avantageuse dans le cas où notre client uti
 
 |   | Fonction | DNSSEC | TSIG | split horizon | DNS over HTTPS | IPv6 | Accessibilité |
 |---|---|---|---|---|---|---|---|
-| BIND | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
-| PowerDNS | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
+| BIND [20][21][22] | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
+| PowerDNS [11][12] | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
 | Dnsmasq [3] | Cache | oui | non | partiel | / | oui | gratuit | 
-| djbdns | Différents types (forwarder+cache, Authoritative, blacklist, ...) | partiel | non | oui | non | partiel/oui | gratuit|
-| KnotDNS | Authoritative | oui | oui | oui | non | oui | gratuit |
-| Microsoft DNS | Authoritative/Forwarder/Cache | oui | oui | oui | non | oui | payant |
-| NSD | Authoritative | oui | oui | non | non | oui | gratuit |
-| pdnsd | Principalement utilisé pour le cache | non | partiel | partiel | / | oui | gratuit |
-| MaraDNS | Authoritative/Forwarder/Cache | non | non | non | / | partiel | gratuit |
-| Posadis | Authoritative/Forwarder/Cache | non | non | non | / | oui | gratuit |
-| Secure64 | Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (forwarder + caching) | oui |  Authority oui, Cache non | oui | / | oui | payant |
-| Unbound | Forwarder/Cache | oui | non | oui | oui | oui | gratuit |
-| Yadifa | Authoritative | oui | oui | non | non | oui | gratuit |
+| djbdns [4] | Différents types (forwarder+cache, Authoritative, blacklist, ...) | partiel | non | oui | non | partiel/oui | gratuit|
+| KnotDNS [5] | Authoritative | oui | oui | oui | non | oui | gratuit |
+| Microsoft DNS [7] | Authoritative/Forwarder/Cache | oui | oui | oui | non | oui | payant |
+| NSD [8] | Authoritative | oui | oui | non | non | oui | gratuit |
+| pdnsd [9] | Principalement utilisé pour le cache | non | partiel | partiel | / | oui | gratuit |
+| MaraDNS [6][15] | Authoritative/Forwarder/Cache | non | non | non | / | partiel | gratuit |
+| Posadis [10] | Authoritative/Forwarder/Cache | non | non | non | / | oui | gratuit |
+| Secure64 [13][14][16]| Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (forwarder + caching) | oui |  Authority oui, Cache non | oui | / | oui | payant |
+| Unbound [17]| Forwarder/Cache | oui | non | oui | oui | oui | gratuit |
+| Yadifa [18][19]| Authoritative | oui | oui | non | non | oui | gratuit |
 
 [2]
 
 
 **<ins>DNSSEC:</ins>**
 
-Protocole de sécurité pour le DNS. Sécurise le canal de communication et les données de bout en bout. "DNSSEC signe cryptographiquement les enregistrements DNS et met cette signature dans le DNS."
+Protocole de sécurité pour le DNS. Sécurise le canal de communication et les données de bout en bout. "DNSSEC signe cryptographiquement les enregistrements DNS et met cette signature dans le DNS." [23]
 
 **<ins>TSIG:</ins>**
 
-"Utilisé par le DNS pour fournir une forme d'authentification pour les mises à jour dynamique des DB DNS." Il y a un hachage unidirectionnel.
+"Utilisé par le DNS pour fournir une forme d'authentification pour les mises à jour dynamique des DB DNS." Il y a un hachage unidirectionnel. [24]
 
 **<ins>split horizon:</ins>**
 
-Séparation physique ou logique des informations de DNS interne et DNS externe. On aura une paire d'adresses et en fonction de si la requête DNS vient de l'intranet ou de l'internet on répondra en donnant l'adresse IP privée ou publique. Similaire au principe d'utilisation d'un SOA interne et un SOA externe.
+Séparation physique ou logique des informations de DNS interne et DNS externe. On aura une paire d'adresses et en fonction de si la requête DNS vient de l'intranet ou de l'internet on répondra en donnant l'adresse IP privée ou publique. Similaire au principe d'utilisation d'un SOA interne et un SOA externe. [25]
 
 Ajoute de la sécurité et de la confidentialité.
 - On sépare les informations privées et publiques
 - Avec une adresse privée, une machine dans l'intranet ne doit pas passer par un routeur pour en rejoindre une autre qui se trouve dans ce même intranet. -> limite le transfert d'informations pouvant être utilisé par quelqu'un de mal intentionné.
 
+[25]
+
 **<ins>DNS over HTTPS:</ins>**
 
-Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augmente la sécurité et la confidentialité (empêché le ["man-in-the-middle"](https://fr.wikipedia.org/wiki/Attaque_de_l%27homme_du_milieu)), ainsi que les performances.
+Protocole permettant d'effectuer une résolution DNS à distance via HTTPS. Augmente la sécurité et la confidentialité (empêché le ["man-in-the-middle"](https://fr.wikipedia.org/wiki/Attaque_de_l%27homme_du_milieu)), ainsi que les performances. [26]
 
 ## Choix, descriptif précis et justification de la solution
 
@@ -96,6 +99,8 @@ Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure6
 - split horizon
 - DNS over HTTPS
 - beaucoup de ressources en ligne
+
+[20][21][22]
 
 
 
@@ -127,7 +132,7 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 | 12 |Inconnu|Inconnu| Site officiel PowerDNS | https://www.powerdns.com | 
 | 13 |La communauté mais validé par des administrateurs|10 Février 2021| Secure64 Software - Wikipedia | https://en.wikipedia.org/wiki/Secure64_Software |
 | 14 |Inconnu|Inconnu| Secure64 DNS Cache - site officiel Secure64 | https://secure64.com/products/secure64-dns-cache/ |
-| 15 |La communauté mais validé par des administrateurs|Inconnu| Modules Kamailio | http://www.kamailio.net/docs/modules/5.2.x/modules/websocket.html |
+| 15 |Inconnu|Inconnu| Site officiel MaraDNS | https://maradns.samiam.org |
 | 16 |Inconnu|Inconnu| Secure64 DNS Authority - site officiel Secure64 | https://secure64.com/products/secure64-dns-authority/ |
 | 17 |La communauté mais validé par des administrateurs|15 Décembre 2021| Unbound (DNS server) - Wikipedia | https://en.wikipedia.org/wiki/Unbound_(DNS_server) |
 | 18 |La communauté mais validé par des administrateurs|2 Mars 2022| YADIFA - Wikipedia | https://en.wikipedia.org/wiki/YADIFA|
