@@ -76,7 +76,9 @@ Par exemple, voici une configuration pour l'exemple susmentionné d'un site s'ap
 >         _**# vim: syntax=apache ts=4 sw=4 sts=4 sr noe**_t
 
 * Pour finir, dans le répertoire au chemin _**/var/log/apache2**_, un répertoire qui aura le même nom que la première partie de l'intitulé du site web (par exemple, pour le site _**"test.woodytoys.be"**_, le répertoire s'appellera **test**) devra être créé.
-* Il ne reste plus qu'à copier les fichiers **_access.log_** et **_error.log_** dans le répertoire créé à l'étape juste avant
+* Il ne reste plus qu'à copier les fichiers **_access.log_** et **_error.log_** dans le répertoire créé à l'étape juste avant.
+* La dernière étape est de mettre la commande  **$ aendir <le nom du fichier de configuration>** pour activer la configuration sur le serveur.  
+L'exemple, avec notre page test citée plus haut, la commande serait **$ aendir test-woodytoys.conf**
 * **_ATTENTION_**: le service Apache devra être relancé via la commande suivante:  
 **$ sudo apache2ctl restart**
 # Troubleshooting
