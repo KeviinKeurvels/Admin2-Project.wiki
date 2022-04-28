@@ -3,7 +3,7 @@ Cette section affiche le schéma WoodyToys global et présente les éléments gl
 ## Schéma physique
 Ce schéma représente le réseau woodytoys.be tel qu'il sera une fois installé chez le client.
 
-![schema_physique](https://user-images.githubusercontent.com/94830560/165761819-524a89da-7314-4a98-9582-4fe45ab259e8.png)
+![schema_physique](https://user-images.githubusercontent.com/94830560/165762860-2713bb9f-d5f9-489d-bd71-c228bba3b488.png)
 
 On a ici une vue du réseau privé woodytoys. Ce réseau à l'adresse 172.19.0.0 /16.
 
@@ -25,8 +25,14 @@ Contient tous les postes client (ordinateurs, téléphones, ...) du réseau. On 
 5) Atelier
 6) Hangar
 
-### Secured zone : / Autres serveurs : 
--> ?????? Voir avec Kevin
+### Secured zone (172.19.3.0 /24) :
+Comprends l'ensemble des serveurs et machines devant être protégés de l'extérieur et l'intérieur.
+- soa.woodytoys.be, 172.19.3.1, SOA privé.
+
+### Autres serveurs (172.19.4.0 /24) : 
+- forwarder.woodytoys.be, 172.19.4.1
+- resolver.woodytoys.be, 172.19.4.2
+- dhcp.woodytoys.be
 
 
 
