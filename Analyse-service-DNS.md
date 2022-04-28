@@ -2,7 +2,7 @@ Ceci est l'analyse du DNS publique. Tout ce qui concerne les DNS privé, forward
 
 # Besoins techniques
  
-Nous devons mettre en place un name server qui réponds aux requêtes venant de l'extérieur, un soa publique. Celui-ci doit pouvoir indiquer les IP des machines suivantes : serveur web, serveur VoIP, serveur Mail.
+Nous devons mettre en place un name server qui réponds aux requêtes venant de l'extérieur, un soa publique. Celui-ci doit pouvoir indiquer les IP des machines suivantes : serveur web, serveur VoIP, serveur Mail. [1]
 
 # Identification et comparaison des solutions possibles
 
@@ -22,6 +22,7 @@ Nous devons mettre en place un name server qui réponds aux requêtes venant de 
 - L. Secure64: Secure64 DNS Authority (authoritative) + Secure64 DNS Cache (forwarder + caching)
 - M. Unbound:  forwarder + caching
 - N. Yadifa: authoritative
+[2]
 
 
 ## Comparatif 
@@ -39,7 +40,7 @@ La possibilité d'utiliser IPv6 est avantageuse dans le cas où notre client uti
 |---|---|---|---|---|---|---|---|
 | BIND | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
 | PowerDNS | Authoritative/Forwarder/Cache | oui | oui | oui | oui | oui | gratuit |
-| Dnsmasq | Cache | oui | non | partiel | / | oui | gratuit |
+| Dnsmasq [3] | Cache | oui | non | partiel | / | oui | gratuit | 
 | djbdns | Différents types (forwarder+cache, Authoritative, blacklist, ...) | partiel | non | oui | non | partiel/oui | gratuit|
 | KnotDNS | Authoritative | oui | oui | oui | non | oui | gratuit |
 | Microsoft DNS | Authoritative/Forwarder/Cache | oui | oui | oui | non | oui | payant |
@@ -51,6 +52,7 @@ La possibilité d'utiliser IPv6 est avantageuse dans le cas où notre client uti
 | Unbound | Forwarder/Cache | oui | non | oui | oui | oui | gratuit |
 | Yadifa | Authoritative | oui | oui | non | non | oui | gratuit |
 
+[2]
 
 
 **<ins>DNSSEC:</ins>**
@@ -111,25 +113,29 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 ## Bibliographie 
 | N°  | Auteur | Date | Titre | Lien | 
 |---|---|---|---|---|
-| 1 |La communauté mais validé par des administrateurs|5 Mai 2021| Asterisk (logiciel) - Wikipedia | https://fr.wikipedia.org/wiki/Asterisk_(logiciel) |
-| 2 |Jim Van Meggelen|Août  2007| Asterisk: The Future of Telephony, 2nd Edition | https://www.oreilly.com/library/view/asterisk-the-future/9780596510480/ch08.html|
-| 3 |Inconnu |23 Décembre 2020| Comparatifs des logiciels VoIP - Kamailio | https://open-source-guide.com/Solutions/Infrastructure/Voip-telephonie/Kamailio |
-| 4 |Inconnu |Inconnu | Elastix Setup Guide | https://www.whichvoip.com/articles/elastix-setup-guide.htm |
-| 5 |La communauté mais validé par des administrateurs|5 Avril 2022| Elastix - Wikipedia | https://en.wikipedia.org/wiki/Elastix |
-| 6 |Inconnu |Inconnu | FreeSWITCH : Avis Clients, Tarif, Fonctionnalités & Alternatives| https://www.comparatif-logiciels.fr/logiciel/freeswitch/ | 
-| 7 |La communauté mais validé par des administrateurs|20 Janvier 2022| FreeSWITCH - Wikipedia (Anglais)| https://en.wikipedia.org/wiki/FreeSWITCH|
-| 8 |La communauté mais validé par des administrateurs|11 Mars 2022| FreeSWITCH- Wikipedia (Français)| https://fr.wikipedia.org/wiki/FreeSWITCH |
-| 9 |Brian Segal|15 Février 2021| Guide to the Public Switched Telephone Network (PSTN)| https://telnyx.com/resources/what-is-pstn |
-| 10 |joel (pseudo)|17 Octobre 2016| Installation et Configuration d’Elastix | https://www.tutos.atomit.fr/2016/10/installation-et-configuration-delastix/ | 
-| 11 |La communauté mais validé par des administrateurs|1 Avril 2022| Linphone - Wikipedia| https://fr.wikipedia.org/wiki/Linphone | 
-| 12 |Inconnu|14 Juin 2021| Liste des modules pour Elastix | https://elastix.lumc.nl/doxygen/modules.html |
-| 13 |La communauté mais validé par des administrateurs|23 Août 2021| Kamailio - Wikipedia | https://en.wikipedia.org/wiki/Kamailio |
-| 14 |Peter Dunkley|Inconnu| Modules Kamailio | http://www.kamailio.net/docs/modules/5.2.x/modules/websocket.html |
-| 15 |Inconnu|Inconnu| Modules Linphone| https://download.linphone.org/releases/docs/liblinphone/4.5/c/modules.html |
-| 16 |La communauté mais validé par des administrateurs|27 Mai 2013| OpenSIPS - Wikipedia | https://fr.wikipedia.org/wiki/OpenSIPS |
-| 17 |Inconnu|2020| Site officiel de FreeSWITCH | https://freeswitch.com |
-| 18|Inconnu|2020| Site officiel Linphone | https://linphone.org/ |
-| 19 |Inconnu|23 Avril 2022| Site officiel OpenSIPS | https://www.opensips.org | 
-| 20 |Inconnu|Inconnu| Site officiel de Yate | http://yate.ro | 
-| 21 |Inconnu|Inconnu| Qu'est ce qu'un système PBX ? | https://voxsun.com/fr/news/quest-ce-quun-systeme-pbx/ | 
-| 22 |Inconnu|3 Avril 2013| Yate documentation officielle | https://docs.yate.ro/wiki/VoIP_Client |
+| 1 |Virginie Van den Schrieck|22 février 2022| Administration système et réseaux II Cahier des charges du projet | https://moodle.ephec.be/pluginfile.php/367381/mod_resource/content/0/Admin-II-Cdc-projet.pdf |
+| 2 |La communauté mais validé par des administrateurs|Octobre 2019 - Avril 2022| Comparison of DNS server software - Wikipedia | https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#Unbound|
+| 3 |La communauté mais validé par des administrateurs |Octobre 2015 - Avril 2022| dnsmasq - Wikipedia | https://en.wikipedia.org/wiki/Dnsmasq |
+| 4 |La communauté mais validé par des administrateurs |Janvier 2011 - Juin 2021 | Djbdns - Wikipedia | https://en.wikipedia.org/wiki/Djbdns |
+| 5 |La communauté mais validé par des administrateurs|Aout 2018 - Avril 2022| Knot DNS - Wikipedia | https://en.wikipedia.org/wiki/Knot_DNS |
+| 6 |La communauté mais validé par des administrateurs |Janvier 2010 - Décembre 2021 | MaraDNS - Wikipedia| https://en.wikipedia.org/wiki/MaraDNS | 
+| 7 |La communauté mais validé par des administrateurs|Juin 2010 - Juin 2021| Microsoft DNS - Wikipedia| https://en.wikipedia.org/wiki/Microsoft_DNS|
+| 8 |La communauté mais validé par des administrateurs|Février 2016 - Janvier 2022| NSD - Wikipedia| https://en.wikipedia.org/wiki/NSD |
+| 9 |La communauté mais validé par des administrateurs|Juin 2006 - Aout 2020| pdnsd - Wikipedia| https://en.wikipedia.org/wiki/Pdnsd |
+| 10 |La communauté mais validé par des administrateurs|17 September 2021‎| Posadis - Wikipedia | https://en.wikipedia.org/wiki/Posadis | 
+| 11 |La communauté mais validé par des administrateurs|12 Avril 2022| PowerDNS - Wikipedia| https://en.wikipedia.org/wiki/PowerDNS | 
+| 12 |Inconnu|Inconnu| Site officiel PowerDNS | https://www.powerdns.com | 
+| 13 |La communauté mais validé par des administrateurs|10 Février 2021| Secure64 Software - Wikipedia | https://en.wikipedia.org/wiki/Secure64_Software |
+| 14 |Inconnu|Inconnu| Secure64 DNS Cache - site officiel Secure64 | https://secure64.com/products/secure64-dns-cache/ |
+| 15 |La communauté mais validé par des administrateurs|Inconnu| Modules Kamailio | http://www.kamailio.net/docs/modules/5.2.x/modules/websocket.html |
+| 16 |Inconnu|Inconnu| Secure64 DNS Authority - site officiel Secure64 | https://secure64.com/products/secure64-dns-authority/ |
+| 17 |La communauté mais validé par des administrateurs|15 Décembre 2021| Unbound (DNS server) - Wikipedia | https://en.wikipedia.org/wiki/Unbound_(DNS_server) |
+| 18 |La communauté mais validé par des administrateurs|2 Mars 2022| YADIFA - Wikipedia | https://en.wikipedia.org/wiki/YADIFA|
+| 19 |Inconnu|Inconnu| Site officiel yadifa | https://www.yadifa.eu |
+| 20 |Walter Parker, Richard Watson, Matt Muller, Yohannn Lepage, ... |23 Avril 2022| Domain Name System (DNS): Which is better, Bind or PowerDNS? - Quora| https://www.quora.com/Domain-Name-System-DNS-Which-is-better-Bind-or-PowerDNS | 
+| 21 |Inconnu|Inconnu| BIND DNS: Pros, Cons and Alternatives | https://ns1.com/resources/bind-dns-pros-cons-and-alternatives| 
+| 22 |Chris Buxton|14 Janvier 2020| All About BIND DNS: Who, How, & Why | https://acloudguru.com/blog/engineering/all-about-bind-dns-who-how-why | 
+| 23 |La communauté mais validé par des administrateurs|9 Avril 2022| Domain Name System Security Extensions - Wikipedia | https://en.wikipedia.org/wiki/Domain_Name_System_Security_Extensions |
+| 24 |La communauté mais validé par des administrateurs|31 Mars 2022| TSIG - Wikipedia | https://fr.wikipedia.org/wiki/TSIG|
+| 25 |La communauté mais validé par des administrateurs|27 Aout 2020| Split-horizon DNS - Wikipedia | https://en.wikipedia.org/wiki/Split-horizon_DNS |
+| 26 |La communauté mais validé par des administrateurs|28 Novembre 2019| DNS over HTTPS - Wikipedia | https://fr.wikipedia.org/wiki/DNS_over_HTTPS |
