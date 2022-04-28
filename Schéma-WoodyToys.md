@@ -10,6 +10,10 @@ Soit 156.32.187.21, l'adresse publique du réseau woodytoys.be.
 
 
 ## Schéma logique VPS
+Schéma logique de ce qui est présent sur les VPS pour le moment.
+
+![schema_logique](https://user-images.githubusercontent.com/94830560/165658622-94e5fcf8-fb8d-48ed-b187-6f7c5db0f7d7.png)
+
 
 - Le serveur VoIP doit être dans la DMZ car il doit être joint par l'extérieur et par l'entreprise pour tout les appels.
 - Le serveur mail doit être dans la DMZ car il doit être joint par l'extérieur et par l'entreprise pour les envois de mails (si quelqu'un de l'extérieur envoi un mail à une personne de l'entreprise, celui-ci sera stocké dans le serveur mail de l'entreprise)
