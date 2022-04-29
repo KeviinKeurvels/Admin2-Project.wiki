@@ -4,8 +4,8 @@ Toutes les fonctionnalités ont été configurées ([Liste des tâches à faire]
 
 Voici les fonctionnalités qui fonctionnent : 
 
-- Le site www.l1-3.be fonctionne et est consultable
-- Le site b2b.l1-3.be fonctionne et est consultable
+- Le site www.l1-3.ephec-ti.be fonctionne et est consultable
+- Le site b2b.l1-3.ephec-ti.be fonctionne et est consultable
 
 Ne fonctionnent pas : 
 
