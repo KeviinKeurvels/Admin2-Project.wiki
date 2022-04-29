@@ -102,10 +102,14 @@ Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure6
 
 [20][21][22]
 
+## Schéma
+
+![schéma_DNS_pub](https://user-images.githubusercontent.com/94830560/166076976-e1323daa-841c-43e9-a702-48ac7c73425f.png)
+Schéma reprenant uniquement le DNS publique. Pour voir le Schéma entier du réseau cliquer [ici]().
 
 
 
-## Eléments de configuration (à compléter)
+## Eléments de configuration 
 
 Pour installer la solution, voici les étapes qu'il faudra suivre : 
 
