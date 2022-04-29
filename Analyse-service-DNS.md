@@ -104,8 +104,15 @@ Nous avons donc encore dans notre liste BIND, PowerDNS, Microsoft DNS et Secure6
 
 ## Schéma
 
-![schéma_DNS_pub](https://user-images.githubusercontent.com/94830560/166076976-e1323daa-841c-43e9-a702-48ac7c73425f.png)
-Schéma reprenant uniquement le DNS publique. Pour voir le Schéma entier du réseau cliquer [ici]().
+![schéma_DNS_pub](https://user-images.githubusercontent.com/94830560/166077490-6e7a0630-33f5-4fdc-b255-73ffb4e854af.png)
+
+Schéma reprenant uniquement le DNS publique. Pour voir le Schéma entier du réseau cliquer [ici](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Schéma-WoodyToys).
+
+Le serveur SOA publique, ns.woodytoys.be, se trouve en DMZ car il est directement en contact avec l'extérieur du réseau. 
+
+Quand une machine de l'extérieur du réseau (ex: ordinateur) veut atteindre une machine à l'intérieur du réseau il va envoyer une requête au SOA publique pour obtenir l'adresse IP de la machine qu'il souhaite atteindre. Il aura reçu l'IP du SOA publique d'un name server responsable de la zone supérieure.
+
+On mets en place un pare-feu à l'entrée du réseau woodytoys.be pour le protéger de l'extérieur et filtrer les communications indésirables. Un deuxième pare-feu à l'entrée de la DMZ est mis en place pour la protéger de l'intérieur du réseau.
 
 
 
