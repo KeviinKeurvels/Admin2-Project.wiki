@@ -92,14 +92,16 @@ Par exemple, pour le site web **_www.woodytoys.be_**, les logs se trouveront dan
 **_ATTENTION_**: 2 fichiers sont disponibles:
 * _**access.log**_ pour voir toutes les tentatives d'accès au site web
 * _**error.log**_ pour voir toutes les autres erreurs qui auraient pu arriver
-- Procédure de test 1 : Taper la commande "...." pour tester la joignabilité du service.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
+- Procédure de test 1 : Taper la commande "ping www.l1-3.ephec-ti.be" et puis taper la commande "ping b2b.l1-3.ephec-ti.be" pour tester la joignabilité du service.  Si on n'arrive pas à le joindre l'un mais qu'on sait joindre l'autre: Le problème vient de la configuration du site qu'on arrive pas à joindre sinon, le problème ailleurs.  
 - Procédure de test 2 : Taper la commande "...." pour tester si le service répond XX à une requête YY.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
 
 ## Erreurs fréquentes
 
-- Oubli de la configuration des ports UDP => le service n'est pas joignable
-- Permissions incorrectes sur le fichier XXX  => La page demandée ne s'affiche pas
-- ... 
+- Oubli d'activer la configuration des sites pour qu'elles soient actives =>  La page demandée ne s'affiche pas
+- Oubli de créer des fichiers de logs pour chacun des sites => le serveur Apache ne veut pas se lancer
+- Oubli de préciser le dossier dans lequel se trouve les fichiers HTML d'un site en particulier => affiche la page HTML par défaut qui n'est pas celle que l'on désire
+- Ajout, en fin de chemin de la spécification des documents HTML, de **index.html** => le serveur Apache ne veut pas se lancer
+
 
 
 
