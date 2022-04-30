@@ -92,8 +92,9 @@ Par exemple, pour le site web **_www.woodytoys.be_**, les logs se trouveront dan
 **_ATTENTION_**: 2 fichiers sont disponibles:
 * _**access.log**_ pour voir toutes les tentatives d'accès au site web
 * _**error.log**_ pour voir toutes les autres erreurs qui auraient pu arriver
-- Procédure de test 1 : Taper la commande "ping www.l1-3.ephec-ti.be" et puis taper la commande "ping b2b.l1-3.ephec-ti.be" pour tester la joignabilité du service.  Si on n'arrive pas à le joindre l'un mais qu'on sait joindre l'autre: Le problème vient de la configuration du site qu'on arrive pas à joindre sinon, le problème ailleurs.  
-- Procédure de test 2 : Taper la commande "...." pour tester si le service répond XX à une requête YY.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
+- Procédure de test 1 : Taper la commande "ping www.l1-3.ephec-ti.be" et puis taper la commande "ping b2b.l1-3.ephec-ti.be" pour tester la joignabilité du service.  Si on n'arrive pas à le joindre l'un mais qu'on sait joindre l'autre: Le problème vient de la configuration du site qu'on arrive pas à joindre sinon, le problème vient d'ailleurs.  
+- Procédure de test 2 : Taper la commande "netstat -nltpu" pour voir si le serveur écoute sur le port 80 en TCP.  Si il n'écoute pas: Le problème vient du fait que l'écoute sur les ports a été mal configuré pour le serveur Apache. 
+- Procédure de test 3 : Taper la commande "apachectl configtest" pour voir si toutes les configurations ont bien été écrites et qu'il n'y a pas de problème de syntaxe.  Si cela vous renvoi "Syntax error" avec un message expliquant l'erreur: Le problème vient du fait que un des fichiers de configuration a été mal écrit.  
 
 ## Erreurs fréquentes
 
