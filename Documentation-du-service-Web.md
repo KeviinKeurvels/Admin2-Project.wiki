@@ -20,7 +20,7 @@ Ils sont organisés de la manière suivante :
 * Cette étape est la suite de la précédente. Il faut créer un répertoire pour les PPA d'Apache. Cela peut-être réalisé avec la commande suivante:   
 **$ sudo add-apt-repository ppa:ondrej/apache2**
 * Enfin, il faut mettre à jour le service Apache. Cela peut-être réalisé avec la commande suivante:   
-**$ sudo apt-get upgrade**
+**$ sudo apt-get upgrade apache2**
 * Finalement, nous pouvons voir qu'Apache s'est bien mis à jour avec la commande suivante:   
 **$ sudo apache2 -v**
 
