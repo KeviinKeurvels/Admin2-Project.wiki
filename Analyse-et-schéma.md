@@ -54,8 +54,7 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 
 # Schéma du prototype
 
-![schema_proto](https://user-images.githubusercontent.com/94830560/166441508-f1c092ce-7710-40bc-8ba9-a13dd66d13a3.png)
-
+![schema_proto](https://user-images.githubusercontent.com/94830560/166448480-71a82d1e-68ab-498c-90bb-38ed0d3b3b1f.png)
 
 
 176.96.231.159 :
