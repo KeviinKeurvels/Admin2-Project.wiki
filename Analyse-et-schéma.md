@@ -55,17 +55,17 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 
 176.96.231.159 :
 - le serveur web écoute sur le port 80(TCP) du VPS. Il utilise du virtual hosting pour gérer deux machines/sites web : www et b2b
-- mail.l1-3.ephec-ti.be, le serveur SMTP ....
+- mail.l1-3.ephec-ti.be, le serveur SMTP écoute sur ses ports 465/tcp, 993/tcp et 995/tcp. Ces ports sont mappés sur les mêmes ports du VPS
 
 176.96.231.160 : 
-- voip.l1-3.ephec-ti.be, le serveur VoIP écoute sur le port 5060(TCP et UDP) du VPS.
-- Quelques postes VoIP (phone1, phone2, phone3)
+- voip.l1-3.ephec-ti.be, le serveur VoIP écoute sur ses ports 5060(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
+- Quelques postes VoIP (phone1, phone2, phone3).
 
 176.96.231.161 :
-- ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur le port 53(TCP et UDP) du VPS.
-- forwarder.l1-3.ephec-ti.be, forwarder, écoute sur le port 2000(TCP et UDP) du VPS.
-- resolver.l1-3.ephec-ti.be, résolveur, écoute sur le port 3000(TCP et UDP) du VPS.
-- soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé), écoute sur le port 4000(TCP et UDP) du VPS.
+- ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur ses ports 53(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
+- forwarder.l1-3.ephec-ti.be, forwarder,  écoute sur ses ports 53(TCP et UDP). 
+- resolver.l1-3.ephec-ti.be, résolveur,  écoute sur ses ports 53(TCP et UDP). 
+- soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé),  écoute sur ses ports 53(TCP et UDP). 
 - Quelques postes utilisateur (ordi1, ordi2)
 
 
