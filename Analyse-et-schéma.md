@@ -20,13 +20,14 @@ VPS 1 : 176.96.231.159
 
 VPS 2 : 176.96.231.160
 - serveur VoIP
+- ensemble des postes VoIP
 
 VPS 3 : 176.96.231.161
 - serveur SOA publique
 - serveur SOA privé
 - serveur forwarder
 - serveur resolver
-- ensemble des postes clients (ordis/postes VoIP) 
+- ensemble des postes clients (ordis) 
 
 Nous avons décidé de mettre le serveur VoIP seul sur un VPS car il prendrait apparemment pas mal de ressources (source: Virginie VAN DEN SCHRIECK). Le mettre avec beaucoup d'autres services pourrait ralentir le fonctionnement dû à de la surcharge.
 
@@ -44,6 +45,8 @@ Certains containers utilisent des ports spécifiques qu'on peut mapper avec celu
 
 **A cause de cela on doit mettre tous les postes clients ensemble dans le VPS contenant le forwarder.** En effet ce dernier doit pouvoir renvoyer une réponse en ciblant le poste client qui lui a envoyé une requête.
 
+**On doit également mettre l'ensemble des postes VoIP dans le VPS contenant le serveur VoIP** à cause de cette contrainte.
+
 ### Passer du prototype au réseau réel
 Passer du prototype au réseau de l'entreprise du client est plus compliqué. Nous utilisons dans les configurations des adresses IP privées (quand on accède à un container se trouvant sur le même VPS) et des IP publiques (quand on doit atteindre un container sur un autre VPS). Il faudra configurer le réseau client et puis modifier les adresses IP dans les fichiers de configuration.
 
@@ -51,7 +54,22 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 
 # Schéma du prototype
 
-Affichage et explication du schéma du prototype et de son adressage. 
+![schema_proto](https://user-images.githubusercontent.com/94830560/166441508-f1c092ce-7710-40bc-8ba9-a13dd66d13a3.png)
 
 
+
+176.96.231.159 :
+- le serveur web écoute sur le port 80(TCP) du VPS. Il utilise du virtual hosting pour gérer deux machines/sites web : www et b2b
+- mail.l1-3.ephec-ti.be, le serveur SMTP ....
+
+176.96.231.160 : 
+- voip.l1-3.ephec-ti.be, le serveur VoIP écoute sur le port 5060(TCP et UDP) du VPS.
+- Quelques postes VoIP (phone1, phone2, phone3)
+
+176.96.231.161 :
+- ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur le port 53(TCP et UDP) du VPS.
+- forwarder.l1-3.ephec-ti.be, forwarder, utilise le port 53.
+- resolver.l1-3.ephec-ti.be, résolveur, utilise le port 53.
+- soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé), utilise le port 53.
+- Quelques postes utilisateur (ordi1, ordi2)
 
