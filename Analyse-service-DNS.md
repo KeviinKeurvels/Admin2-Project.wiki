@@ -140,7 +140,7 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 | 9 |La communauté mais validé par des administrateurs| 17 Aout 2020| 7 Avril 2022 | pdnsd - Wikipedia| hhttps://en.wikipedia.org/w/index.php?title=Pdnsd&oldid=973515175 |
 | 10 |La communauté mais validé par des administrateurs|17 September 2021‎| 7 Avril 2022 | Posadis - Wikipedia | https://en.wikipedia.org/w/index.php?title=Posadis&oldid=1044830380 | 
 | 11 |La communauté mais validé par des administrateurs|4 Avril 2022| 7 Avril 2022 | PowerDNS - Wikipedia| https://en.wikipedia.org/w/index.php?title=PowerDNS&oldid=1080951485 | 
-| 12 |Inconnu|Inconnu| Site officiel PowerDNS | https://www.powerdns.com | 
+| 12 |Inconnu|Inconnu| Site officiel PowerDNS | Site officiel PowerDNS | https://www.powerdns.com | 
 | 13 |La communauté mais validé par des administrateurs|10 Février 2021 | 7 Avril 2022 | Secure64 Software - Wikipedia | https://en.wikipedia.org/w/index.php?title=Secure64_Software&oldid=1006074499 |
 | 14 |Inconnu|Inconnu| 7 Avril 2022 | Secure64 DNS Cache - site officiel Secure64 | https://secure64.com/products/secure64-dns-cache/ |
 | 15 |Inconnu|Inconnu| 7 Avril 2022 | Site officiel MaraDNS | https://maradns.samiam.org |
@@ -153,5 +153,5 @@ Pour installer la solution, voici les étapes qu'il faudra suivre :
 | 22 |Chris Buxton|14 Janvier 2020| 7 Avril 2022 | All About BIND DNS: Who, How, & Why | https://acloudguru.com/blog/engineering/all-about-bind-dns-who-how-why | 
 | 23 |La communauté mais validé par des administrateurs|28 Mars 2022| 7 Avril 2022 | Domain Name System Security Extensions - Wikipedia | https://en.wikipedia.org/w/index.php?title=Domain_Name_System_Security_Extensions&oldid=1079728537 |
 | 24 |La communauté mais validé par des administrateurs|31 Mars 2022| 7 Avril 2022 | TSIG - Wikipedia | https://fr.wikipedia.org/w/index.php?title=TSIG&oldid=192453829|
-| 25 |La communauté mais validé par des administrateurs|27 Aout 2020| 7 Avril 2022 | Split-horizon DNS - Wikipedia | https://en.wikipedia.org/w/index.php?title=Split-horizon_DNS&action=history |
+| 25 |La communauté mais validé par des administrateurs|27 Aout 2020| 7 Avril 2022 | Split-horizon DNS - Wikipedia | https://en.wikipedia.org/w/index.php?title=Split-horizon_DNS&oldid=975294102 |
 | 26 |La communauté mais validé par des administrateurs|28 Novembre 2019| 7 Avril 2022 | DNS over HTTPS - Wikipedia | https://fr.wikipedia.org/w/index.php?title=DNS_over_HTTPS&oldid=164940964 |
