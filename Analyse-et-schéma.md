@@ -73,9 +73,8 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 | N°  | Auteur | Date de rédaction | Date de consultation | Titre | Lien | 
 |---|---|---|---|---|---|
 | 1 |Virginie Van den Schrieck|22 février 2022| 28 Avril 2022 | Docker Docs - Swarm mode overview | https://docs.docker.com/engine/swarm/ |
-| 2 |Communauté (sur Github) et vérifié par des administateurs|Inconnu| 8 Avril 2022 | Comparison of DNS server software - Wikipedia | https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#Unbound|
-| 3 |Inconnu |Inconnu | 28 Avril 2022 | DevOps and Security Glossary Terms - Docker swarm | https://www.sumologic.com/glossary/docker-swarm/ |
-| 4 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking overview | https://docs.docker.com/network/ |
-| 5 |Communauté (sur Github) et vérifié par des administateurs| Inconnu | 28 Avril 2022 | Docker Docs - Container Networking | https://docs.docker.com/config/containers/container-networking/ |
-| 6 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking with standalone containers| https://docs.docker.com/network/network-tutorial-standalone/ | 
-| 7 |Communauté mais vérifié par des administateurs | 13 Mars 2022 | 28 Avril 2022 | Wikipedia - Voix sur IP| https://fr.wikipedia.org/w/index.php?title=Voix_sur_IP&oldid=191866864 | 
+| 2 |Inconnu |Inconnu | 28 Avril 2022 | DevOps and Security Glossary Terms - Docker swarm | https://www.sumologic.com/glossary/docker-swarm/ |
+| 3 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking overview | https://docs.docker.com/network/ |
+| 4 |Communauté (sur Github) et vérifié par des administateurs| Inconnu | 28 Avril 2022 | Docker Docs - Container Networking | https://docs.docker.com/config/containers/container-networking/ |
+| 5 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking with standalone containers| https://docs.docker.com/network/network-tutorial-standalone/ | 
+| 6 |Communauté mais vérifié par des administateurs | 13 Mars 2022 | 28 Avril 2022 | Wikipedia - Voix sur IP| https://fr.wikipedia.org/w/index.php?title=Voix_sur_IP&oldid=191866864 | 
