@@ -14,15 +14,15 @@ Le changement de configuration pour passer du prototype au réseau du client est
 ## Pour le moment
 L'installation d'un swarm et d'un réseau overlay est au final quelque chose que nous mettrons en place plus tard de manière optionnelle. Nous allons pour le moment répartir les différents services dans les VPS dont chacun à un réseau local. 
 
-VPS 1 : 176.96.231.159
+**VPS 1 : 176.96.231.159**
 - serveur web
 - serveur mail
 
-VPS 2 : 176.96.231.160
+**VPS 2 : 176.96.231.160**
 - serveur VoIP
 - ensemble des postes VoIP
 
-VPS 3 : 176.96.231.161
+**VPS 3 : 176.96.231.161**
 - serveur SOA publique
 - serveur SOA privé
 - serveur forwarder
@@ -50,18 +50,18 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 
 
 # Schéma du prototype
-![schema_proto](https://user-images.githubusercontent.com/94830560/166463981-0a637bf0-8430-4b99-9a8a-9471d491fe18.png)
 
+![schema_proto](https://user-images.githubusercontent.com/94830560/166562017-6f9d225b-37c9-45ad-96b7-bd4a28ebcfe6.png)
 
-176.96.231.159 :
+**176.96.231.159 :**
 - le serveur web écoute sur le port 80(TCP) du VPS. Il utilise du virtual hosting pour gérer deux machines/sites web : www et b2b
 - mail.l1-3.ephec-ti.be, le serveur SMTP écoute sur ses ports 465/tcp, 993/tcp et 995/tcp. Ces ports sont mappés sur les mêmes ports du VPS
 
-176.96.231.160 : 
+**176.96.231.160 :** 
 - voip.l1-3.ephec-ti.be, le serveur VoIP écoute sur ses ports 5060(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
 - Quelques postes VoIP (phone1, phone2, phone3).
 
-176.96.231.161 :
+**176.96.231.161 :**
 - ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur ses ports 53(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
 - forwarder.l1-3.ephec-ti.be, forwarder,  écoute sur ses ports 53(TCP et UDP). 
 - resolver.l1-3.ephec-ti.be, résolveur,  écoute sur ses ports 53(TCP et UDP). 
