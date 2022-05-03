@@ -1,6 +1,5 @@
 # Modélisation du réseau
 
-Explication de comment le réseau WoodyToys est mis en place sur le prototype : Quel service sur quel VPS?  Pourquoi ? Comment les subnets sont représentés?  Quelles limitations existent au niveau du prototype? etc. 
 
 ## Swarm et réseau overlay
 Notre première idée était de mettre en place un réseau overlay sur lequel on mettrai l'ensemble des containers Docker. Pour faire cela on doit d'abord initialiser un swarm sur un VPS et placer les autres VPS dedans. On a alors un hôte qui fait office de manager et les autres sont des workers. Le manager gère le swarm. On crée ensuite un réseau overlay.
