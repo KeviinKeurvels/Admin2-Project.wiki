@@ -69,3 +69,13 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 - soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé), utilise le port 53.
 - Quelques postes utilisateur (ordi1, ordi2)
 
+
+## Bibliographie 
+| N°  | Auteur | Date de rédaction | Date de consultation | Titre | Lien | 
+|---|---|---|---|---|---|
+| 1 |Virginie Van den Schrieck|22 février 2022| 28 Avril 2022 | Docker Docs - Swarm mode overview | https://docs.docker.com/engine/swarm/ |
+| 2 |Communauté (sur Github) et vérifié par des administateurs|Inconnu| 8 Avril 2022 | Comparison of DNS server software - Wikipedia | https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software#Unbound|
+| 3 |Inconnu |Inconnu | 28 Avril 2022 | DevOps and Security Glossary Terms - Docker swarm | https://www.sumologic.com/glossary/docker-swarm/ |
+| 4 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking overview | https://docs.docker.com/network/ |
+| 5 |Communauté (sur Github) et vérifié par des administateurs| Inconnu | 28 Avril 2022 | Docker Docs - Container Networking | https://docs.docker.com/config/containers/container-networking/ |
+| 6 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking with standalone containers| https://docs.docker.com/network/network-tutorial-standalone/ | 
