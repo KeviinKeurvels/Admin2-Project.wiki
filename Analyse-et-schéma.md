@@ -78,3 +78,4 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 | 4 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking overview | https://docs.docker.com/network/ |
 | 5 |Communauté (sur Github) et vérifié par des administateurs| Inconnu | 28 Avril 2022 | Docker Docs - Container Networking | https://docs.docker.com/config/containers/container-networking/ |
 | 6 |Communauté (sur Github) et vérifié par des administateurs | Inconnu | 28 Avril 2022 | Docker Docs - Networking with standalone containers| https://docs.docker.com/network/network-tutorial-standalone/ | 
+| 7 |Communauté mais vérifié par des administateurs | 13 Mars 2022 | 28 Avril 2022 | Wikipedia - Voix sur IP| https://fr.wikipedia.org/w/index.php?title=Voix_sur_IP&oldid=191866864 | 
