@@ -3,8 +3,7 @@ Cette section affiche le schéma WoodyToys global et présente les éléments gl
 ## Schéma physique
 Ce schéma représente le réseau woodytoys.be tel qu'il sera une fois installé chez le client.
 
-![schema_physique](https://user-images.githubusercontent.com/94830560/166565044-c2090620-a80a-4247-9d41-7881ddd09b91.png)
-
+![schema_physique](https://user-images.githubusercontent.com/94830560/166565853-0fca6f18-2293-41ca-8893-2f04ebc1cb81.png)
 
 On a ici une vue du réseau privé woodytoys. Ce réseau à l'adresse 172.19.0.0 /16.
 
