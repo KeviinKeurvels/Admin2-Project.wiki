@@ -43,9 +43,6 @@ De ce fait le SOA privé et le resolver ne peuvent pas être sur le même VPS sa
  Quand une machine ou un container extérieur essaie de communiquer avec un container dans un VPS il fera d'abord une requête DNS (SOA publique ou privé) pour obtenir l'IP correspondante. Le port ne pouvant pas être transmis lors d'une requête DNS on utilisera uniquement l'adresse du VPS. 
 Certains containers utilisent des ports spécifiques qu'on peut mapper avec celui du VPS sur lequel il se trouve (DNS : 53, VoIP : , WEB : 80, ...). Les requêtes gérés par ces services seront d'office envoyés en directions de ces ports. Mais dans le cas où les containers n'ont pas de service particulier, on mappe sur un port quelconque. Dans ce deuxième cas le container ne pourra pas être atteint.
 
-**A cause de cela on doit mettre tous les postes clients ensemble dans le VPS contenant le forwarder.** En effet ce dernier doit pouvoir renvoyer une réponse en ciblant le poste client qui lui a envoyé une requête.
-
-**On doit également mettre l'ensemble des postes VoIP dans le VPS contenant le serveur VoIP** à cause de cette contrainte.
 
 ### Passer du prototype au réseau réel
 Passer du prototype au réseau de l'entreprise du client est plus compliqué. Nous utilisons dans les configurations des adresses IP privées (quand on accède à un container se trouvant sur le même VPS) et des IP publiques (quand on doit atteindre un container sur un autre VPS). Il faudra configurer le réseau client et puis modifier les adresses IP dans les fichiers de configuration.
