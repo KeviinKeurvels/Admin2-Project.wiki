@@ -1,6 +1,6 @@
 # Etat de fonctionnement
 
-Toutes les fonctionnalités ont été configurées (cfr [lien vers la liste des tâches de l'analyse]). 
+Presque toutes les fonctionnalités ont été configurées (cfr [lien vers la liste des tâches de l'analyse]). La seule chose qui manque est l'ensemble des RR pour la VoIP.
 
 Voici les fonctionnalités qui fonctionnent : 
 
