@@ -63,9 +63,9 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 
 176.96.231.161 :
 - ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur le port 53(TCP et UDP) du VPS.
-- forwarder.l1-3.ephec-ti.be, forwarder, écoute sur le port 2000 du VPS.
-- resolver.l1-3.ephec-ti.be, résolveur, écoute sur le port 3000 du VPS.
-- soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé), écoute sur le port 4000 du VPS.
+- forwarder.l1-3.ephec-ti.be, forwarder, écoute sur le port 2000(TCP et UDP) du VPS.
+- resolver.l1-3.ephec-ti.be, résolveur, écoute sur le port 3000(TCP et UDP) du VPS.
+- soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé), écoute sur le port 4000(TCP et UDP) du VPS.
 - Quelques postes utilisateur (ordi1, ordi2)
 
 
