@@ -43,6 +43,10 @@ De ce fait le SOA privé et le resolver ne peuvent pas être sur le même VPS sa
  Quand une machine ou un container extérieur essaie de communiquer avec un container dans un VPS il fera d'abord une requête DNS (SOA publique ou privé) pour obtenir l'IP correspondante. Le port ne pouvant pas être transmis lors d'une requête DNS on utilisera uniquement l'adresse du VPS. 
 Certains containers utilisent des ports spécifiques qu'on peut mapper avec celui du VPS sur lequel il se trouve (DNS : 53, VoIP : , WEB : 80, ...). Les requêtes gérés par ces services seront d'office envoyés en directions de ces ports. Mais dans le cas où les containers n'ont pas de service particulier, on mappe sur un port quelconque. Dans ce deuxième cas le container ne pourra pas être atteint.
 
+Imaginons que des postes clients se trouvent dans un autre VPS que le forwarder. Si ils veulent faire une requête vers le forwarder, ce dernier doit écouter sur les ports 53 (tcp et udp) de son VPS. Comme le SOA publique doit gérer les requêtes venant de l'extérieur il doit aussi écouter sur les ports 53 (tcp et udp) de son VPS. De ce fait, le soa publique et le forwarder doivent être sur des VPS différents.
+
+Et comme on a vu plus haut, il y a aussi des restrictions sur le placement du SOA privé et le resolver par rapport au forwarder. Vu qu'on a déjà deux VPS où les ports 53 sont utilisé, on ne peut pas mettre le resolver et SOA privé dans un autre VPS que celui du forwarder.
+
 
 ### Passer du prototype au réseau réel
 Passer du prototype au réseau de l'entreprise du client est plus compliqué. Nous utilisons dans les configurations des adresses IP privées (quand on accède à un container se trouvant sur le même VPS) et des IP publiques (quand on doit atteindre un container sur un autre VPS). Il faudra configurer le réseau client et puis modifier les adresses IP dans les fichiers de configuration.
@@ -51,21 +55,23 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 
 # Schéma du prototype
 
-![schema_proto](https://user-images.githubusercontent.com/94830560/166562017-6f9d225b-37c9-45ad-96b7-bd4a28ebcfe6.png)
+![schema_proto](https://user-images.githubusercontent.com/94830560/166637017-2b52249b-ba7e-493f-a913-e39db90adcb3.png)
+
 
 **176.96.231.159 :**
 - le serveur web écoute sur le port 80(TCP) du VPS. Il utilise du virtual hosting pour gérer deux machines/sites web : www et b2b
 - mail.l1-3.ephec-ti.be, le serveur SMTP écoute sur ses ports 465/tcp, 993/tcp et 995/tcp. Ces ports sont mappés sur les mêmes ports du VPS
+- ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur ses ports 53(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
+- - Quelques postes utilisateur (ordi3, ...)
 
 **176.96.231.160 :** 
 - voip.l1-3.ephec-ti.be, le serveur VoIP écoute sur ses ports 5060(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
 - Quelques postes VoIP (phone1, phone2, phone3).
 
 **176.96.231.161 :**
-- ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur ses ports 53(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
 - forwarder.l1-3.ephec-ti.be, forwarder,  écoute sur ses ports 53(TCP et UDP). 
 - resolver.l1-3.ephec-ti.be, résolveur,  écoute sur ses ports 53(TCP et UDP). 
-- soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé),  écoute sur ses ports 53(TCP et UDP). 
+- soa.l1-3.ephec-ti.be, nameserver gérant la résolution DNS interne (SOA privé),  écoute sur ses ports 53(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
 - Quelques postes utilisateur (ordi1, ordi2)
 
 
