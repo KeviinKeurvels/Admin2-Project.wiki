@@ -17,17 +17,18 @@ L'installation d'un swarm et d'un réseau overlay est au final quelque chose que
 **VPS 1 : 176.96.231.159**
 - serveur web
 - serveur mail
+- serveur SOA publique
+- postes clients (ordis) 
 
 **VPS 2 : 176.96.231.160**
 - serveur VoIP
 - ensemble des postes VoIP
 
 **VPS 3 : 176.96.231.161**
-- serveur SOA publique
 - serveur SOA privé
 - serveur forwarder
 - serveur resolver
-- ensemble des postes clients (ordis) 
+- postes clients (ordis) 
 
 Nous avons décidé de mettre le serveur VoIP seul sur un VPS car il prendrait apparemment pas mal de ressources (source: Virginie VAN DEN SCHRIECK). Le mettre avec beaucoup d'autres services pourrait ralentir le fonctionnement dû à de la surcharge.
 
@@ -55,14 +56,13 @@ Passer du prototype au réseau de l'entreprise du client est plus compliqué. No
 
 # Schéma du prototype
 
-![schema_proto](https://user-images.githubusercontent.com/94830560/166637017-2b52249b-ba7e-493f-a913-e39db90adcb3.png)
-
+![schema_proto](https://user-images.githubusercontent.com/94830560/166637726-76cd2a0e-cfb3-49ce-8f8b-ee87f882de99.png)
 
 **176.96.231.159 :**
 - le serveur web écoute sur le port 80(TCP) du VPS. Il utilise du virtual hosting pour gérer deux machines/sites web : www et b2b
 - mail.l1-3.ephec-ti.be, le serveur SMTP écoute sur ses ports 465/tcp, 993/tcp et 995/tcp. Ces ports sont mappés sur les mêmes ports du VPS
 - ns.l1-3.ephec-ti.be, nameserver autoritaire responsable de la zone, gérant la résolution DNS externe (SOA prublique), écoute sur ses ports 53(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
-- - Quelques postes utilisateur (ordi3, ...)
+- Quelques postes utilisateur (ordi3, ...)
 
 **176.96.231.160 :** 
 - voip.l1-3.ephec-ti.be, le serveur VoIP écoute sur ses ports 5060(TCP et UDP). Ces ports sont mappés sur les mêmes ports du VPS.
