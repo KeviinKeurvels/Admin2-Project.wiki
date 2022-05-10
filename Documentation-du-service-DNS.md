@@ -39,9 +39,9 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 
 ## Erreurs fréquentes
 
-- Oubli de la configuration des ports UDP => le service n'est pas joignable
-- Permissions incorrectes sur le fichier XXX  => La page demandée ne s'affiche pas
-- ... 
+- mauvaise configuration de l'IP pour un Ressource Record dans le fichier de zone => le service n'est pas joignable
+- oubli de désactiver les requêtes récursives pour le SOA externe => le serveur devient un résolveur
+- oubli du point dans le fichier de zone à la fin d'un FQDN => le service n'est pas joignable
 
 
 
