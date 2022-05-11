@@ -22,6 +22,13 @@ Ils ont organisés de la manière suivante :
 - Pour finir, nous allons nous assurer que la dernière version du service bind est bien installé. Pour cela, nous allons utiliser cette commande:  
 `$ named -v`  
 
+##Procédure en cas d'ajout d'un nouveau site web
+- Tout d'abord, rajoutez le RR (Ressource Record) dans le fichier de zone (dans notre exemple, c'est le fichier /etc/bind/db.l1-3.ephec-ti.be). Voici la commande:  
+`$ sudo nano /etc/bind/db.l1-3.ephec-ti.be`  
+Et rajoutez, en fin de fichier, le nom du hostname (pour un site commençant par www, le nom sera www) ainsi que l'adresse ip pour joindre ce site web.  
+- Après avoir sauvegardé le fichier, relancez le service avec la commande:  
+`$ sudo service bind9 restart`
+
 ##Procédure en cas d'ajout d'un nouveau service
 - Tout d'abord, rajoutez le RR (Ressource Record) dans le fichier de zone (dans notre exemple, c'est le fichier /etc/bind/db.l1-3.ephec-ti.be). Voici la commande:  
 `$ sudo nano /etc/bind/db.l1-3.ephec-ti.be`  
@@ -35,8 +42,6 @@ Et rajoutez, en fin de fichier, le nom du service ainsi que l'adresse ip pour jo
 Et supprimez,  le nom du service ainsi que l'adresse IP pour joindre ce service. N'oubliez pas d'enlever l'espace blanc pour que chaque service soit l'un en dessous de l'autre sans espace entre (c'est plus propre ;) ). 
 - Après avoir sauvegardé le fichier, relancez le service avec la commande:  
 `$ sudo service bind9 restart`
-
-
 
 # Troubleshooting
 
