@@ -44,15 +44,16 @@ Et supprimez,  le nom du service ainsi que l'adresse IP pour joindre ce service.
 
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug : 
 
-- Logs : Fichiers /X/Y/logs.log
-- Procédure de test 1 : Taper la commande "...." pour tester la joignabilité du service.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
-- Procédure de test 2 : Taper la commande "...." pour tester si le service répond XX à une requête YY.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
+- Vérifier les logs: les logs sont disponibles dans le répertoire **/var/log/named**
+- Procédure de test 1 : Taper la commande `ping ephec-ti.be` pour tester la joignabilité du domaine **ephec-ti.be**. Si il n'y a pas de réponse, cela veut dire que le domaine ephec-ti.be n'est pas accessible et, par cascade, le sous-domaine avec.
+- Procédure de test 2 : Taper la commande `ping l1-3.ephec-ti.be` pour tester la joignabilité du service. Si il n'y a pas de réponse, cela veut dire que le domaine ephec-ti.be ne connait pas la zone l1-3 ou que ce dernier n'est pas accessible.
+- Procédure de test 3 : Taper la commande `dig @ns110.ovh.net l1-3.ephec-ti.be` pour tester si le serveur de chez ovh (dans cet exemple-ci) connait et sait accéder à la zone **l1-3.ephec-ti.be** 
 
 ## Erreurs fréquentes
 
-- mauvaise configuration de l'IP pour un Ressource Record dans le fichier de zone => le service n'est pas joignable
-- oubli de désactiver les requêtes récursives pour le SOA externe => le serveur devient un résolveur
-- oubli du point dans le fichier de zone à la fin d'un FQDN => le service n'est pas joignable
+- Mauvaise configuration de l'IP pour un Ressource Record dans le fichier de zone => le service n'est pas joignable
+- Oubli de désactiver les requêtes récursives pour le SOA externe => le serveur devient un résolveur
+- Oubli du point dans le fichier de zone à la fin d'un FQDN (Full Qualified Domain Name)  => le service n'est pas joignable
 
 
 
