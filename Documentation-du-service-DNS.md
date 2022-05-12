@@ -2,7 +2,7 @@
 
 Les fichiers de configuration du service A se trouvent ici (lien vers le répertoire github correspondant). 
 
-Ils ont organisés de la manière suivante : 
+Ils sont organisés de la manière suivante : 
 
 - Le service principal est configuré dans le fichier named.conf
 - La zone l1-3.ephec-ti.be est définie dans le fichier db.l1-3.ephec-ti.be
@@ -19,39 +19,39 @@ Ils ont organisés de la manière suivante :
 `$ sudo apt-get upgrade bind9`
 - Maintenant que la mise à jour est faite, nous pouvons démarrer notre service avec cette commande:  
 `$ sudo service bind9 start`
-- Pour finir, nous allons nous assurer que la dernière version du service bind est bien installé. Pour cela, nous allons utiliser cette commande:  
+- Pour finir, nous allons nous assurer que la dernière version du service bind est bien installée. Pour cela, nous allons utiliser cette commande:  
 `$ named -v`  
 
 ##Procédure en cas d'ajout d'un nouveau site web
 - Tout d'abord, rajoutez le RR (Ressource Record) dans le fichier de zone (dans notre exemple, c'est le fichier /etc/bind/db.l1-3.ephec-ti.be). Voici la commande:  
 `$ sudo nano /etc/bind/db.l1-3.ephec-ti.be`  
-Et rajoutez, en fin de fichier, le nom du hostname (pour un site commençant par www, le nom sera www) ainsi que l'adresse ip pour joindre ce site web.  
+Et rajoutez, en fin de fichier, le nom du hostname (pour un site commençant par www, le nom sera www) ainsi que l'adresse IP pour joindre ce site web.  
 - Après avoir sauvegardé le fichier, relancez le service avec la commande:  
 `$ sudo service bind9 restart`
 
 ##Procédure en cas d'ajout d'un nouveau service
 - Tout d'abord, rajoutez le RR (Ressource Record) dans le fichier de zone (dans notre exemple, c'est le fichier /etc/bind/db.l1-3.ephec-ti.be). Voici la commande:  
 `$ sudo nano /etc/bind/db.l1-3.ephec-ti.be`  
-Et rajoutez, en fin de fichier, le nom du service ainsi que l'adresse ip pour joindre ce service.  
+Et rajoutez, en fin de fichier, le nom du service ainsi que l'adresse IP pour joindre ce service.  
 - Après avoir sauvegardé le fichier, relancez le service avec la commande:  
 `$ sudo service bind9 restart`
 
 ##Procédure en cas de suppression d'un service
 - Tout d'abord, enlevez le RR (Ressource Record) dans le fichier de zone (dans notre exemple, c'est le fichier /etc/bind/db.l1-3.ephec-ti.be). Voici la commande:  
 `$ sudo nano /etc/bind/db.l1-3.ephec-ti.be`  
-Et supprimez,  le nom du service ainsi que l'adresse IP pour joindre ce service. N'oubliez pas d'enlever l'espace blanc pour que chaque service soit l'un en dessous de l'autre sans espace entre (c'est plus propre ;) ). 
+Et supprimez,  le nom du service ainsi que l'adresse IP pour joindre ce service. N'oubliez pas d'enlever l'espace blanc pour que chaque service soit l'un en dessous de l'autre sans espace entre eux (c'est plus propre ;) ). 
 - Après avoir sauvegardé le fichier, relancez le service avec la commande:  
 `$ sudo service bind9 restart`
 
 # Troubleshooting
 
-## Procédures et collecte d'information
+## Procédures et collecte d'informations
 
-En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug : 
+En cas de dysfonctionnements, voici les éléments a observer pour trouver des informations de debug : 
 
 - Vérifier les logs: les logs sont disponibles dans le répertoire **/var/log/named**
-- Procédure de test 1 : Taper la commande `ping ephec-ti.be` pour tester la joignabilité du domaine **ephec-ti.be**. Si il n'y a pas de réponse, cela veut dire que le domaine ephec-ti.be n'est pas accessible et, par cascade, le sous-domaine avec.
-- Procédure de test 2 : Taper la commande `ping l1-3.ephec-ti.be` pour tester la joignabilité du service. Si il n'y a pas de réponse, cela veut dire que le domaine ephec-ti.be ne connait pas la zone l1-3 ou que ce dernier n'est pas accessible.
+- Procédure de test 1 : Taper la commande `ping ephec-ti.be` pour tester la joignabilité du domaine **ephec-ti.be**. S'il n'y a pas de réponse, cela veut dire que le domaine ephec-ti.be n'est pas accessible et, par cascade, le sous-domaine avec.
+- Procédure de test 2 : Taper la commande `ping l1-3.ephec-ti.be` pour tester la joignabilité du service. S'il n'y a pas de réponse, cela veut dire que le domaine ephec-ti.be ne connait pas la zone l1-3 ou que ce dernier n'est pas accessible.
 - Procédure de test 3 : Taper la commande `dig @ns110.ovh.net l1-3.ephec-ti.be` pour tester si le serveur de chez ovh (dans cet exemple-ci) connait et sait accéder à la zone **l1-3.ephec-ti.be** 
 
 ## Erreurs fréquentes
