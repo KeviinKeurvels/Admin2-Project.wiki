@@ -30,5 +30,46 @@ Nous avons choisi de mettre en place le DNSSEC car il couvre beaucoup de failles
 
 ## Configuration de DNSSEC
 
+- Tout d'abord, mettez à jour bind9 pour être sûr d'avoir la dernière version à sécuriser. Cela peut-être fait avec ces commandes :  
+`$ sudo apt update`
+`$ sudo apt upgrade`
+
+- Ensuite, avant de vraiment commencer à configurer, il faut installer les outils qui vont nous aider à mettre en place le DNSSEC. Cela peut être réalisé avec cette commande:  
+`$ sudo apt install rng-tools`
+
+- Par la suite, éditez le ficher **/etc/default/rng-tools** et ajoutez ces lignes à la fin du fichier:  
+`HRNGDEVICE=/dev/urandom`  
+`RNGDOPTIONS="-W 80% -t 20`
+
+- Après cela, vous pouvez lancer le service que vous veznez d'installer avec cette commande:  
+`/etc/init.d/rng-tools start`
+
+- Créez maintenant le répertoire **keys** dans **/etc/bind** et allez dedans. 
+`cd /etc/bind`   
+`mkdir keys`  
+`cd keys`
+
+- Maintenant, vous pouvez vous occuper de la génération des clés. Tout d'abord, vous allez devoir créer les clés (publique et privée) KSK avec cette commande:  
+`dnssec-keygen -f KSK -a RSASHA256 -b 2048 -n ZONE l1-3.ephec-ti.be`  
+
+- Ensuite, créer les clés ZSK avec cette commande-ci:  
+`dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l1-3.ephec-ti.be`  
+
+- Pour plus de simplicité, renommez les clés avec un format plus familier. Dans notre cas nous les avons nommé **Kl1-3.ephec-ti.be.ksk.key** pour la KSK publique, **Kl1-3.ephec-ti.be.ksk.private** pour la KSK privée, **Zl1-3.ephec-ti.be.zsk.key** pour la ZSK publique et finalement ** Zl1-3.ephec-ti.be.zsk.private** pour la ZSK privé.
+
+- Vérifiez que les fichiers avec vos clés ont bien les droits nécessaires, sinon tapez la commande:  
+`chmod 600`  
+
+PS: Vous pouvez voir les droits avec la commande: `ls -la /etc/bind/keys`
+
+- À présent, mettez à la fin de votre fichier de zone ces 2 lignes-ci pour inclure les clés dans la zone.  
+`$INCLUDE "/etc/bind/keys/l1-3.ephec-ti.be.zsk.key";`  
+`$INCLUDE "/etc/bind/keys/l1-3.ephec-ti.be.ksk.key";`  
+
+- Il faut maintenant signer la zone. Allez dans le dossier **/etc/bind/keys** et écrivez la commande:  
+`dnssec-signzone -e20220610030000 -t -g -k ./l1-3.ephec-ti.be.ksk.key -o l1-3.ephec-ti.be ../db.l1-3.ephec-ti.be ./l1-3.ephec-ti.be.zsk.key`  
+
+PS: **-e20220610030000**: cela correspond à la date d'expiration des clés. Le format est le suivant **eYYYYMMDDHHMMSS**
+ 
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
