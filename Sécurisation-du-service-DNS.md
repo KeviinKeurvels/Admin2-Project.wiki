@@ -70,6 +70,15 @@ PS: Vous pouvez voir les droits avec la commande: `ls -la /etc/bind/keys`
 `dnssec-signzone -e20220610030000 -t -g -k ./l1-3.ephec-ti.be.ksk.key -o l1-3.ephec-ti.be ../db.l1-3.ephec-ti.be ./l1-3.ephec-ti.be.zsk.key`  
 
 PS: **-e20220610030000**: cela correspond à la date d'expiration des clés. Le format est le suivant **eYYYYMMDDHHMMSS**
+- Pour finir, activez le DNSSEC dans la configuration du DNS public. Allez donc dans le fichier **/etc/bind/named.conf** et inscrivez dans les options ces 2 lignes:    
+`dnssec-enable yes;`  
+`dnssec-validation yes;`  
+
+Ensuite, sauvegardez le fichier, redémarrez le service bind avec la commande `systemctl restart bind9.service` et voilà, DNSSEC est activé est configuré sur votre DNS public !  
+
+PS: Si vous voulez tester que tout à bien fonctionné, tapez la commande `dig +short DNSKEY l1-3.ephec-ti.be` sur n'importe quel terminal. Si tout fonctionne, cela devrait vous renvoyer les clés publiques du serveur.
  
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
+
+
