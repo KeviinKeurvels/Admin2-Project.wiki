@@ -69,7 +69,7 @@ PS: Vous pouvez voir les droits avec la commande: `ls -la /etc/bind/keys`
 - Il faut maintenant signer la zone. Allez dans le dossier **/etc/bind/keys** et écrivez la commande:  
 `dnssec-signzone -e20220610030000 -t -g -k ./l1-3.ephec-ti.be.ksk.key -o l1-3.ephec-ti.be ../db.l1-3.ephec-ti.be ./l1-3.ephec-ti.be.zsk.key`  
 
-PS: **-e20220610030000**: cela correspond à la date d'expiration des clés. Le format est le suivant **eYYYYMMDDHHMMSS**
+PS: **-e20220610030000**: cela correspond à la date d'expiration des clés. Le format est le suivant **eYYYYMMDDHHMMSS**.
 - Pour finir, activez le DNSSEC dans la configuration du DNS public. Allez donc dans le fichier **/etc/bind/named.conf** et inscrivez dans les options ces 2 lignes:    
 `dnssec-enable yes;`  
 `dnssec-validation yes;`  
@@ -80,5 +80,6 @@ PS: Si vous voulez tester que tout à bien fonctionné, tapez la commande `dig +
  
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
-
+- **Tunneling DNS**: Il va faire transiter des logiciels malveillants via le modèle client-serveur. Pour plus d'information, [cliquez-ici](https://www.paloaltonetworks.com/cyberpedia/what-is-dns-tunneling).
+- **Virus**: Si un virus est installé sur le serveur directement, DNSSEC ne pourra rien faire contre cela.
 
