@@ -2,13 +2,13 @@
 
 Plusieurs attaques peuvent être exécutées contre votre DNS public. Voici quelques exemples parmi d'autres:  
 
-- **Attaque DDoS**: C'est une attaque utilisé pour faire une surcharge au niveau du réseau et, dans notre cas, au niveau du DNS public. Le principe est de saturer la machine avec pleins de requêtes.
+- **Attaque DDoS**: C'est une attaque utilisée pour faire une surcharge au niveau du réseau et dans notre cas, au niveau du DNS public. Le principe est de saturer la machine avec beaucoup de requêtes.
 - **Cache Poisonning** Le hacker va stocker des informations qui sont incorrectes dans le cache du DNS (d'où le nom de Cache Poisonning). Après cela, le DNS va donc fournir de fausses informations aux clients et le DNS va les rediriger vers les machines des hackeurs (qui leurs veulent rarement du bien) et faire ce qu'il veut avec les clients.
 
 # Contre-mesures contrant les risques identifiés
 ## Pour contrer les attaques DDos
 
-- Mettre en place une redondance au niveau des serveurs pour que, quand le serveur principal est infecté, un autre puisse prendre sa place sur le temps que l'autre se fait réparé par un technicien. 
+- Mettre en place une redondance au niveau des serveurs pour que, quand le serveur principal est infecté, un autre puisse prendre sa place sur le temps que l'autre se fait réparer par un technicien. 
 
 - Utiliser DNSSEC pour signer à l'aide de clés KSK et ZSK les paquets ainsi que les configurations.
 
@@ -41,7 +41,7 @@ Nous avons choisi de mettre en place le DNSSEC car il couvre beaucoup de failles
 `HRNGDEVICE=/dev/urandom`  
 `RNGDOPTIONS="-W 80% -t 20`
 
-- Après cela, vous pouvez lancer le service que vous veznez d'installer avec cette commande:  
+- Après cela, vous pouvez lancer le service que vous venez d'installer avec cette commande:  
 `/etc/init.d/rng-tools start`
 
 - Créez maintenant le répertoire **keys** dans **/etc/bind** et allez dedans. 
@@ -49,13 +49,13 @@ Nous avons choisi de mettre en place le DNSSEC car il couvre beaucoup de failles
 `mkdir keys`  
 `cd keys`
 
-- Maintenant, vous pouvez vous occuper de la génération des clés. Tout d'abord, vous allez devoir créer les clés (publique et privée) KSK avec cette commande:  
+- Maintenant, vous pouvez vous occuper de la génération des clés. Tout d'abord, vous allez devoir créer les clés (publiques et privées) KSK avec cette commande:  
 `dnssec-keygen -f KSK -a RSASHA256 -b 2048 -n ZONE l1-3.ephec-ti.be`  
 
 - Ensuite, créer les clés ZSK avec cette commande-ci:  
 `dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l1-3.ephec-ti.be`  
 
-- Pour plus de simplicité, renommez les clés avec un format plus familier. Dans notre cas nous les avons nommé **Kl1-3.ephec-ti.be.ksk.key** pour la KSK publique, **Kl1-3.ephec-ti.be.ksk.private** pour la KSK privée, **Zl1-3.ephec-ti.be.zsk.key** pour la ZSK publique et finalement ** Zl1-3.ephec-ti.be.zsk.private** pour la ZSK privé.
+- Pour plus de simplicité, renommez les clés avec un format plus familier. Dans notre cas, nous les avons nommé **Kl1-3.ephec-ti.be.ksk.key** pour la KSK publique, **Kl1-3.ephec-ti.be.ksk.private** pour la KSK privée, **Zl1-3.ephec-ti.be.zsk.key** pour la ZSK publique et finalement ** Zl1-3.ephec-ti.be.zsk.private** pour la ZSK privé.
 
 - Vérifiez que les fichiers avec vos clés ont bien les droits nécessaires, sinon tapez la commande:  
 `chmod 600`  
@@ -74,12 +74,12 @@ PS: **-e20220610030000**: cela correspond à la date d'expiration des clés. Le 
 `dnssec-enable yes;`  
 `dnssec-validation yes;`  
 
-Ensuite, sauvegardez le fichier, redémarrez le service bind avec la commande `systemctl restart bind9.service` et voilà, DNSSEC est activé est configuré sur votre DNS public !  
+Ensuite, sauvegardez le fichier, redémarrez le service bind avec la commande `systemctl restart bind9.service` et voilà, DNSSEC est activé et configuré sur votre DNS public !  
 
 PS: Si vous voulez tester que tout à bien fonctionné, tapez la commande `dig +short DNSKEY l1-3.ephec-ti.be` sur n'importe quel terminal. Si tout fonctionne, cela devrait vous renvoyer les clés publiques du serveur.
  
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
-- **Tunneling DNS**: Il va faire transiter des logiciels malveillants via le modèle client-serveur. Pour plus d'information, [cliquez-ici](https://www.paloaltonetworks.com/cyberpedia/what-is-dns-tunneling).
+- **Tunneling DNS**: Il va faire transiter des logiciels malveillants via le modèle client-serveur. Pour plus d'informations, [cliquez-ici](https://www.paloaltonetworks.com/cyberpedia/what-is-dns-tunneling).
 - **Virus**: Si un virus est installé sur le serveur directement, DNSSEC ne pourra rien faire contre cela.
 
