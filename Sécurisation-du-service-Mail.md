@@ -29,4 +29,22 @@ Voici comment installer et configurer SpamAssassin:
 - Pour finir, redémarrer SpamAssassin avec cette commande:  
 `/etc/init.d/spamassassin restart`
 
-# Identification des risques résiduels (non-couverts par des contre-mesures)
+## OpenDKIM
+- Pour installer OpenDKIM, tapez cette commande:  
+`apt install opendkim`  
+- Pour configurer OpenDKIM, nous devons aller dans le fichier de configuration:  
+`nano /etc/opendkim.conf`  
+- Changez la ligne `Mode v` par `Mode sv` pour dire que vous allez aussi signer les emails sortants
+- Enlevez ensuite les commentaires aux lignes suivantes pour les activer:
+`Keyfile`  
+`KeyTable`  
+`SigningTable`    
+`ExternalIgnoreList`    
+`InternalHosts`  
+- Et finalement, ajoutez à la fin du fichier, la ligne `Domain l1-3.ephec-ti.be` ainsi que `RequireSafeKeys False`
+- Ensuite, nous allons configurer le fichier contenant la table des signatures:  
+`nano /etc/opendkim/SigningTable`  
+- Pour indiquer à OpenDKIM qu'il doit signer les requêtes de votre domaine, vous devez indiquer à la fin du fichier:  
+`*@l1-3.ephec-ti.be default._domainkey.l1-3.ephec-ti.be`  
+PS: la clé est identifiée par default._domainkey.l1-3.ephec-ti.be  
+
