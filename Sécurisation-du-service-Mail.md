@@ -95,5 +95,28 @@ PS: la clé est identifiée par default._domainkey.l1-3.ephec-ti.be (default ét
 - Ainsi que postfix:  
 `service postfix restart`  
 
-Et voilà tout est configuré !
+Et voilà tout est configuré pour OpenDKIM !
 
+## TLS
+- Pour configurer TLS, il vous faut tout d'abord générer la clé et le certificat. Pour cela, allez dans le dossier de postfix:  
+`cd /etc/postfix`  
+
+- Et tapez la commande suivante:  
+`openssl req -nodes -new -x509 -keyout dsfc.key -out dsfc.crt`  
+
+- Allez ensuite dans le fichier de configuration de postfix:  
+`nano /etc/postfix/main.cf`
+
+- Et ajoutez les directives suivantes:  
+`smtpd_use_tls = yes`  
+`smtpd_tls_key_file = /etc/postfix/dsfc.key`  
+`smtpd_tls_cert_file = /etc/postfix/dsfc.crt`  
+`smtpd_tls_ask_ccert = yes`  
+`smtpd_tls_req_ccert = yes`  
+`smtpd_tls_security_level = encrypt`  
+`smtpd_tls_auth_only = yes`  
+`smtpd_tls_ccert_verifydepth = 1`  
+`smtpd_tls_session_cache_database = btree:/var/lib/postfix/smtpd_scache`  
+`smtpd_tls_session_cache_timeout = 86400`
+
+Et voilà TLS est configuré !
