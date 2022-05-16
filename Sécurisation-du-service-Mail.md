@@ -12,5 +12,21 @@ Il existe plusieurs moyens de contrer les risques expliqués plus tôt. En voici
 - Pour éliminer le SPAM, un excellent logiciel est **SpamAssassin** qui supprime de manière drastique le spam.
 
 # Choix des contre-mesures et justification.
+## SpamAssassin
+Voici comment installer et configurer SpamAssassin:  
+- Tout d'abord, installez SpamAssassin avec cette commande:  
+`apt-get install spamassassin libmail-spf-query-perl`  
+2 fichiers doivent être configurés pour SpamAssassin. 
+- Le premier fichier est celui qui se trouve dans **/etc/spamassassin/local.cf**. Voici la configuration à y mettre:  
+`# SpamAssassin Configuration`  
+`rewrite_header Subject  *****SPAM*****`  
+`use_bayes               1`  
+`bayes_auto_learn        1`  
+`required_score          5.0`  
+`skip_rbl_checks         0`  
+`report_safe             0`  
+- Le deuxième fichier est celui qui se trouve dans **/etc/default/spamassassin**. Il suffit juste de changer le `ENABLED=0` en `ENABLED=1` pour activer SpamAssassin.
+- Pour finir, redémarrer SpamAssassin avec cette commande:  
+`/etc/init.d/spamassassin restart`
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
