@@ -32,19 +32,68 @@ Voici comment installer et configurer SpamAssassin:
 ## OpenDKIM
 - Pour installer OpenDKIM, tapez cette commande:  
 `apt install opendkim`  
+
 - Pour configurer OpenDKIM, nous devons aller dans le fichier de configuration:  
-`nano /etc/opendkim.conf`  
+`nano /etc/opendkim.conf`
+  
 - Changez la ligne `Mode v` par `Mode sv` pour dire que vous allez aussi signer les emails sortants
+
 - Enlevez ensuite les commentaires aux lignes suivantes pour les activer:
 `Keyfile`  
 `KeyTable`  
 `SigningTable`    
 `ExternalIgnoreList`    
 `InternalHosts`  
+
 - Et finalement, ajoutez à la fin du fichier, la ligne `Domain l1-3.ephec-ti.be` ainsi que `RequireSafeKeys False`
+
 - Ensuite, nous allons configurer le fichier contenant la table des signatures:  
 `nano /etc/opendkim/SigningTable`  
+
 - Pour indiquer à OpenDKIM qu'il doit signer les requêtes de votre domaine, vous devez indiquer à la fin du fichier:  
 `*@l1-3.ephec-ti.be default._domainkey.l1-3.ephec-ti.be`  
-PS: la clé est identifiée par default._domainkey.l1-3.ephec-ti.be  
+
+PS: la clé est identifiée par default._domainkey.l1-3.ephec-ti.be (default étant le sélecteur DKIM (il permet de choisir une clé spécifique pour le domaine dans le cas où nous aurions plusieurs domaines)).
+
+- Sauvegardez le fichier
+
+- Éditez le fichier contenant la table des clés:  
+`nano /etc/opendkim/KeyTable`  
+
+- Ajoutez cette ligne qui spécifie où se situe la clé privé DKIM:  
+`default._domainkey.l1-3.ephec-ti.be l1-3.ephec-ti.be:default:/etc/opendkim/keys/l1-3.ephec-ti.be/default.private`  
+
+- Sauvegardez le fichier  
+
+- Éditez le fichier contenant les hôtes de notre réseau qui sont des hôtes *trusted*:
+`nano /etc/opendkim/TrustedHosts`  
+
+- Ajoutez la ligne `*.l1-3.ephec-ti.be` à la fin du fichier pour autoriser tout les adresses email contenant dans ce domaine.  
+
+- Nous allons maintenant générez les clés privées et publiques. Pour cela, et toujours dans l'optique d'être flexible dans le cas de gestion de plusieurs domaines, créez un dossier pour votre domaine dans le dossier des clés:  
+`mkdir /etc/opendkim/keys/l1-3.ephec-ti.be`  
+
+- Pour créer les clés, nous allons utiliser l'outil **opendkim-genkey**. Tapez la commande suivante:  
+`opendkim-genkey -b 1024 -d l1-3.ephec-ti.be -D /etc/opendkim/keys/l1-3.ephec-ti.be -s default -v`  
+
+-Après cela, opendkim doit être le propriétaire des clés pour pouvoir les utiliser. Pour cela, tapez cette commande:  
+`chown opendkim:opendkim /etc/opendkim/keys -R `  
+
+- Pour finaliser la configuration de DKIM, vous devez mettre la clé publique dans la configuration de votre DNS. Cette clé se trouve à l'emplacement suivant:  
+`cat /etc/opendkim/keys/l1-3.ephec-ti.be/default.txt`
+
+- La dernière est de connecter postfix à OpenDKIM. Allez dans le fichier de configuration de postfix:  
+`nano /etc/postfix/main.cf`  
+
+- Ajoutez ces lignes là à la fin du fichier pour que postfix fasse appel à OpenDKIM quand il en aura besoin:  
+`smtpd_milters = inet:127.0.0.1:8891`  
+`non_smtpd_milters = $smtpd_milters milter_default_action = accept `  
+
+- Finalement, redémarrez OpenDKIM:  
+`service opendkim restart`  
+
+- Ainsi que postfix:  
+`service postfix restart`  
+
+Et voilà tout est configuré !
 
