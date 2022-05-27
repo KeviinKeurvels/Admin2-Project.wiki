@@ -18,7 +18,7 @@ Voici comment installer et configurer SpamAssassin:
 - Tout d'abord, installez SpamAssassin avec cette commande:  
 `apt-get install spamassassin libmail-spf-query-perl`  
 
-**2 fichiers doivent être configurés pour SpamAssassin. **
+**2 fichiers doivent être configurés pour SpamAssassin.**
 
 - Le premier fichier est celui qui se trouve dans **/etc/spamassassin/local.cf**. Voici la configuration à y mettre:  
 `# SpamAssassin Configuration`  
