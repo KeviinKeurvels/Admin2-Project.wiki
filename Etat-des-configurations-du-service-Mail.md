@@ -109,9 +109,16 @@ maillog_file=/var/log/postfix.log
 Ceci indique où se trouve les logs pour postfix.  
 ```
 alias_maps =
+virtual_alias_maps =
 ```
 Ceci indique bien que nous travaillons sans alias pour les utilisateurs car un précédent problème était à propos de ça.
 ```
 alias_database =
 ```
-Ceci indique que nous travaillons sans base de données de sorte à ce que le logiciel 
+Ceci indique que nous travaillons sans base de données de sorte à ce que le logiciel Postfix ne croit pas le contraire.  
+
+Comme nous pouvons le voir, tout est bien configuré et la liaison entre le PC et le serveur mail et établi mais le problème persiste.
+
+
+
+
