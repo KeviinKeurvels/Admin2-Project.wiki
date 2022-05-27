@@ -20,7 +20,7 @@
 
 # Service Mail
 * [[Analyse service Mail]]
-* [[Etat des configurations du service Mail/ Diagnostic]]
+* [[Etat des configurations du service Mail]]
 * [[Documentation du service Mail]]
 * [[Sécurisation du service Mail]]
 
