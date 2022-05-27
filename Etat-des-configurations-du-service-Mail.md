@@ -42,6 +42,11 @@ set editor = "nano"
 ```  
 Nous pouvons voir que tout est bien configurés. Il y a bien la configuration pour mutt (`set header_cache =~/.mutt/cache/headers` et `set message_cachedir =~/.mutt/cache/bodies`), la configuration de l'utilisateur et de son e-mail (`set realname = "toto@l1-3.ephec-ti.be"`, `set from = "toto@l1-3.ephec-ti.be"`), la désactivation de SSL pour être sûr que ce n'est pas ça qui pose problème (`set ssl_starttls=no`, `set ssl_force_tls=no`), la configuration d'IMAP pour le client (`set imap_user = "toto@l1-3.ephec-ti.be"`, `set imap_pass = "toto"`, `set folder = "imap://toto@l1-3.ephec-ti.be@mail.l1-3.ephec-ti.be"`) et la configuration SMTP pour le client (`set smtp_url = "smtp://$imap_user:$imap_pass@mail.l1-3.ephec-ti.be"`, `set smtp_pass = $imap_pass`).  
 
-Nous avons même configuré que l'éditeur par défaut était nano (`set editor = "nano"`) pour être sûr que ça ne pose pas de problème non plus.
+Nous avons même configuré que l'éditeur par défaut était nano (`set editor = "nano"`) pour être sûr que ça ne pose pas de problème non plus.  
 
-
+- Nous pouvons ensuite tester en lançant **mutt* sur le poste client avec la commande:  
+`mutt`  
+- À ce moment là, il établit bien la connexion avec le serveur donc c'est pas un problème à ce niveau là. 
+- L'erreur qui arrive à ce moment-là est que mutt nous informe que:  
+![image](https://user-images.githubusercontent.com/93135833/170726999-10c7c898-9c3f-493a-a4f5-082c1374fa3c.png)  
+- Nous pouvons voir que mutt regarde enfaite sur l'ordinateur client si les dossiers se trouvent car si nous créons les répertoires sur le poste client, le message n'apparait plus **MAIS** le message n'est envoyé ni dans la boite mail du poste client, ni dans la boite mail du serveur. 
