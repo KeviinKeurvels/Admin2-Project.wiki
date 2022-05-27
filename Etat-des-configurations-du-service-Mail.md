@@ -119,6 +119,45 @@ Ceci indique que nous travaillons sans base de données de sorte à ce que le lo
 
 Comme nous pouvons le voir, tout est bien configuré et la liaison entre le PC et le serveur mail et établi mais le problème persiste.
 
+## Bibliographie des liens pour la résolutions des derniers problèmes 
+1) [How to configure Mutt to access /var/mail/](https://www.linuxquestions.org/questions/linux-newbie-8/how-to-configure-mutt-to-access-var-mail-4175555196/), La communauté, 10 avril 2015, consulté le 24 mai 2022
+   - Résumé : Forum expliquant un problème avec le dossier /var/mail
+   - Avis sur la ressource : Ressource aidant un peu à comprendre le problème mais sans résoudre le mien.
 
+1) [Virtual user mail system with Postfix, Dovecot and Roundcube](https://wiki.archlinux.org/title/Virtual_user_mail_system_with_Postfix,_Dovecot_and_Roundcube), La communauté mais validé par des administrateurs, 18 février 2022, consulté le 24 mai 2022
+   - Résumé : Article expliquant comment configurer Postfix, Dovecot et Roundcube
+   - Avis sur la ressource : Ressource expliquant très clairement la configuration mais cette configuration ne rentre pas dans mes besoins
+
+1) [how to configure mutt mail client for mail server other that gmail](https://www.linuxquestions.org/questions/linux-general-1/how-to-configure-mutt-mail-client-for-mail-server-other-that-gmail-855150/), La communauté, 28 février 2011, consulté le 25 mai 2022
+   - Résumé : Forum expliquant plus d'information sur comment utiliser GMAIL avec le service mail.
+   - Avis sur la ressource : Ressource très intéressante mais trop avancé à mon étape de configuration
+
+1) [SETTING UP A MAIL SERVER AND CLIENT ON UBUNTU USING POSTFIX AND MUTT](https://smalldata.tech/blog/2016/08/03/ubuntu-postfix-mutt-gmail), Victor Parmar, 27 Février 2018, consulté le 25 mai 2022
+   - Résumé : Article expliquant comment configurer un serveur mail
+   - Avis sur la ressource : Ressource très peu intéressante car n'expliquant rien, l'auteur donne juste les fichiers de configuration.
+
+1) [How to Install Dovecot on Ubuntu 20.04](https://tecadmin.net/install-dovecot-ubuntu-20-04/), Rahul, 21 mai 2020, consulté le 25 mai 2022
+   - Résumé : Page expliquant de manière assez précise comment installer dovecot
+   - Avis sur la ressource : Ressource utile pour pouvoir configurer dovecot
+
+1) [How To Install and Configure Postfix on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-on-ubuntu-20-04), Hanif Jetha et Mark Drake, 21 mai 2020, consulté le 25 mai 2022
+   - Résumé : Article expliquant comment configurer Postfix
+   - Avis sur la ressource : Ressource utile et très détaillée mais allant trop loin et faisant la liaison avec les bases de données (ce que je ne fais pas)
+
+1) [How To Set Up a Postfix E-Mail Server with Dovecot](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-postfix-e-mail-server-with-dovecot), Lukas Erlacher,  14 Novembre 2013, consulté le 26 mai 2022
+   - Résumé : Article expliquant une autre façon de configurer postfix avec dovecot.
+   - Avis sur la ressource :  Ressource utile et très détaillée mais ne m'aidant pas dans mon problème.
+
+1) [5 Ways to Fix “Recipient Address Rejected Access Denied” Error](https://www.partitionwizard.com/partitionmagic/recipient-address-rejected-access-denied.html), [Ariel](https://www.partitionwizard.com/author/ariel.html), 30 novembre 2021, consulté le 26 mai 2022
+   - Résumé : Article expliquant comment solutionner le problème de **Recipient Address Rejected Access Denied**
+   - Avis sur la ressource : Ressource très intéressante mais avec des solutions qui ne m'aident pas après test de ceux-ci.
+
+1) [How to Fix ‘Recipient Address Rejected’ Error when Sending Emails](https://appuals.com/recipient-address-rejected-error/), [Kamil Anwar](https://appuals.com/author/kamilanwar/), 18 septembre 2021, consulté le 27 mai 2022
+   - Résumé : Article expliquant une manière de régler le problème de **Recipient Address Rejected**
+   - Avis sur la ressource : Ressource très intéressante mais n'aidant pas pour le problème actuel
+
+1) [Mutt won't log in: Login failed](https://askubuntu.com/questions/549374/mutt-wont-log-in-login-failed), La communauté, 13 novembre 2014, consulté le 27 mai 2022
+   - Résumé : Forum expliquant comment régler le problème de **Login failed**
+   - Avis sur la ressource : Ressource utile et m'ayant aidé quand j'ai eu ce problème là.
 
 
