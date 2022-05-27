@@ -102,6 +102,10 @@ PS: la clé est identifiée par default._domainkey.l1-3.ephec-ti.be (default ét
 
 Et voilà tout est configuré pour OpenDKIM !
 
+## SPF
+Pour activer SPF, ajoutez tout simplement à votre fichier de zone, la commande suivante:  
+`l1-3.ephec-ti.be.    IN      TXT     "v=spf1 include:mail.l1-3.ephec-ti.be ip4:176.96.231.161 -all"`  
+Cela active SPF pour la zone l1-3.ephec-ti.be.  
 ## TLS
 - Pour configurer TLS, il vous faut tout d'abord générer la clé et le certificat. Pour cela, allez dans le dossier de postfix:  
 `cd /etc/postfix`  
