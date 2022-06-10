@@ -105,7 +105,7 @@ Pour voir tout les conteneurs Docker créés, tapez la commande:
 # Pour rentrer dans un conteneur
 
 Pour rentrer dans un conteneur, tapez la commande suivante:  
-`docker exec -it <nom du conteneur> /bin/bash`  
+`sudo docker exec -it <nom du conteneur> /bin/bash`  
 
 Si nous regardons de plus près, nous pouvons voir plusieurs choses:  
 
