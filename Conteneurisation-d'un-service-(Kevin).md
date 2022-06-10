@@ -94,7 +94,7 @@ Si nous regardons de plus près, nous pouvons voir plusieurs choses:
 
 * **--name**: il indique le nom que vous voulez mettre à votre conteneur. Il est utile pour y voir plus clair dans tout vos conteneurs.
 
-* **-it**: il indique que vous allez utilisez _bash_ pour exécuter cette commande.
+* **-it**: il indique que vous allez utiliser _bash_ pour exécuter cette commande.
 
 * **le hash de votre image**: il indique quelle image doit être lancée. Vous pouvez voir les différents hash en tapant la commande `sudo docker images`.
 
@@ -109,9 +109,9 @@ Pour rentrer dans un conteneur, tapez la commande suivante:
 
 Si nous regardons de plus près, nous pouvons voir plusieurs choses:  
 
-* **-it**: il indique que vous allez utilisez _bash_ pour exécuter cette commande.  
-* **nom du conteneu**: il indique dans quel conteneur vous voulez entrer.
-* **/bin/bash**: il indique que vous allez utilisez _bash_ dans le conteneur. 
+* **-it**: il indique que vous allez utiliser _bash_ pour exécuter cette commande.  
+* **nom du conteneur**: il indique le conteneur dans lequel vous voulez entrer.
+* **/bin/bash**: il indique que vous allez utiliser _bash_ dans le conteneur. 
 
 
 
