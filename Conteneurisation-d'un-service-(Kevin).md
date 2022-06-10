@@ -1,9 +1,9 @@
 # Utilisation de Docker dans le cadre du projet
 Nous avons utilisé des conteneurs Docker, sur des VPS qui nous étaient alloués, pour pouvoir séparer chaque service dans un endroit à part et pour pouvoir, si on le souhaitait pour une raison ou une autre, pouvoir travailler sur un autre OS (par exemple Debian au lieu d'Ubuntu).  
 
-Cela arrange aussi le problème d'avoir un problème dans un service et que, à cause de cela, tout le serveur plante, crash ou se corrompt.  
+Cela évite aussi le fait d'avoir un problème dans un service et que, à cause de cela, tout le serveur plante, crash ou se corrompt.  
 
-C'est donc à la fois une façon utile de travailler et une façon d'éviter les problèmes plutôt gênant.   
+C'est donc à la fois une façon utile de travailler et une façon d'éviter les problèmes plutôt gênants.   
 
 # Comment installer Docker
 Si vous allez voir sur le [site de Docker](https://docs.docker.com/engine/install/ubuntu/), des commandes vous aient donné pour pouvoir l'installer. 
@@ -22,7 +22,7 @@ Pour créer un Dockerfile, créez d'abord un fichier nommé Dockerfile de préf�
 Voici la commande pour créer un fichier nommé Dockerfile:  
 `touch Dockerfile`  
 
-Allez en mode d'édition de ce fichier (`nano Dockerfile`)  et copiez un template comme celui-ci:  
+Allez en mode d'édition de ce fichier (`nano Dockerfile`)  et copiez un _template _comme celui-ci:  
 
 ```
 # Indiquez la version de l'OS que vous souhaitez
@@ -76,7 +76,7 @@ CMD tail -f /dev/null
 
 # Créer une image Docker à partir du Dockerfile
 
-Maintenant que votre Dockerfile est fait, vous pouvons passez à la création de l'image Docker. Pour faire cela, tapez cette commande:  
+Maintenant que votre Dockerfile est fait, vous pouvez passer à la création de l'image Docker. Pour faire cela, tapez cette commande:  
 `sudo docker build .`  
 
 Cela va créer votre image que vous pouvez d'ailleurs voir si vous tapez la commande suivante:  
@@ -94,7 +94,7 @@ Si nous regardons de plus près, nous pouvons voir plusieurs choses:
 
 * **--name**: il indique le nom que vous voulez mettre à votre conteneur. Il est utile pour y voir plus clair dans tout vos conteneurs.
 
-* **-it**: il indique que vous allez utilisez _bash_.
+* **-it**: il indique que vous allez utilisez _bash_ pour exécuter cette commande.
 
 * **le hash de votre image**: il indique quelle image doit être lancée. Vous pouvez voir les différents hash en tapant la commande `sudo docker images`.
 
@@ -102,7 +102,16 @@ Si nous regardons de plus près, nous pouvons voir plusieurs choses:
 Pour voir tout les conteneurs Docker créés, tapez la commande:  
 `sudo docker ps -a` 
 
+# Pour rentrer dans un conteneur
 
+Pour rentrer dans un conteneur, tapez la commande suivante:  
+`docker exec -it <nom du conteneur> /bin/bash`  
+
+Si nous regardons de plus près, nous pouvons voir plusieurs choses:  
+
+* **-it**: il indique que vous allez utilisez _bash_ pour exécuter cette commande.  
+* **nom du conteneu**: il indique dans quel conteneur vous voulez entrer.
+* **/bin/bash**: il indique que vous allez utilisez _bash_ dans le conteneur. 
 
 
 
