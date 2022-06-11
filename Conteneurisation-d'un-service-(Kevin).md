@@ -6,7 +6,7 @@ Cela évite aussi le fait d'avoir un problème dans un service et que, à cause 
 C'est donc à la fois une façon utile de travailler et une façon d'éviter les problèmes plutôt gênants.   
 
 # Comment installer Docker
-Si vous allez voir sur le [site de Docker](https://docs.docker.com/engine/install/ubuntu/), des commandes vous aient donné pour pouvoir l'installer. 
+Si vous allez voir sur le [site de Docker](https://docs.docker.com/engine/install/ubuntu/), des commandes vous sont données pour pouvoir l'installer. 
 
 Voici les différentes commandes:  
 1. `sudo apt-get remove docker docker-engine docker.io containerd runc`  
