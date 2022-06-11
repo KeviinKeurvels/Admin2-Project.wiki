@@ -10,7 +10,7 @@ Voici les fonctionnalités qui fonctionnent :
 Ne fonctionnent pas : 
 
 - Cloud interne, problèmes de permissions :
-- - Dossier partagé : droits de lecture et d'exécution, aucun droit d'écriture.
-- - Dossier personnel : droits de lecture, exécution ET écriture sauf pour les dossiers et fichiers présents de base.
+  - Dossier partagé : droits de lecture et d'exécution, aucun droit d'écriture.
+  - Dossier personnel : droits de lecture, exécution ET écriture sauf pour les dossiers et fichiers présents de base.
 - Problème avec la zone reverse : SERVFAIL lors d'une requête
 
