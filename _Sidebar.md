@@ -41,5 +41,4 @@
 
 ***
 [[Conteneurisation d'un service (Kevin)]] 
-[[test]] 
 [[Bibliographie]]
