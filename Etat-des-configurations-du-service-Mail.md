@@ -1,4 +1,29 @@
-# Etat de fonctionnement
+# Etat de fonctionnement (le 13/06/2022)
+
+**Enfiiiiiiiiiin presque tout fonctionne !!!**  
+
+## Ce qui fonctionne: 
+* L'envoi d'email dans le même réseau
+* La réception d'email dans le même réseau
+* L'envoi d'email vers un compte mail en dehors du réseau (Gmail non compris à cause de [ça](https://support.google.com/mail/answer/10336?visit_id=637906307569079753-1767404917&p=NotAuthorizedError&rd=1) )
+* La réception d'email venant de l'extérieur du réseau
+
+## Ce qui ne fonctionne pas:  
+* L'envoi d'email vers un compte Gmail en dehors du réseau à cause de [ça](https://support.google.com/mail/answer/10336?visit_id=637906307569079753-1767404917&p=NotAuthorizedError&rd=1)
+
+# Problème du 11/06/2022
+Plus aucune erreur dans les logs et pourtant, aucun mail ne peut être lu.
+
+# Résolution du problème du 11/06/2022
+Dovecot allait lire les mails dans le répertoire /home/_user_/Maildir et Postfix allait stocker les mails dans le répertoire /var/mail/_user_   
+
+![image](https://user-images.githubusercontent.com/93135833/173233326-c3d29944-bf8b-4f87-a550-e8c0e0d422b9.png)  
+(_https://static9.depositphotos.com/1656786/1194/v/600/depositphotos_11948928-stock-illustration-contradictory-sign.jpg_)
+
+
+
+
+# Problème du 01/06/2022
 
 Toutes les fonctionnalités ont essayé d'être configurées (cfr [lien vers la liste des tâches de l'analyse](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Analyse-service-Mail)). 
 
@@ -20,7 +45,7 @@ May 27 14:03:48 mail postfix/qmgr[5088]: 55A0CE0E72: removed
 ```  
 
 - L'envoi de mail n'est pas possible.
-## Pistes suivies : 
+### Pistes suivies : 
 - Tout d'abord, regarder si les utilisateurs ont bien des répertoires personnels sur le PC à l'endroit **/home**. 
 - Ensuite, regarder si un fichier .muttrc est bien créé pour chaque utilisateur
 - Voir si dans ce fichier .muttrc la configuration est bien correcte. Voici ce qui se situe dans le fichier **/home/toto/.muttrc**:   
@@ -119,7 +144,8 @@ Ceci indique que nous travaillons sans base de données de sorte à ce que le lo
 
 Comme nous pouvons le voir, tout est bien configuré et la liaison entre le PC et le serveur mail et établi mais le problème persiste.
 
-## Bibliographie des liens pour la résolutions des derniers problèmes 
+## Bibliographie des liens pour la résolutions des problèmes du 01/06/2022
+
 1) [How to configure Mutt to access /var/mail/](https://www.linuxquestions.org/questions/linux-newbie-8/how-to-configure-mutt-to-access-var-mail-4175555196/), La communauté, 10 avril 2015, consulté le 24 mai 2022
    - Résumé : Forum expliquant un problème avec le dossier /var/mail
    - Avis sur la ressource : Ressource aidant un peu à comprendre le problème mais sans résoudre le mien.
@@ -160,4 +186,10 @@ Comme nous pouvons le voir, tout est bien configuré et la liaison entre le PC e
    - Résumé : Forum expliquant comment régler le problème de **Login failed**
    - Avis sur la ressource : Ressource utile et m'ayant aidé quand j'ai eu ce problème là.
 
+# Résolution du problème du 1/06/2022
+Mettre cette commande dans le fichier .muttrc dans le répertoire /home/_user_ des utilisateurs:  
+```
+set spoolfile ="+INBOX"
+```
+Tout simplement :'(
 
