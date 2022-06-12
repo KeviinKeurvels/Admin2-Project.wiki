@@ -11,6 +11,13 @@
 ## Ce qui ne fonctionne pas:  
 * L'envoi d'email vers un compte Gmail en dehors du réseau à cause de [ça](https://support.google.com/mail/answer/10336?visit_id=637906307569079753-1767404917&p=NotAuthorizedError&rd=1)
 
+# Problème du 12/06/2022
+Aucun mail ne peut être envoyé de l'intérieur vers l'extérieur du réseau...
+
+# Résolution du problème du 12/06/2022
+L'IP de mon VPS était repris dans la liste noire de Spamhaus. J'ai envoyé un mail en indiquant que j'étais étudiant et que c'était un projet pour l'école et par la suite, ils m'ont débloqué.  
+![blacklist](https://user-images.githubusercontent.com/93135833/173233783-53c8e2ee-4597-4f09-b006-0600c88d3dea.png)
+
 # Problème du 11/06/2022
 Plus aucune erreur dans les logs et pourtant, aucun mail ne peut être lu.
 
