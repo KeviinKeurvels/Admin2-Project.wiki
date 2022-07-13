@@ -36,10 +36,10 @@
 |---|---|---|---|---|---|
 | 1 |Hostinger - Ismail|19 Mai 2022| 13 Juillet 2022 | Comment installer et configurer Docker sur Ubuntu 18.04 | https://www.hostinger.fr/tutoriels/installer-docker-sur-ubuntu |
 | 2 |Borislav Tonev| 17 Février 2022| 13 Juillet 2022 | What is Docker and How To Install it on a VPS? | https://www.scalahosting.com/blog/what-is-docker-and-how-to-install-it-on-a-vps/|
-| 3 |La communauté mais validé par des administrateurs |14 Janvier 2022| 7 Avril 2022 | dnsmasq - Wikipedia | https://en.wikipedia.org/w/index.php?title=Dnsmasq&oldid=1065606968 |
-| 4 |La communauté mais validé par des administrateurs |25 Juin 2021 | 7 Avril 2022 | Djbdns - Wikipedia | https://en.wikipedia.org/w/index.php?title=Djbdns&oldid=1030416013 |
-| 5 |La communauté mais validé par des administrateurs|30 Mars 2022| 7 Avril 2022 | Knot DNS - Wikipedia | https://en.wikipedia.org/w/index.php?title=Knot_DNS&oldid=1080091963 |
-| 6 |La communauté mais validé par des administrateurs | 5 Décembre 2021 | 7 Avril 2022 | MaraDNS - Wikipedia| https://en.wikipedia.org/w/index.php?title=MaraDNS&oldid=1058687661 | 
+| 3 |Infomaniak |-| 13 Juillet 2022 | Se connecter en SSH et utiliser des commandes en ligne | https://www.infomaniak.com/fr/support/faq/1941/se-connecter-en-ssh-et-utiliser-des-commandes-en-ligne |
+| 4 |Goran Jevtic |24 Septembre 2018 | 13 Juillet 2022 | How to Use SSH to Connect to a Remote Server in Linux or Windows | https://phoenixnap.com/kb/ssh-to-connect-to-remote-server-linux-or-windows |
+| 5 |La communauté mais validé par des administrateurs|6 Juin 2022| 13 Juillet 2022 | Wiki Ubuntu-fr - SSH | https://doc.ubuntu-fr.org/ssh |
+| 6 |OVHcloud | 31 Mars 2022 | 13 Juillet 2022 | Créer une clé SSH| https://docs.ovh.com/fr/dedicated/creer-cle-ssh-serveur-dediees/ | 
 | 7 |La communauté mais validé par des administrateurs| 15 Juin 2021| 7 Avril 2022 | Microsoft DNS - Wikipedia| https://en.wikipedia.org/w/index.php?title=Microsoft_DNS&oldid=1028660058|
 | 8 |La communauté mais validé par des administrateurs| 31 Janvier 2022| 7 Avril 2022 | NSD - Wikipedia| https://en.wikipedia.org/w/index.php?title=NSD&oldid=1069130815 |
 | 9 |La communauté mais validé par des administrateurs| 17 Aout 2020| 7 Avril 2022 | pdnsd - Wikipedia| hhttps://en.wikipedia.org/w/index.php?title=Pdnsd&oldid=973515175 |
