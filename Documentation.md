@@ -76,8 +76,15 @@ Alexandre a utilisé des bind mounts pour ses containers Docker. Kevin n'a pas u
 ## Gestion des utilisateurs
 (Voir les utilisateurs utilisés pour chaque service. Sont ils communs ?)
 
-## Maintenance des différents services
-(Petit résumé + lien vers les documentations)
+## Ajustement des différents services
+Il faut ajuster les différentes configurations au nouveau VPS et si besoin aux nouveaux besoins du projet. Tout se trouve dans les différentes maintenances. Celles des services DNS, web et mail sont disponible dans les différentes parties documentation du wiki. Chaque documentation explique l'organisation des fichiers et les étapes à suivre pour modifier les configurations et ajouter des utilisateurs des ces services.
+
+La documentation du DNS par exemple explique les étapes à suivre lors de l'ajout de services ou de machines dans le réseau Docker. Celle du service web explique comment mettre en pace un nouveau site web dans notre domaine.
+Tous expliquent comment mettre à jour les paquets et logiciels.
+
+- (Documentation DNS)[https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-DNS]
+- (Documentation web)[https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Web]
+- (Documentation mail)[https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Mail]
 
 # Guide de déploiement
 
