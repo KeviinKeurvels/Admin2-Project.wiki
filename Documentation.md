@@ -1,11 +1,50 @@
 # Maintenance
+Voyons comment mettre à jour et configurer un VPS vierge.
+
+
+## Mise à jour des packets
+La première chose à faire est de mettre à jour les paquets du VPS. Pour cela, lancez les commandes suivantes : 
+```
+sudo apt update
+sudo apt install
+```
+La première commande va chercher les mises à jour disponibles pour le système et les programmes. La seconde va installerons mises à jour trouvées avec ``apt update`` sans supprimer les paquets installés.
 
 ## Mise en place d'une connexion SSH
-(Explication générale + comment faire)
+Pour plus de sécurité lorsqu'on gagne accès à un VPS, c'est de mettre en place une communication chiffrée par SSH. Pour qu'un connection SSH soit possible, le serveur qu'on souhaite atteindre doit avoir la possibilité. On doit donc installer un serveur OpenSSH. Pour vérifier si celui-ci est déjà présent sur notre VPS on peut se connecter en SSH au localhost sur le VPS. Si on obtiens une erreur comme celle qui suit c'est que OpenSSH n'est pas présent sur le VPS. [4]
+```
+username@host:~$ ssh localhost 
+ssh: connect to host localhost port 22: Connection refused username@host
+```
+
+Pour configurer OpenSSH allez voir les étapes sur le site [phoenixnap.com](https://phoenixnap.com/kb/ssh-to-connect-to-remote-server-linux-or-windows)[4].
+
+ La première étape est de générer une paire de clés ssh. Il y a plusieurs moyens de le faire. Nous avons voir la méthode avec la commande ``ssh-keygen``. On définit une passphrase pour cette paire de clés.
+```
+ssh-keygen -t rsa -f <PATH_CLÉ>
+```
+Nous devons ensuite envoyer la clé publique sur le serveur que nous voulons atteindre. La commande ``ssh-copy-id`` qui suit ajoute la clé publique dans le fichier .ssh/authorized_keys du serveur. L'utilisateur est un utilisateur déjà existant sur le VPS.
+```
+ssh-copy-id -i <PATH_CLÉ_PUBLIQUE> <UTILISATEUR>@<IP>
+```
+
+Pour se connecter en SSH on utilisera :
+```
+ssh <UTILISATEUR>@<IP>
+```
+
+Pour plus de facilité d'utilisation on peut modifier le fichier .ssh/config. On y mets pour chaque connection SSH l'adresse IP du serveur, l'utilisateur qu'on utilise ainsi que le path vers la clé privée. On suit, pour chaque connection SSH, la configuration suivante :
+```
+Host <IP>
+User <UTILISATEUR>
+IdentityFile <PATH_CLÉ_PRIVÉE>
+```
+Nous ne sommes alors plus obligé de taper l'utilisateur à chaque fois qu'on se connecte au VPS.
+
+Après avoir mis en place les connections par clés nécessaires il est fortement conseillé de désactiver l'authentification par mot de passe. Pour cela il faut aller dans le fichier .ssh/config et de mettre transformer ``PasswordAuthentification yes`` à la place de ``PasswordAuthentification no``.
 
 ## Installation de Docker
 
-## Mise à jour des packets
 
 ## Organisation des fichiers
 (Github, organisation des Dockerfiles et dossier/fichiers, pour la plupart on utilise des volumes)
