@@ -44,11 +44,35 @@ Nous ne sommes alors plus obligé de taper l'utilisateur à chaque fois qu'on se
 Après avoir mis en place les connections par clés nécessaires il est fortement conseillé de désactiver l'authentification par mot de passe. Pour cela il faut aller dans le fichier .ssh/config et de mettre transformer ``PasswordAuthentification yes`` à la place de ``PasswordAuthentification no``.
 
 ## Installation de Docker
+Nous allons suivre le tutoriel de [hostinger.fr](https://www.hostinger.fr/tutoriels/installer-docker-sur-ubuntu)[1].
+
+1. Installer quelques paquets pré requis. Voilà une commande pour tous les installer d'un coup :
+```
+sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common
+```
+2. Ajouter les dépôts Docker. Nous ajoutons d'abord la clé PGP. Nous ajoutons ensuite le dépôt et mettons à jour ses informations.
+```
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt update
+``` 
+3. Installer Docker
+```
+sudo apt install docker-ce
+```
+4. Vérifier le status de Docker avec ``systemctl``.
+```
+sudo systemctl status docker
+```
 
 
 ## Organisation des fichiers
-(Github, organisation des Dockerfiles et dossier/fichiers, pour la plupart on utilise des volumes)
+Nous avons mis l'ensemble des fichiers de configurations sur un Github. L'idée est de clone le repertory pour ensuite les utiliser dans le VPS. Nous avions pendant l'année utilisé 3 branches différentes. Une pour chaque VPS qui était à notre disposition. Nous pouvions de cette manière avoir sur le VPS uniquement les fichiers utilisés dans celui-ci.
+Pour la seconde session nous n'utilisons qu'un seul VPS. Nous avons donc regroupé l'ensemble des fichiers dans une seule branche à part pour distinguer le travail fourni pendant l'année et celui pour la seconde session.
 
+Nous avons un dossier contenant tous les Dockerfiles pour les images de nos containers. Les autres dossiers contiennent tous les fichiers de configurations en fonction des services (un pour web, mail, samba, forwarder, resolver, soa privé et publique, postes clients).
+
+Alexandre a utilisé des bind mounts pour ses containers Docker. Kevin n'a pas utilisé de bind mounts et a simplement recopié les fichiers. La première option est fortement conseillée.
 ## Gestion des utilisateurs
 (Voir les utilisateurs utilisés pour chaque service. Sont ils communs ?)
 
