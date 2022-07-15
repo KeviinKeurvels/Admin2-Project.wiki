@@ -64,6 +64,18 @@ sudo apt install docker-ce
 ```
 sudo systemctl status docker
 ```
+<br>
+
+L'utilisation des commandes Docker nécessitent l'utilisation de sudo. Il y a une méthode pour éviter de taper sudo à chaque fois donné dans la documentation Docker [7]. Voyons les différentes étapes :
+1. Créer le group docker et ajouter l'utilisateur souhaité dans ce groupe :
+```
+sudo groupadd docker
+sudo usermod -aG docker <UTILISATEUR>
+``` 
+2. Se déconnecter puis reconnecter pour que l'appartenance au groupe soit réévaluée. On peut aussi faire ça en utilisant la commande :
+ ```
+newgrp docker
+```
 
 
 ## Organisation des fichiers
