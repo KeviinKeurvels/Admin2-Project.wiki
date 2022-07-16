@@ -10,6 +10,11 @@ sudo apt install
 ```
 La première commande va chercher les mises à jour disponibles pour le système et les programmes. La seconde va installerons mises à jour trouvées avec ``apt update`` sans supprimer les paquets installés.
 
+Différents autres outils peuvent être utiles comme par exemple netstat
+```
+sudo apt install net-tools
+```
+
 ## Mise en place d'une connexion SSH
 Pour plus de sécurité lorsqu'on gagne accès à un VPS, c'est de mettre en place une communication chiffrée par SSH. Pour qu'un connection SSH soit possible, le serveur qu'on souhaite atteindre doit avoir la possibilité. On doit donc installer un serveur OpenSSH. Pour vérifier si celui-ci est déjà présent sur notre VPS on peut se connecter en SSH au localhost sur le VPS. Si on obtiens une erreur comme celle qui suit c'est que OpenSSH n'est pas présent sur le VPS. [4]
 ```
@@ -73,7 +78,7 @@ sudo groupadd docker
 sudo usermod -aG docker <UTILISATEUR>
 ``` 
 2. Se déconnecter puis reconnecter pour que l'appartenance au groupe soit réévaluée. On peut aussi faire ça en utilisant la commande :
- ```
+```
 newgrp docker
 ```
 
@@ -85,6 +90,8 @@ Pour la seconde session nous n'utilisons qu'un seul VPS. Nous avons donc regroup
 Nous avons un dossier contenant tous les Dockerfiles pour les images de nos containers. Les autres dossiers contiennent tous les fichiers de configurations en fonction des services (un pour web, mail, samba, forwarder, resolver, soa privé et publique, postes clients).
 
 Alexandre a utilisé des bind mounts pour ses containers Docker. Kevin n'a pas utilisé de bind mounts et a simplement recopié les fichiers. La première option est fortement conseillée.
+
+
 ## Gestion des utilisateurs
 (Voir les utilisateurs utilisés pour chaque service. Sont ils communs ?)
 
@@ -101,9 +108,51 @@ Tous expliquent comment mettre à jour les paquets et logiciels.
 # Guide de déploiement
 
 ## Récupération des fichiers
-(git clone, git switch, ...)
+
+Il faut d'abord faire un ``git clone`` du Github. On choisit ensuite la branche du Github et on se place dessus en utilisant ``git switch``. Durant l'année nous avions 3 VPS et avions mis en pace une branche pour chacun. Dans le cas de la deuxième session nous avons une seule branche contenant tous les fichiers nécessaires.
+
 
 ## Lancements des containers
+Pour commencer on va créer toutes les images dont on a besoin. On va pour cela utiliser les Dockerfiles se trouvant dans le dossier Dockerfiles. Dans ce dernier chaque sous dossier contient un Dockerfile correspondant à un ou des containers qu'on créera. On va se placer à tour de rôle dans chacun des ces sous-dossier et on execute la commande ``docker build`` en donnant un nom pour chaque image.
+```
+docker build -t <NOM_IMAGE> .
+```
+Dans le cas de l'image pour mail il y a un problème lorsqu'on nous demande de sélectionner un type de configuration Postfix. On doit donc retirer la ligne ``.........`` et installer Postfix manuellement après avoir crée le container.
+
+<br>
+On va ensuite créer le réseau dans lequel vont se trouver les container.
+
+```
+docker network create woodytoys_network
+```
+
+<br>
+
+Attention : Nous allons faire écouter un des containers sur le port 53 du VPS or il est possible que systemd-resolved écoute déjà sur ce port sur Ubuntu. Voici comment le désactiver :
+
+```
+sudo systemctl disable systemd-resolved
+sudo systemctl stop systemd-resolved
+```
+On mets ensuite la ligne suivante dans  ``[main]`` section of your ``/etc/NetworkManager/NetworkManager.conf`` :
+```
+dns=default
+```
+On télécharge NetworkManager si il n'est pas encore présent sur le système. On supprime le resolv.conf et relance ensuite NetworkManager pour qu'il recrée un fichier resolv.conf. <b>Attention : </b> On installe d'abord NetworkManager avant de supprimer le fichier resolv.conf. Sinon on perd l'accès à internet et on ne peut plus rien installer.
+```
+sudo apt-get install network-manager
+rm /etc/resolv.conf
+
+sudo systemctl restart NetworkManager
+```
+
+<br>
+
+On va ensuite lancer les différents containers. 
+```
+docker run -d -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/home/ubuntu/Admin2-Project/config_soa_publique/bind,target=/etc/bind  --network woodytoys_network --name soa_pub soa_pub
+``` 
+
 
 ## Modifications des configurations
 (Pour correspondre au réseau qu'on a, on doit possiblement modifier: fichiers DNS, samba(Les répertoires partagés existants), mail, ...)
