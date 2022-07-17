@@ -93,6 +93,8 @@ Alexandre a utilisé des bind mounts pour ses containers Docker. Kevin n'a pas u
 
 
 ## Gestion des utilisateurs
+mail -> utilisateurs unix
+samba -> utilisateurs samba
 (Voir les utilisateurs utilisés pour chaque service. Sont ils communs ?)
 
 ## Ajustement des différents services
@@ -148,19 +150,78 @@ sudo systemctl restart NetworkManager
 
 <br>
 
-On va ensuite lancer les différents containers. 
+On va ensuite lancer les différents containers. Les premiers utilisent des bid mounts et la plupart de leurs fichiers de configurations sont installés. Il faudra éventuellement les modifier pour qu'ils correspondent au VPS. D'autre n'utilisent pas de bind mounts. Pour ces derniers il faudra y placer les fichiers de configurations à la main.
 ```
-docker run -d -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/home/ubuntu/Admin2-Project/config_soa_publique/bind,target=/etc/bind  --network woodytoys_network --name soa_pub soa_pub
+docker run -d -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_soa_publique/bind,target=/etc/bind  --network woodytoys_network --name soa_pub soa_pub
 ``` 
+```
+docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_soa_prive/bind,target=/etc/bind --network woodytoys_network --name soa_priv soa_priv
+```
+```
+docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_forwarder/bind,target=/etc/bind --network woodytoys_network --name forwarder forwarder
+```
+```
+docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_resolver/bind,target=/etc/bind --network woodytoys_network --name resolver resolver
+```
+```
+docker run -d -t -p 3500:3500 --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba   --network woodytoys_network --name samba samba
+```
+
+Quelques postes clients :
+```
+docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_postes/home,target=/home/ --network woodytoys_network --privileged --name ordi1 postes
+docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_postes/home,target=/home/ --network woodytoys_network --privileged --name ordi2 postes
+docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_postes/home,target=/home/ --network woodytoys_network --privileged --name ordi3 postes
+```
+(doit encore faire mail, web et les postes clients)
 
 
 ## Modifications des configurations
+
+Pour modifier les fichiers de configurations on peut le faire depuis les dossier du VPS directement lorsqu'on utilise un bind mount. Pour ceux qui n'en utilisent pas il faudra rentrer dans le container .
+
+Pour le SOA publique :
+- modifier le fichier ``named.con``f pour donner à la zone le bon nom.
+- modifier le fichier ``db.l1-3.ephec-ti.be`` pour que les RR correspondent au réseau.
+- créer directory de log : ``/var/log/named``, les fichiers se créeront tout seul à l'interieur.
+
+Pour le forwarder :
+- modifier le fichier ``named.conf`` pour donner à la zone directe le bon nom. Mettre l'ip du soa privé dans ``forwarders { <IP_SOA_PRIV>; };``. Éventuellement changer la plage d'adresses ip du réseau docker dans l'acl ``internals``.
+ ``` 
+acl internals{<PLAGE_IP_RESEAU>};
+zone <NOM_DE_DOMAINE_VPS> IN {
+	type forward;
+	forwarders { <IP_SOA_PRIVE>; };
+	forward only;
+};
+ ```
+ - créer directory de log : ``/var/log/named``. 
+
+Pour le SOA privé :
+- modifier le fichier ``named.conf``pour donner les bon noms de zones pour la directe et reverse. Éventuellement modifier l'adresse ip dans l'acl forwarder. L'ip doit être celle du container forwarder.
+- modifier le fichier de zone ``db.l1-3.ephec-ti.be`` 
+- modifier le fichier de zone reverse ``reverse.l1-3.ephec-ti.be``
+ - créer directory de log : ``/var/log/named``. 
+
+Pour le resolver :
+- éventuellement modifier l'ip du frowarder dans ``allow-query={<IP_FORWARDER>}``
+- créer directory de log : ``/var/log/named``.
+- modifier le fichier ``etc/resolv.conf`` et remplacer la ligne nameserver pour y mettre l'ip privée du container resolveur.
+
+Pour les postes clients :
+- modifier le fichier ``resolv.conf``pour y mettre l'adresse ip privée du forwarder en tant que nameserver : ``nameserver <IP_FORWARDER>``
+
+(SAMBA) -> shares partagés et personnels, création utilisateurs, courte explication config
+
+(MAIL) -> explication des différents fichiers de config, création utilisateur
+
+(WEB)
+
 (Pour correspondre au réseau qu'on a, on doit possiblement modifier: fichiers DNS, samba(Les répertoires partagés existants), mail, ...)
 -> Petite explication + Lien vers les documentations
 
 ## Etapes supplémentaires
-(Mount Samba, création de nouveaux utilisateurs, ...)
-
+(lancement des dns (named -f &), Mount Samba, création de nouveaux utilisateurs, ...)
 
 # Bibliographie
 | N°  | Auteur | Date de rédaction | Date de consultation | Titre | Lien | 
