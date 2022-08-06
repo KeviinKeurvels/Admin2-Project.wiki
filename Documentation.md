@@ -1,3 +1,4 @@
+
 # Maintenance
 Voyons comment mettre à jour et configurer un VPS vierge.
 
@@ -119,7 +120,7 @@ Pour commencer on va créer toutes les images dont on a besoin. On va pour cela 
 ```
 docker build -t <NOM_IMAGE> .
 ```
-Dans le cas de l'image pour mail il y a un problème lorsqu'on nous demande de sélectionner un type de configuration Postfix. On doit donc retirer la ligne ``.........`` et installer Postfix manuellement après avoir crée le container.
+Dans le cas de l'image pour mail il y a un problème lorsqu'on nous demande de sélectionner un type de configuration Postfix. On doit donc retirer la ligne ``......... (à compléter)`` et installer Postfix manuellement après avoir crée le container.
 
 <br>
 On va ensuite créer le réseau dans lequel vont se trouver les container.
@@ -164,7 +165,7 @@ docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/confi
 docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_resolver/bind,target=/etc/bind --network woodytoys_network --name resolver resolver
 ```
 ```
-docker run -d -t -p 3500:3500 --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba   --network woodytoys_network --name samba samba
+docker run -d -t -p 3500:3500 --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba --network woodytoys_network --name samba samba
 ```
 
 Quelques postes clients :
@@ -211,6 +212,25 @@ Pour le resolver :
 Pour les postes clients :
 - modifier le fichier ``resolv.conf``pour y mettre l'adresse ip privée du forwarder en tant que nameserver : ``nameserver <IP_FORWARDER>``
 
+
+Pour Samba :
+On va créer un utilisateur Samba par utilisateur. Chacun aura accès au répertoire partagé et à son propre répertoire Samba personnel. pour chaque utilisateur :
+- création sur le serveur de l'utilisateur + lui donner un mot de passe 
+```
+sudo useradd -s /bin/true <USER-NAME>
+sudo smbpasswd -a <USER-NAME>
+```
+- Création des répertoires correspondants et changer les permissions. 
+```
+sudo mkdir /shares
+sudo mkdir /shares/partages
+sudo mkdir /shares/personnels
+sudo mkdir /shares/personnels/<USER-NAME>
+sudo chown <USER-NAME>:<USER-NAME> /shares/personnels/<USER-NAME>
+sudo chmod 775 /shares/personnels/<USER-NAME>
+```
+(permissions à changer ?????)
+
 (SAMBA) -> shares partagés et personnels, création utilisateurs, courte explication config
 
 (MAIL) -> explication des différents fichiers de config, création utilisateur
@@ -221,6 +241,25 @@ Pour les postes clients :
 -> Petite explication + Lien vers les documentations
 
 ## Etapes supplémentaires
+
+### Lancement des services 
+
+- Samba : `` service smbd start`` dans le container samba 
+
+
+### Mount des répertoires privés et personnels
+- création des répertoires `shares, shares/personnel et shares/partages` sur les ordis : 
+ ```
+ mkdir shares
+ mkdir shares/personnel
+ mkdir shares/partages
+```
+- Pour chaque ordi/utilisateur, mount le répertoire partagé et les répertoires personnels :
+```
+mount -t cifs -o user=<USER-NAME> //<SAMBA-IP>/<USER-NAME> /shares/personnel
+mount -t cifs -o user=<USER-NAME> //<SAMBA-IP>/partages /shares/partages
+```
+
 (lancement des dns (named -f &), Mount Samba, création de nouveaux utilisateurs, ...)
 
 # Bibliographie
