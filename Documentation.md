@@ -120,7 +120,7 @@ Pour commencer on va créer toutes les images dont on a besoin. On va pour cela 
 ```
 docker build -t <NOM_IMAGE> .
 ```
-Dans le cas de l'image pour mail il y a un problème lorsqu'on nous demande de sélectionner un type de configuration Postfix. On doit donc retirer la ligne ``......... (à compléter)`` et installer Postfix manuellement après avoir crée le container.
+Dans le cas de l'image pour mail il y a un problème lorsqu'on nous demande de sélectionner un type de configuration Postfix. Nous avons retiré les lignes ``RUN apt install mutt mailutils bsd-mailx -y --fix-missing`` et ``RUN apt install dovecot-imapd dovecot-pop3d -y --fix-missing``. Nous devons installer manuellement ce que nous avons retiré après avoir crée le container.
 
 <br>
 On va ensuite créer le réseau dans lequel vont se trouver les container.
@@ -166,6 +166,18 @@ docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/confi
 ```
 ```
 docker run -d -t -p 3500:3500 --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba --network woodytoys_network --name samba samba
+```
+```
+docker run -d -t -p 25:25 -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993  --network woodytoys_network --name mail mail
+```
+À l'intérieur du container mail on installe tous ce dont on a besoin et qu'on a pas pu faire avec le Dockerfile (voir plus haut) :
+```
+apt install mutt mailutils bsd-mailx -y --fix-missing
+apt install dovecot-imapd dovecot-pop3d -y --fix-missing
+```
+
+```
+(web)
 ```
 
 Quelques postes clients :
@@ -232,9 +244,9 @@ sudo chmod 775 /shares/personnels/<USER-NAME>
 ### Pour le serveur mail :
 On doit ajouter le fichier `main.cf` dans `/etc/postix` et. `dovecot.conf`dans `/etc/dovecot`. Pour ces deux fichiers des modifications devront être apportées concernant entre autres le nom de domaine et les adresses IP autorisées. On doit également copier dans `/var/spool/postfix/etc`les fichiers `host.conf`, `resolv.conf`et `services` se trouvant de base dans `/etc`.
 
-Concernant l'ajout d'utilisateurs pour mail référez-vous à la [documentation du service mail](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Mail).
+Concernant l'ajout d'utilisateurs pour mail référez-vous à la documentation du service mail.
 
-(MAIL) -> explication des différents fichiers de config, création utilisateur
+(MAIL) -> explication des différents fichiers de config;   création utilisateur -> dans la documentation !!!!
 
 (WEB)
 
