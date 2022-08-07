@@ -177,16 +177,16 @@ docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_pos
 (doit encore faire mail, web et les postes clients)
 
 
-## Modifications des configurations
+## Ajout et modifications des configurations
 
-Pour modifier les fichiers de configurations on peut le faire depuis les dossier du VPS directement lorsqu'on utilise un bind mount. Pour ceux qui n'en utilisent pas il faudra rentrer dans le container .
+Pour modifier les fichiers de configurations on peut le faire depuis les dossier du VPS directement lorsqu'on utilise un bind mount. Pour ceux qui n'en utilisent pas il faudra rentrer dans le container. Pour les containers utilisant un bind mount les fichiers de configurations seront déjà présent aux bons endroits. Pour ceux qui n'en n'utilise pas nous devrons les installer manuellement.
 
-Pour le SOA publique :
+### Pour le SOA publique :
 - modifier le fichier ``named.con``f pour donner à la zone le bon nom.
 - modifier le fichier ``db.l1-3.ephec-ti.be`` pour que les RR correspondent au réseau.
 - créer directory de log : ``/var/log/named``, les fichiers se créeront tout seul à l'interieur.
 
-Pour le forwarder :
+### Pour le forwarder :
 - modifier le fichier ``named.conf`` pour donner à la zone directe le bon nom. Mettre l'ip du soa privé dans ``forwarders { <IP_SOA_PRIV>; };``. Éventuellement changer la plage d'adresses ip du réseau docker dans l'acl ``internals``.
  ``` 
 acl internals{<PLAGE_IP_RESEAU>};
@@ -198,22 +198,20 @@ zone <NOM_DE_DOMAINE_VPS> IN {
  ```
  - créer directory de log : ``/var/log/named``. 
 
-Pour le SOA privé :
+### Pour le SOA privé :
 - modifier le fichier ``named.conf``pour donner les bon noms de zones pour la directe et reverse. Éventuellement modifier l'adresse ip dans l'acl forwarder. L'ip doit être celle du container forwarder.
 - modifier le fichier de zone ``db.l1-3.ephec-ti.be`` 
 - modifier le fichier de zone reverse ``reverse.l1-3.ephec-ti.be``
  - créer directory de log : ``/var/log/named``. 
 
-Pour le resolver :
+### Pour le resolver :
 - éventuellement modifier l'ip du frowarder dans ``allow-query={<IP_FORWARDER>}``
 - créer directory de log : ``/var/log/named``.
 - modifier le fichier ``etc/resolv.conf`` et remplacer la ligne nameserver pour y mettre l'ip privée du container resolveur.
 
-Pour les postes clients :
-- modifier le fichier ``resolv.conf``pour y mettre l'adresse ip privée du forwarder en tant que nameserver : ``nameserver <IP_FORWARDER>``
 
 
-Pour Samba :
+### Pour Samba :
 On va créer un utilisateur Samba par utilisateur. Chacun aura accès au répertoire partagé et à son propre répertoire Samba personnel. pour chaque utilisateur :
 - création sur le serveur de l'utilisateur + lui donner un mot de passe 
 ```
@@ -231,11 +229,19 @@ sudo chmod 775 /shares/personnels/<USER-NAME>
 ```
 (permissions à changer ?????)
 
-(SAMBA) -> shares partagés et personnels, création utilisateurs, courte explication config
+### Pour le serveur mail :
+On doit ajouter le fichier `main.cf` dans `/etc/postix` et. `dovecot.conf`dans `/etc/dovecot`. Pour ces deux fichiers des modifications devront être apportées concernant entre autres le nom de domaine et les adresses IP autorisées. On doit également copier dans `/var/spool/postfix/etc`les fichiers `host.conf`, `resolv.conf`et `services` se trouvant de base dans `/etc`.
+
+Concernant l'ajout d'utilisateurs pour mail référez-vous à la documentation du service mail.
 
 (MAIL) -> explication des différents fichiers de config, création utilisateur
 
 (WEB)
+
+### Pour les postes clients :
+- modifier le fichier ``resolv.conf``pour y mettre l'adresse ip privée du forwarder en tant que nameserver : ``nameserver <IP_FORWARDER>``
+- 
+
 
 (Pour correspondre au réseau qu'on a, on doit possiblement modifier: fichiers DNS, samba(Les répertoires partagés existants), mail, ...)
 -> Petite explication + Lien vers les documentations
@@ -254,11 +260,30 @@ sudo chmod 775 /shares/personnels/<USER-NAME>
  mkdir shares/personnel
  mkdir shares/partages
 ```
+- Créer sur chaque ordi les utilisateurs précédemment créés sur le container Samba :
+ ```
+adduser <USER-NAME>
+```
+- Sur chaque ordi créer un groupe `partage_samba` et mettre tous les utilisateurs dedans. 
+```
+groupadd partage_samba
+```
+Pour chaque utilisateur :
+```
+usermod -a -G partage_samba <USER-NAME>
+```
+
 - Pour chaque ordi/utilisateur, mount le répertoire partagé et les répertoires personnels :
 ```
-mount -t cifs -o user=<USER-NAME> //<SAMBA-IP>/<USER-NAME> /shares/personnel
-mount -t cifs -o user=<USER-NAME> //<SAMBA-IP>/partages /shares/partages
+mount -t cifs -o user=<USER-NAME>,uid=<USER-ID>,gid=<GROUP-ID>,dir_mode=0700,file_mode=0700 //<SAMBA-IP>/<USER-NAME> /shares/personnel
+mount -t cifs -o user=<USER-NAME>,uid=<USER-ID>,gid=<GROUP-ID>,dir_mode=0770,file_mode=0770 //<SAMBA-IP>/partages /shares/partages
 ```
+On attribue la possession des répertoires personnels aux utilisateurs respectifs et on donne des permissions seulement au propriétaire. De cette manière seule cette personne y aura accès quand elle se connectera. Pour le répertoire partagé on donne tous les droits au groupe auquel appartiennent les utilisateurs. 
+
+Pour trouver les uid des utilisateurs utilisez : `id -u <USER-NAME>`.
+Pour le gid utilisez : `id -G <USER-NAME>` ou `getent group`.
+
+Vous pourrez ensuite accéder aux répertoires samba en vous connectant avec l'utilisateur correspondant.
 
 (lancement des dns (named -f &), Mount Samba, création de nouveaux utilisateurs, ...)
 
@@ -272,9 +297,9 @@ mount -t cifs -o user=<USER-NAME> //<SAMBA-IP>/partages /shares/partages
 | 5 |La communauté mais validé par des administrateurs|6 Juin 2022| 13 Juillet 2022 | Wiki Ubuntu-fr - SSH | https://doc.ubuntu-fr.org/ssh |
 | 6 |OVHcloud | 31 Mars 2022 | 13 Juillet 2022 | Créer une clé SSH| https://docs.ovh.com/fr/dedicated/creer-cle-ssh-serveur-dediees/ | 
 | 7 |Docker| - | 15 Juillet 2022 | Post-installation steps for Linux| https://docs.docker.com/engine/install/linux-postinstall/|
-| 8 |La communauté mais validé par des administrateurs| 31 Janvier 2022| 7 Avril 2022 | NSD - Wikipedia| https://en.wikipedia.org/w/index.php?title=NSD&oldid=1069130815 |
-| 9 |La communauté mais validé par des administrateurs| 17 Aout 2020| 7 Avril 2022 | pdnsd - Wikipedia| hhttps://en.wikipedia.org/w/index.php?title=Pdnsd&oldid=973515175 |
-| 10 |La communauté mais validé par des administrateurs|17 September 2021‎| 7 Avril 2022 | Posadis - Wikipedia | https://en.wikipedia.org/w/index.php?title=Posadis&oldid=1044830380 | 
+| 8 |Communauté|6 Avril 2015| 7 Aout 2022 | Mount cifs Network Drive: write permissions and chown | https://unix.stackexchange.com/questions/68079/mount-cifs-network-drive-write-permissions-and-chown |
+| 9 |Communauté| 9 Septembre 2021| 7 Aout 2022 | No write permission on mounted CIFS drive | https://serverfault.com/questions/1077107/no-write-permission-on-mounted-cifs-drive|
+| 10 |Marin Nedea |28 Juillet 2018| 7 Aout 2022 | Linux and gifs permissions | https://sysadmins.tech/linux-and-cifs-files-permissions/ |
 | 11 |La communauté mais validé par des administrateurs|4 Avril 2022| 7 Avril 2022 | PowerDNS - Wikipedia| https://en.wikipedia.org/w/index.php?title=PowerDNS&oldid=1080951485 | 
 | 12 |Inconnu|Inconnu| Site officiel PowerDNS | Site officiel PowerDNS | https://www.powerdns.com | 
 | 13 |La communauté mais validé par des administrateurs|10 Février 2021 | 7 Avril 2022 | Secure64 Software - Wikipedia | https://en.wikipedia.org/w/index.php?title=Secure64_Software&oldid=1006074499 |
