@@ -232,7 +232,7 @@ sudo chmod 775 /shares/personnels/<USER-NAME>
 ### Pour le serveur mail :
 On doit ajouter le fichier `main.cf` dans `/etc/postix` et. `dovecot.conf`dans `/etc/dovecot`. Pour ces deux fichiers des modifications devront être apportées concernant entre autres le nom de domaine et les adresses IP autorisées. On doit également copier dans `/var/spool/postfix/etc`les fichiers `host.conf`, `resolv.conf`et `services` se trouvant de base dans `/etc`.
 
-Concernant l'ajout d'utilisateurs pour mail référez-vous à la (documentation du service mail)[https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Mail].
+Concernant l'ajout d'utilisateurs pour mail référez-vous à la [documentation du service mail](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Mail).
 
 (MAIL) -> explication des différents fichiers de config, création utilisateur
 
