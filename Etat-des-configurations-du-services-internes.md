@@ -20,7 +20,7 @@ Ne fonctionnent pas :
 
 ## Problème lors d'un chown ou chmod sur les directory coté ordi.
 
-Avec les mount vifs on ne peut pas changer les permissions par après. Il faut l'indiquer dans la commande de mount. 
+Avec les mount cifs on ne peut pas changer les permissions par après. Il faut l'indiquer dans la commande de mount. On utilisera dans la commande de mount les paramètres ``uid, guid, dir_mode, file_mode`` pour indiquer les permissions.
 
 
 # Bibliographie
