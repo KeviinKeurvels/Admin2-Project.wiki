@@ -223,7 +223,7 @@ zone <NOM_DE_DOMAINE_VPS> IN {
 
 
 
-### Pour Samba :
+### Pour le serveur Samba :
 On va créer un utilisateur Samba par utilisateur. Chacun aura accès au répertoire partagé et à son propre répertoire Samba personnel. pour chaque utilisateur :
 - création sur le serveur de l'utilisateur + lui donner un mot de passe 
 ```
@@ -237,22 +237,29 @@ sudo mkdir /shares/partages
 sudo mkdir /shares/personnels
 sudo mkdir /shares/personnels/<USER-NAME>
 sudo chown <USER-NAME>:<USER-NAME> /shares/personnels/<USER-NAME>
-sudo chmod 775 /shares/personnels/<USER-NAME>
+sudo chmod 700 /shares/personnels/<USER-NAME>
 ```
-(permissions à changer ?????)
 
 ### Pour le serveur mail :
-On doit ajouter le fichier `main.cf` dans `/etc/postix` et. `dovecot.conf`dans `/etc/dovecot`. Pour ces deux fichiers des modifications devront être apportées concernant entre autres le nom de domaine et les adresses IP autorisées. On doit également copier dans `/var/spool/postfix/etc`les fichiers `host.conf`, `resolv.conf`et `services` se trouvant de base dans `/etc`.
+On doit ajouter le fichier `main.cf` dans `/etc/postix` et. `dovecot.conf`dans `/etc/dovecot`. Pour ces deux fichiers des modifications devront être apportées concernant entre autres le nom de domaine et les adresses IP autorisées. On doit également copier dans `/var/spool/postfix/etc`les fichiers `host.conf`, `resolv.conf`et `services` se trouvant de base dans `/etc`. On peut le faire à l'aide de la commande `cp`.
+```
+cp etc/resolv.conf var/spool/postfix/etc/resolv.conf
+cp etc/services var/spool/postfix/etc/services
+cp etc/host.conf var/spool/postfix/etc/host.conf
+```
 
-Concernant l'ajout d'utilisateurs pour mail référez-vous à la documentation du service mail.
+On lance postfix et dovecot :
+```
+postfix start
+dovecot
+```
 
-(MAIL) -> explication des différents fichiers de config;   création utilisateur -> dans la documentation !!!!
+Concernant l'ajout d'utilisateurs pour mail (coté serveur et coté client) référez-vous à la [documentation du service mail](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Mail).
 
 (WEB)
 
 ### Pour les postes clients :
 - modifier le fichier ``resolv.conf``pour y mettre l'adresse ip privée du forwarder en tant que nameserver : ``nameserver <IP_FORWARDER>``
-- 
 
 
 (Pour correspondre au réseau qu'on a, on doit possiblement modifier: fichiers DNS, samba(Les répertoires partagés existants), mail, ...)
@@ -262,7 +269,9 @@ Concernant l'ajout d'utilisateurs pour mail référez-vous à la documentation d
 
 ### Lancement des services 
 
+- Forwarder, resolver, sea publique et soa privé : ``named -f ``dans chacun des container
 - Samba : `` service smbd start`` dans le container samba 
+- Mail : ``postfix start ``et `` dovecot`` dans le container mail
 
 
 ### Mount des répertoires privés et personnels
