@@ -25,7 +25,7 @@ Tout nouvel utilisateur nécessitera l'ajout d'un utilisateur UNIX sur le serveu
 ```
 adduser <USER-NAME>
 ```
-- La création de l'utilisateur ajoutera un dossier `<USER-NAME>` dans `/home`. On doit y créer le répertoire `Maildir`.
+- La création de l'utilisateur ajoutera un dossier `<USER-NAME>` dans `/home`. On doit y créer le répertoire `Maildir` et donner les droits à l'utilisateur avec la commande `chown <USER-NAME>:<USER-NAME>`.
 
 ### Coté client
 Sur chaque ordinateur depuis lequel on veut atteindre la nouvelle boite mail :
