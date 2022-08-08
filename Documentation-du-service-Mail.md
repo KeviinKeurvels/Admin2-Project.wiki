@@ -17,15 +17,28 @@ Ils ont organisés de la manière suivante :
 
 ## Procédure en cas d'ajout d'un nouvel utilisateur
 
-<Liste des commandes avec explication de chaque étape>
+Tout nouvel utilisateur nécessitera l'ajout d'un utilisateur UNIX sur le serveur mail ainsi que sur les postes clients (ordinateurs) sur lesquels la boite mail doit être accessible. 
+
+### Coté serveur
+
+- Ajouter l'utilisateur voulu avec la commande `adduser` : 
+```
+adduser <USER-NAME>
+```
+- La création de l'utilisateur ajoutera un dossier `<USER-NAME>` dans `/home`. On doit y créer le répertoire `Maildir`.
+
+### Coté client
+Sur chaque ordinateur depuis lequel on veut atteindre la nouvelle boite mail :
+- Ajouter l'utilisateur précédemment ajouté sur le serveur mail (même nom, même mot de passe).
+```
+adduser <USER-NAME>
+```
+- Dans le répertoire `/home/<USER-NAME>` ajouter un fichier `.muttrc`. Reprenez ce fichier depuis le Github ou depuis le répertoire d'un autre utilisateur et modifiez le pour convenir aux besoins
 
 ## Procédure en cas de départ d'un employé
 
 <Liste des commandes avec explication de chaque étape>
 
-## Procédure en cas d'ajout d'une nouvelle page web
-
-<Liste des commandes avec explication de chaque étape>
 
 # Troubleshooting
 
