@@ -37,8 +37,21 @@ adduser <USER-NAME>
 
 ## Procédure en cas de départ d'un employé
 
-<Liste des commandes avec explication de chaque étape>
+### Coté serveur 
 
+- Suppression de l'utilisateur en utilisant `userdel`.
+```
+userdel <USER-NAME>
+```
+
+- Suppression de son répertoire `/home` avec `rm -r` qui supprimera également son répertoire `Maildir` et donc ses mails. 
+```
+rm -r /home/<USER-NAME>
+```
+
+### Coté client
+
+Processus similaire. On supprime l'utilisateur avec `userdel` et on supprime son répertoire `/home/<USER-NAME>`avec `rm -r`.
 
 # Troubleshooting
 
