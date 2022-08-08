@@ -1,13 +1,13 @@
 # Organisation des configurations 
 
-Les fichiers de configuration du service A se trouvent ici (lien vers le répertoire github correspondant). 
+Les fichiers de configuration du service mail se trouvent [ici](https://github.com/KeviinKeurvels/Admin2-Project/tree/secondeSess/configuration_mail)(exemple avec une adresse mail commerciaux et secrétaire). 
 
 Ils ont organisés de la manière suivante : 
 
-- Les utilisateurs sont définis dans le fichier xxx.cfg
-- Le service principal est configuré dans le fichier yyy.cfg
-- ... 
-- ... 
+- La configuration de Postfix, responsable de l'envoi de mails se trouve dans le fichier `main.cf` au path `/etc/postfix` sur le serveur mail.
+- La configuration de Dovecot, responsable de la récupération de mails avec POP et IMAP se trouve dans le fichier `dovecot.conf` au path `/etc/dovecot` sur le serveur mail.
+- Chaque répertoire utilisateur dans `/home` possède un répertoire `Maildir` (ex: `/home/toto/Maildir`). Maildir permets de stocker les mails dans un répertoire plutôt que dans un fichier unique.
+- Sur les postes client (ordis), chaque répertoire utilisateur dans `/home` possède un fichier `.muttrc` qui lui permets de s'identifier auprès du serveur mail.
 
 # Maintenance
 
