@@ -13,7 +13,13 @@ Ils ont organisés de la manière suivante :
 
 ## Procédure pour mettre à jour le(s) logiciel(s) serveur
 
-<Liste des commandes avec explication de chaque étape>
+On mets a jour  le conteneur, postfix et dovecot en utilisant `apt update`. Le paramètre -y dans les commandes permets d'ignorer la confirmation demandée.
+```
+apt update
+apt update -y postfix
+apt update -y dovecot
+```
+
 
 ## Procédure en cas d'ajout d'un nouvel utilisateur
 
@@ -59,15 +65,39 @@ Processus similaire. On supprime l'utilisateur avec `userdel` et on supprime son
 
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug : 
 
-- Logs : `/var/log/dovecot.log` / `var/log/postfix.log`
-- Procédure de test 1 : Taper la commande "...." pour tester la joignabilité du service.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
-- Procédure de test 2 : Taper la commande "...." pour tester si le service répond XX à une requête YY.  Si résultat XXX : Le problème vient de <...>, sinon, le problème ailleurs.  
+- Logs de Dovecot : `/var/log/dovecot.log`, ils contiennent : 
+   - messages d'erreurs concernant des problèmes de configuration de Dovecot.
+   - messages concernant la connection d'utilisateurs au serveur mail. Ceux-ci permettent d'identifier des problèmes liés à la configuration de mutt coté client.
+- Logs de Postfix : `/var/log/postfix.log`, ils contiennent :
+   - messages d'erreurs concernant des problèmes de configuration de Postfix.
+   - messages d'envoi de mails 
+   - messages de réception de mails 
+- Vérifier la connexion au serveur mail depuis un poste client en faisant un `ping` à son adresse IP. On peut obtenir celle-ci en effectuant un dig. Si le ping n'a pas de réponse il y a un problème au niveau de la connexion.
+```
+docker exec -ti <POSTE-CLIENT> /bin/bash
+
+dig mail.<NOM-DE-DOMAINE>
+ping <IP-MAIL>
+```
+- Vérifier que les services tournent bien sur le serveur mail.
+```
+docker exec -ti mail /bin/bash
+
+netstat -nltpu
+postfix status
+```  
+Avec la commande `netstat` on doit voir le service dovecot écouter sur plusieurs ports. La commande `postfix status` devrait nous afficher à un moment : "postfix/postfix-script: the Postfix mail system is running: PID: ...". Si on a ces deux cas c'est que les services tournent bien. Sinon relancez les services.
+```
+postix start
+dovecot
+``
 
 ## Erreurs fréquentes
 
-- Oubli de la configuration des ports UDP => le service n'est pas joignable
-- Permissions incorrectes sur le fichier XXX  => La page demandée ne s'affiche pas
-- ... 
+- La ligne `set spoolfile="+INBOX"` dans `.muttrc` permets d'indiquer au client que les mails sont stockés sur le serveur. Si la ligne n'est pas là il ira chercher les mails dans le répertoire `/var/mail` de l'ordi.
+- La ligne `set imap_pass="<PASSWORD>"` dans `.muttrc` permets d'indiquer le mots de passe qu'utilisera l'utilisateur quand il se connectera au serveur. Si le mot de passe est incorrect la connexion est impossible.
+- Dans `.muttrc` les lignes `set from=...` et `set imap_user=...` utilisent la forme `<USER>@<NOM-DE-DOMAINE>` tandis que les lignes `set folder=...` et `set smtp_url=...` utilise la forme `<USER>@mail.<NOM-DE-DOMAINE>`. <User> est le nom d'utilisateur et pas son adresse mail.
+- L'utilisateur doit avoir les bons droit pour son `Maildir` (voir procédure en cas d'ajout d'un nouvel utilisateur). Si ce n'est pas le cas il ne pourra pas créer les fichier nécessaire à la première connexion et ne pourra ni lire ses mails, ni en créer de nouveaux.
 
 
 
