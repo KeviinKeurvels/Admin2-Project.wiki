@@ -86,7 +86,7 @@ docker exec -ti mail /bin/bash
 netstat -nltpu
 postfix status
 ```  
-Avec la commande `netstat` on doit voir le service dovecot écouter sur plusieurs ports. La commande `postfix status` devrait nous afficher à un moment : "postfix/postfix-script: the Postfix mail system is running: PID: ...". Si on a ces deux cas c'est que les services tournent bien. Sinon relancez les services.
+Avec la commande `netstat` on doit voir le service dovecot écouter sur plusieurs ports. La commande `postfix status` devrait nous afficher à un moment : "postfix/postfix-script: the Postfix mail system is running: PID: ...". Si on a ces deux cas c'est que les services tournent bien. Sinon, relancez les services.
 ```
 postix start
 dovecot
