@@ -168,6 +168,9 @@ docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/confi
 docker run -d -t -p 3500:3500 --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba --network woodytoys_network --name samba samba
 ```
 ```
+docker run -d -t -p 80:80  --network woodytoys_network --name web apache2
+```
+```
 docker run -d -t -p 25:25 -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993  --network woodytoys_network --name mail mail
 ```
 À l'intérieur du container mail on installe tous ce dont on a besoin et qu'on a pas pu faire avec le Dockerfile (voir plus haut) :
@@ -176,9 +179,7 @@ apt install mutt mailutils bsd-mailx -y --fix-missing
 apt install dovecot-imapd dovecot-pop3d -y --fix-missing
 ```
 
-```
-(web)
-```
+
 
 Quelques postes clients :
 ```
@@ -186,7 +187,7 @@ docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_pos
 docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_postes/home,target=/home/ --network woodytoys_network --privileged --name ordi2 postes
 docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_postes/home,target=/home/ --network woodytoys_network --privileged --name ordi3 postes
 ```
-(doit encore faire mail, web et les postes clients)
+
 
 
 ## Ajout et modifications des configurations
@@ -256,7 +257,18 @@ dovecot
 
 Concernant l'ajout d'utilisateurs pour mail (coté serveur et coté client) référez-vous à la [documentation du service mail](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Mail).
 
-(WEB)
+### Pour le serveur web :
+- On ajoute la configuration d'Apache `apache2.conf` dans `/etc/apache2`. On doit y modifier l'adresse IP du tps utilisé.
+- On ajoute les fichiers de configuration pour le virtual hosting dans `/etc/apache2/sites-available`. On doit dans chacun modifier le nom de domaine utilisé. Remplacez `l1-3.ephec-ti.be` par votre nom de domaine.
+- On ajoute dans `/var/www/html` un répertoire par site web. Ces répertoires contient les fichiers html du site correspondant.
+- Lancez ensuite le service Apache2 avec :
+```
+apache2ctl start
+```
+- Installer PHP :
+ ```
+apt-get install php
+```
 
 ### Pour les postes clients :
 - modifier le fichier ``resolv.conf``pour y mettre l'adresse ip privée du forwarder en tant que nameserver : ``nameserver <IP_FORWARDER>``
@@ -269,7 +281,7 @@ Concernant l'ajout d'utilisateurs pour mail (coté serveur et coté client) réf
 
 ### Lancement des services 
 
-- Forwarder, resolver, sea publique et soa privé : ``named -f ``dans chacun des container
+- Forwarder, resolver, sea publique et soa privé : ``named -f &``dans chacun des container
 - Samba : `` service smbd start`` dans le container samba 
 - Mail : ``postfix start ``et `` dovecot`` dans le container mail
 
