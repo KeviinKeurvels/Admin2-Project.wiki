@@ -189,10 +189,25 @@ docker run -d -t --mount type=bind,source=/home/ubuntu/Admin2-Project/config_pos
 ```
 
 
-
 ## Ajout et modifications des configurations
 
 Pour modifier les fichiers de configurations on peut le faire depuis les dossier du VPS directement lorsqu'on utilise un bind mount. Pour ceux qui n'en utilisent pas il faudra rentrer dans le container. Pour les containers utilisant un bind mount les fichiers de configurations seront déjà présent aux bons endroits. Pour ceux qui n'en n'utilise pas nous devrons les installer manuellement.
+
+On accède aux containers avec la commande `docker exec`.  Il est fortement recommandé de mettre à jour les packets du container. Faites le donc dès le début.
+```
+docker exec -ti <NOM-CONTAINER> /bin/bash
+sudo apt update
+sudo apt upgrade
+```
+
+En se connectant aux containers avec `docker exec` on se trouve directement connecté à l'utilisateur root. Ce n'est pas sécurisé du tout. Suivez ces étapes pour chaque container pour changer ça : 
+
+- Ajoutez un mot de passe  au user root :
+```
+passwd root
+```
+
+<b>Trouver moyen de changer d'utilisateur par défaut !
 
 ### Pour le SOA publique :
 - modifier le fichier ``named.con``f pour donner à la zone le bon nom.
@@ -260,14 +275,48 @@ Concernant l'ajout d'utilisateurs pour mail (coté serveur et coté client) réf
 ### Pour le serveur web :
 - On ajoute la configuration d'Apache `apache2.conf` dans `/etc/apache2`. On doit y modifier l'adresse IP du tps utilisé.
 - On ajoute les fichiers de configuration pour le virtual hosting dans `/etc/apache2/sites-available`. On doit dans chacun modifier le nom de domaine utilisé. Remplacez `l1-3.ephec-ti.be` par votre nom de domaine.
-- On ajoute dans `/var/www/html` un répertoire par site web. Ces répertoires contient les fichiers html du site correspondant.
+- On ajoute dans `/var/www/html` un répertoire par site web et on supprime le fichier `index.html` présent de base.. Ces répertoires contient les fichiers html du site correspondant. Ajoutez les fichier `index.php` pour b2b et `index.html` pour www. 
+- Ajoutez un directory de log par site dans les logs `/var/log/apache2`. Chacun doit prendre le nom du site (ex : www pour www.nomdedomaine.com).
+- Activez chacun des sites avec la commande `a2ensite`. Donnez à la commande un fichier se trouvant dans le répertoire `/etc/apache2/sites-available`.
+```
+a2ensite www-l1-3.conf
+a2ensite b2b-l1-3.conf
+```
+
 - Lancez ensuite le service Apache2 avec :
 ```
 apache2ctl start
 ```
-- Installer PHP :
+- Installer PHP et vérifier qu'il est bien installé :
  ```
-apt-get install php
+apt-get install php -y
+php --version
+```
+- Installer mysql-server et php-mysql : 
+```
+apt-get install mysql-server -y
+apt-get install php-mysql -y
+```
+
+- Connectez-vous à la console MySQL : 
+ ```
+ mysql
+```
+Si vous recevez un message :
+```
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+```
+Allez dans le fichier `/etc/mysql/my.cnf`et ajoutez ces lignes à la fin et réésayez.
+```
+[mysqld]
+socket=/var/run/mysqld/mysqld.sock
+[client]
+socket=/var/run/mysqld/mysqld.sock
+```
+
+- Créez et lancez le fichier `database.sql` présent dans Github. Il créera un nouvel utilisateur qui sera utilisé pour le site web b2b, une base de donnée et une table remplie de données. Vous pouvez supprimer le fichier après. Dans le shell MySQL : 
+```
+mysql> source database.sql
 ```
 
 ### Pour les postes clients :
