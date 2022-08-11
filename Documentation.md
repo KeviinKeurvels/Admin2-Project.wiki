@@ -1,6 +1,6 @@
 
 # Maintenance
-Voyons comment mettre à jour et configurer un VPS vierge.
+Voyons comment mettre à jour et configurer un VPS vierge. Nous abordons ici toutes les étapes dans le cas où le VPS possède une distribution Ubuntu.
 
 
 ## Mise à jour des packets
