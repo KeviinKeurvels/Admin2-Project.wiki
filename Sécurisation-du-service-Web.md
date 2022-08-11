@@ -59,7 +59,12 @@ Plusieurs manières d'éviter les attaques XSS :
 - Utiliser un WAF (Web Application Firewall) qui peut bloquer des robots et autres activités suspectes pouvant indiquer une attaque.
 - Utiliser un CSP (Content Security Policy), un ensemble de règles pour limiter l'origine des ressources utilisées par le site web.
 
+Un WAF est un pare-feu spécialisé pour gérer le traffic web. Nous allons utiliser ModSecurity, un WAF Open Source. On indique en général aux WAF un ensemble de règles à suivre pour filtrer au mieux le traffic suspicieux tout en évitant des faux positifs. Heureusement il existe un ensemble de règles appelées "OWASP ModSecurity Core Rule Set" qui définit des règles basées sur le top 10 OWASP des risques de sécurité web. Nous allons utiliser cet ensemble de règles.
 
+Commencez par installer ModSecurity sur le serveur web : 
+```
+apt install libapache2-mod-security2
+```
 
 Pour la CSP nous avons utilisé dans le fichier index.php du site b2b la balise `<meta>` qui va décrire une règle CSP : 
 ```html
