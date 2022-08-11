@@ -44,4 +44,13 @@ ServerTokens Prod
 
 Relancez ensuite le service apache avec la commande `service apache2 reload`.
 
+## Eviter les attaques XSS
+
+Une attaque XSS (Cross Site Scripting) est effectuée par un hacker en lançant un script du coté du client pour interférer avec son accès au site web. Elles permet de récupérer le login d'un utilisateur du site et gagner accès à tous ce à quoi cet utilisateur avait accès (vol de données, modification de configurations, etc.). La personne attaquant cherche un point d'entrée où elle peut faire passer du texte qui sera ensuite affiché/employé sur le site. Elle utilisera la balise HTML `<script>` pour faire exécuter son script malveillant.
+
+Les attaques XSS sont de trois types, chacun utilisant un type de point d'entrée différent : 
+- Reflected XSS, utilisant des paramètres d'url qui seront affichés comme point d'entrée.
+- Stored XSS, où l'attaquant envoie des données qui seront affichées plus tard. 
+- DOM-based XSS, lorsque l'attaquant envoie des données via un traitement coté client (par exemple un formulaire).
+
 # Identification des risques résiduels (non-couverts par des contre-mesures)
