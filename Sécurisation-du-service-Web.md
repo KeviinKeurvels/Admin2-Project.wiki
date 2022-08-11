@@ -45,7 +45,7 @@ ServerTokens Prod
 
 Relancez ensuite le service apache avec la commande `service apache2 reload`.
 
-## Eviter les attaques XSS
+## Mesures anti attaques XSS 
 
 Une attaque XSS (Cross Site Scripting) est effectuée par un hacker en lançant un script du coté du client pour interférer avec son accès au site web. Elles permet de récupérer le login d'un utilisateur du site et gagner accès à tous ce à quoi cet utilisateur avait accès (vol de données, modification de configurations, etc.). La personne attaquant cherche un point d'entrée où elle peut faire passer du texte qui sera ensuite affiché sur le site. Elle utilisera la balise HTML `<script>` pour faire exécuter son script malveillant.
 
@@ -104,5 +104,23 @@ Pour la CSP nous avons utilisé dans le fichier index.php du site b2b la balise 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; ">
 ```
 Cette CSP indique que seules les ressources venant du site sont utilisées, notamment les scripts. 
+
+## Mesures anti injection SQL
+
+Les injections SQL sont des attaques similaires aux attaques XSS dans le sens où l'attaquant va chercher un point d'accès et essayer d'entrer des requêtes SQL pour récolter des données sensibles de la DB voir modifier ou supprimer des données.
+
+Plusieurs manières d'éviter les injections SQL : 
+- Vérifier toutes les points d'entrées et vérifier les valeurs données (ex: vérifier les inputs d'un formulaire).
+- Utiliser un WAF (Web Application Firewall) qui peut bloquer des robots et autres activités suspectes pouvant indiquer une attaque.
+- Limiter les utilisateurs et leurs droits.
+
+Pour le WAF, allez voir le point au dessus.
+
+Au niveau des utilisateurs on a : 
+- Un utilisateur Admin
+- Un utilisateur avec les droits de SELECT sur la table PRODUCT de notre base de données.
+- Un utilisateur avec les droits de INSERT sur la table PRODUCT de notre base de données.
+
+Le nombre d'utilisateurs et leurs droits dépend évidement des accès à la base de données depuis le site web. 
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
