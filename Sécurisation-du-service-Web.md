@@ -16,11 +16,23 @@
 - Limiter les services et paquets / désactiver les modules non utilisés ? -> limiter les possibles vulnérabilitées
 - Mise à jour fréquente des packets / installation de patches contre les vulnérabilités 
 - Bloquer les ports/points d'accès non utilisés
-- Désactiver la signature du serveur web -> signature : identité publique du serveur contenant des informations sensibles
+- Désactiver la signature du serveur web 
 
 # Choix des contre-mesures et justification.
 
 ## HTTPS 
+
+## Politique sur les mots de passes
+
+Des mots de passes complexes sont indispensable pour garantir la sécurité de nos installations (serveur web et autres). Des règles concernant les mots de passes doivent êtres établies pour empêcher quelqu'un de les trouver facilement. On peut adopter plusieurs règles concernant : 
+- La longueur du mot de passe
+- Leur complexité
+- L'interdiction d'utiliser des mots de tous les jours, des suites logiques de numéros, etc. Des mots de passes pouvant se trouver dans des bibliothèques de mots de passes.
+- La fréquence à laquelle changer ces mots de passes
+- L'utilisations de logiciels calculant la robustesse de des mots de passes 
+- La mise en place d'un processus à suivre en cas de vol ou perte de mot de passe
+
+## Bloquer les ports non utilisés du serveur web
 
 ## Désactiver la signature du serveur web
 
