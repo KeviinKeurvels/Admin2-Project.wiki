@@ -1,7 +1,35 @@
-* Identification des risques
+# Identification des risques
 
-* Contre-mesures contrant les risques identifiés
+- Injection SQL
+- Attaque de type "Man in the middle" (récolte de données)
+- Mots de passes trop simples à deviner
+- Vulnérabilité logicielle au sein des packets
+- XSS : Cross site scripting -> similaire aux injections SQL mais pour des lancement de script coté serveur web. Permets de récupérer des données ou exécuter des scripts malicieux.
 
-* Choix des contre-mesures et justification.
 
-* Identification des risques résiduels (non-couverts par des contre-mesures)
+- Risques physiques / hardware -> accès facile à la machine
+
+# Contre-mesures contrant les risques identifiés
+- HTTPS
+- Politique sur les mots de passes
+- Proxy web ?
+- Limiter les services et paquets / désactiver les modules non utilisés ? -> limiter les possibles vulnérabilitées
+- Mise à jour fréquente des packets / installation de patches contre les vulnérabilités 
+- Bloquer les ports/points d'accès non utilisés
+- Désactiver la signature du serveur web -> signature : identité publique du serveur contenant des informations sensibles
+
+# Choix des contre-mesures et justification.
+
+## HTTPS 
+
+## Désactiver la signature du serveur web
+
+La signature d'un site web permets à des personnes mal intentionnées d'obtenir des données sensibles sur le serveur web (type de serveur, version, système d'exploitation, ...). On peut la désactiver en allant dans le fichier `/etc/apache2/apache.conf` et en ajoutant à la fin du fichier : 
+```
+ServerSignature Off
+ServerTokens Prod
+```
+
+Relancez ensuite le service apache avec la commande `service apache2 reload`.
+
+# Identification des risques résiduels (non-couverts par des contre-mesures)
