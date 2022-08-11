@@ -61,10 +61,40 @@ Plusieurs manières d'éviter les attaques XSS :
 
 Un WAF est un pare-feu spécialisé pour gérer le traffic web. Nous allons utiliser ModSecurity, un WAF Open Source. On indique en général aux WAF un ensemble de règles à suivre pour filtrer au mieux le traffic suspicieux tout en évitant des faux positifs. Heureusement il existe un ensemble de règles appelées "OWASP ModSecurity Core Rule Set" qui définit des règles basées sur le top 10 OWASP des risques de sécurité web. Nous allons utiliser cet ensemble de règles.
 
-Commencez par installer ModSecurity sur le serveur web : 
+1. Commencez par installer ModSecurity sur le serveur web : 
 ```
-apt install libapache2-mod-security2
+apt install libapache2-mod-security2 -y
 ```
+2. Copier la configuration ModSecurity par défaut vers la configuration utilisée : 
+```
+cp /etc/modsecurity/modsecurity.conf-recommended /etc/modsecurity/modsecurity.conf
+```
+3. Modifiez la ligne `SecRuleEngine DetectionOnly` dans le fichier `/etc/modsecurity/modsecurity.conf` et mettez-y `SecRuleEngine On` à la place. Cela permets d'activer le blockage et plus seulement indiquer un danger.
+4. Téléchargez le dernier [CRS](https://coreruleset.org/installation/) depuis Github, vérifiez que le checksum correspond avec ce qui est présent sur le site et dézippez le fichier si le checksum est correct : 
+```
+apt-get install wget
+apt install unzip
+
+wget https://github.com/coreruleset/coreruleset/archive/refs/tags/v3.3.2.zip
+sha1sum v3.3.2.zip && echo ProvidedChecksum 
+unzip v3.3.2.zip
+```
+5. Déplacez le CRS et les règles dans le dossier modsecurity : 
+```
+mv coreruleset-3.3.2/crs-setup.conf.example /etc/modsecurity/crs-setup.conf
+mv coreruleset-3.3.2/rules/ /etc/modsecurity/
+```
+6. Aller dans le fichier `/etc/apache2/mods-enabled/security2.conf` et ajouter les lignes : 
+```
+IncludeOptional /etc/modsecurity/*.conf
+Include /etc/modsecurity/rules/*.conf
+```
+La première ligne est peut-être déjà présente. 
+7. Relancer Apache : 
+```
+service apache2 reload
+```
+
 
 Pour la CSP nous avons utilisé dans le fichier index.php du site b2b la balise `<meta>` qui va décrire une règle CSP : 
 ```html
