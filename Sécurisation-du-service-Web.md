@@ -1,6 +1,7 @@
 # Identification des risques
 
 - Injection SQL
+- Défacement
 - Attaque de type "Man in the middle" (récolte de données)
 - Mots de passes trop simples à deviner
 - Vulnérabilité logicielle au sein des packets
@@ -46,11 +47,24 @@ Relancez ensuite le service apache avec la commande `service apache2 reload`.
 
 ## Eviter les attaques XSS
 
-Une attaque XSS (Cross Site Scripting) est effectuée par un hacker en lançant un script du coté du client pour interférer avec son accès au site web. Elles permet de récupérer le login d'un utilisateur du site et gagner accès à tous ce à quoi cet utilisateur avait accès (vol de données, modification de configurations, etc.). La personne attaquant cherche un point d'entrée où elle peut faire passer du texte qui sera ensuite affiché/employé sur le site. Elle utilisera la balise HTML `<script>` pour faire exécuter son script malveillant.
+Une attaque XSS (Cross Site Scripting) est effectuée par un hacker en lançant un script du coté du client pour interférer avec son accès au site web. Elles permet de récupérer le login d'un utilisateur du site et gagner accès à tous ce à quoi cet utilisateur avait accès (vol de données, modification de configurations, etc.). La personne attaquant cherche un point d'entrée où elle peut faire passer du texte qui sera ensuite affiché sur le site. Elle utilisera la balise HTML `<script>` pour faire exécuter son script malveillant.
 
 Les attaques XSS sont de trois types, chacun utilisant un type de point d'entrée différent : 
 - Reflected XSS, utilisant des paramètres d'url qui seront affichés comme point d'entrée.
 - Stored XSS, où l'attaquant envoie des données qui seront affichées plus tard. 
-- DOM-based XSS, lorsque l'attaquant envoie des données via un traitement coté client (par exemple un formulaire).
+- DOM-based XSS, lorsque l'attaquant envoie des données via un traitement coté client qui sera ensuite affiché (par exemple un formulaire).
+
+Plusieurs manières d'éviter les attaques XSS : 
+- Vérifier toutes les points d'entrées et vérifier les valeurs données (ex: vérifier les inputs d'un formulaire).
+- Utiliser un WAF (Web Application Firewall) qui peut bloquer des robots et autres activités suspectes pouvant indiquer une attaque.
+- Utiliser un CSP (Content Security Policy), un ensemble de règles pour limiter l'origine des ressources utilisées par le site web.
+
+
+
+Pour la CSP nous avons utilisé dans le fichier index.php du site b2b la balise `<meta>` qui va décrire une règle CSP : 
+```html
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; ">
+```
+Cette CSP indique que seules les ressources venant du site sont utilisées, notamment les scripts. 
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
