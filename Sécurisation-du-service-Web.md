@@ -97,6 +97,7 @@ La première ligne est peut-être déjà présente.
 ```
 service apache2 reload
 ```
+Si vous rencontrez un problème lors du reload d'apache et que le terminale affiche `AH00526: Syntax error on line 845 of /etc/modsecurity/crs/crs-setup.conf`, allez à nouveau dans le fichier `/etc/apache2/mods-enabled/security2.conf` et mettez la ligne `IncludeOptional /usr/share/modsecurity-crs/*.load` en commentaire (ajouter un # devant).
 
 <br><br>
 Pour la CSP nous avons utilisé dans le fichier index.php du site b2b la balise `<meta>` qui va décrire une règle CSP : 
