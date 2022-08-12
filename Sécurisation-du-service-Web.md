@@ -23,6 +23,8 @@
 
 ## HTTPS 
 
+..........
+
 ## Politique sur les mots de passes
 
 Des mots de passes complexes sont indispensable pour garantir la sécurité de nos installations (serveur web et autres). Des règles concernant les mots de passes doivent êtres établies pour empêcher quelqu'un de les trouver facilement. On peut adopter plusieurs règles concernant : 
@@ -34,6 +36,8 @@ Des mots de passes complexes sont indispensable pour garantir la sécurité de n
 - La mise en place d'un processus à suivre en cas de vol ou perte de mot de passe
 
 ## Bloquer les ports non utilisés du serveur web
+
+........
 
 ## Désactiver la signature du serveur web
 
