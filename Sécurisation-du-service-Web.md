@@ -21,17 +21,6 @@
 
 # Choix des contre-mesures et justification.
 
-## HTTPS 
-
-..........
-
-1. Installer Snapdragon et vérifier la version : 
-```
-apt-get install snaps
-
-```
-
-
 ## Politique sur les mots de passes
 
 Des mots de passes complexes sont indispensable pour garantir la sécurité de nos installations (serveur web et autres). Des règles concernant les mots de passes doivent êtres établies pour empêcher quelqu'un de les trouver facilement. On peut adopter plusieurs règles concernant : 
@@ -134,5 +123,23 @@ Au niveau des utilisateurs on a :
 - Un utilisateur avec les droits de INSERT sur la table PRODUCT de notre base de données.
 
 Le nombre d'utilisateurs et leurs droits dépend évidement des accès à la base de données depuis le site web. 
+
+## HTTPS 
+Nous allons suivre le tutoriel de [digitalocean](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-20-04-fr) pour installer certbot. Un logiciel logiciel permettant d'obtenir un certificat SSL "Let's encrypt" et qui se chargera d'automatiser au maximum le processus.
+
+1. Installer certbot et python-certbot-apache : 
+```
+apt install certbot python3-certbot-apache
+```
+
+2. Activez le plugin apache de certbot. Il modifiera la configuration apache et la rechargera à chaque fois que c'est nécessaire : 
+```
+certbot --apache
+```
+Vous allez suite à cela devoir donner une adresse mail valide. Elle sera utilisée pour envoyer des notifications de renouvellement et des alertes de sécurité. Vous allez ensuite lire (si vous avez le courage) et accepter les conditions d'utilisations. On vous demande ensuite si vous voulez partager votre adresse mail à la "Electric Frontier Foundation". Vous pouvez accepter ou refuser.
+
+Certbot ira chercher dans les fichiers utilisés pour le Virtual host les différents domaines disponibles. Vous pouvez sélectionner les noms de domaines voulus ou si vous voulez tous les sélectionner laissez le champ vide et appuyez sur enter.
+
+Après un petit temps d'attente certbot vous demandera si vous voulez rediriger le traffic HTTP sur vos sites vers HTTPS. Le plus pratique est d'accepter.
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
