@@ -16,4 +16,7 @@
 
 # Choix des contre-mesures et justification.
 
+## Sécurisation de samba
+Voyons quelques points de la configuration `smb.conf` qui permettent d'améliorer la sécurité
+
 # Identification des risques résiduels (non-couverts par des contre-mesures)
