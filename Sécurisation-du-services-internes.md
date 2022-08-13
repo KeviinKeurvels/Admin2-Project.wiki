@@ -84,4 +84,11 @@ Nous avons mount les partages sur les ordis comme suit : user1 sur ordi1, user2 
 
 La mise en place d'un pare-feu est conseillé pour bloquer les ports non utilisés par Samba. Les ports utilisés par Samba sont : 137/UDP, 138/UDP, 139/TCP et 445/TCP.
 
+## Limiter l'accès à la base de donnée à l'administrateur et aux sites web.
+
+Nous devons limiter l'accès à la base de données à un administrateur et aux sites web utilisant l'utilisant, et cela de manière sécurisée. Dans le fichier `etc/mysql/mysql.conf.d/mysqld.cnf` on peut indiquer quelles hôtes ont accès à la base de donnée. De base l'accès est restreint à l'IP 127.0.0.1, le localhost. Ça tombe bien, la base de donnée se trouve sur le serveur web. 
+
+Nous avons mis en place deux utilisateur pour la base de donnée (en plus de root) : user et user2. Ces deux utilisateurs sont utilisé par le site b2b pour accéder à la DB. Le premier à uniquement la permission de SELECT sur la table PRODUCT et le second uniquement la permission de INSERT sur cette même table.
+
+
 # Identification des risques résiduels (non-couverts par des contre-mesures)
