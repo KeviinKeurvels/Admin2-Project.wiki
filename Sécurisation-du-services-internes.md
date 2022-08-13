@@ -92,7 +92,31 @@ Nous avons mis en place deux utilisateur pour la base de donnée : user et user2
 
 ## Mise en place d'un pare-feu
 
+## Mise en place de Fail2ban
 
+Fail2ban est un logiciel analysant les logs à la recherche de comportement douteux (trop d'erreurs de mots de passes, recherche de vulnérabilités, etc.). Il mettra en place des règles de pare-feu pour bannir des adresses ip suspectes. Nous allons mettre en place Fail2ban sur tous les serveurs internes dans le cas ou la menace viendrait de l'intérieur. 
+
+Il faudrait également mettre en place Fail2ban sur le routeur du réseau pour bloquer les attaques venant de l'extérieur mais dans le cas de ce projet on va le mettre sur le VPS qui est le point d'entrée de tout le traffic extérieur. Ce point concerne la [sécurisation prototype](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Sécurisation).
+
+Sur chacun des serveurs (web, mail, samba, soa_priv, soa_pub, resolver, forwarder) : 
+```
+apt-get install fail2ban
+```
+Lancez ensuite fail2ban et vérifiez son statut : 
+```
+service fail2ban start
+service fail2ban status
+```
+
+Il est possible qu'un message d'erreur de type `[13632]: ERROR   Failed during configuration: Have not found any log file for sshd jail` apparaisse. Cela signifie qu'il manque un fichier de log, il faut le créer. Cherchez dans le fichier `/etc/fail2ban/jail.conf` le "jail" correspondant, le service qu'il surveille (ici sshd). Regardez le logpath et créez le fichier de log. 
+
+Si le logpath indique une variable, celle-ci se trouve dans `etc/fail2ban/paths-common.conf`. Vous pouvez la trouver facilement avec : 
+```
+cat /etc/fail2ban/paths-common.conf | grep <NOM-VARIABLE>
+```
+Dans le cas où cette variable pointe vers une autre, recommencez jusqu'à avoir un path de log et créez le.
+
+Fail2ban possède une configuration de base qu'il est possible de modifier si on a besoin de quelque chose de très spécifique.
 
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
