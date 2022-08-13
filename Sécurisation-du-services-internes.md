@@ -94,7 +94,7 @@ Nous avons mis en place deux utilisateur pour la base de donnée : user et user2
 
 ## Mise en place de Fail2ban
 
-Fail2ban est un logiciel analysant les logs à la recherche de comportement douteux (trop d'erreurs de mots de passes, recherche de vulnérabilités, etc.). Il mettra en place des règles de pare-feu pour bannir des adresses ip suspectes. Nous allons mettre en place Fail2ban sur tous les serveurs internes dans le cas ou la menace viendrait de l'intérieur. 
+Fail2ban est un logiciel anti ados et anti brute force analysant les logs à la recherche de comportement douteux (trop d'erreurs de mots de passes, recherche de vulnérabilités, etc.). Il mettra en place des règles de pare-feu pour bannir des adresses ip suspectes. Nous allons mettre en place Fail2ban sur tous les serveurs internes dans le cas ou la menace viendrait de l'intérieur. 
 
 Il faudrait également mettre en place Fail2ban sur le routeur du réseau pour bloquer les attaques venant de l'extérieur mais dans le cas de ce projet on va le mettre sur le VPS qui est le point d'entrée de tout le traffic extérieur. Ce point concerne la [sécurisation prototype](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Sécurisation).
 
