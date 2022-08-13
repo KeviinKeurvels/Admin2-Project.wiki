@@ -90,5 +90,9 @@ Nous devons limiter l'accès à la base de données à un administrateur et aux 
 
 Nous avons mis en place deux utilisateur pour la base de donnée : user et user2. Ces deux utilisateurs sont utilisé par le site b2b pour accéder à la DB. Le premier à uniquement la permission de SELECT sur la table PRODUCT et le second uniquement la permission de INSERT sur cette même table.
 
+## Mise en place d'un pare-feu
+
+
+
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
