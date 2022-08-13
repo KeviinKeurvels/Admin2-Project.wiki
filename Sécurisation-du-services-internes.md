@@ -5,6 +5,7 @@
 - Déni de service (DOS/DDOS)
 - Accès non autorisé à la base de données 
 - Injection SQL
+- Attaques visant des vulnérabilités logicielles
 
 # Contre-mesures contrant les risques identifiés
 
@@ -120,3 +121,11 @@ Fail2ban possède une configuration de base qu'il est possible de modifier si on
 
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
+
+Touts les risques cités ont étés couvertes par des mesures vues plus haut. Cependant ces mesures ne sont pas sans failles ou 100% efficaces. Parmi les mesures qu'on aurait pu encore mettre en place : 
+
+## Proxy web / HTPP
+Serveur parmi lequel les requêtes http transitent (intérieur vers extérieur et vice-versa dans le cas d'un proxy reverse). Il permets de : 
+- filtrer les requêtes
+- utiliser dans les requêtes l'IP du proxy plutôt que du la machine à l'origine de la requête
+
