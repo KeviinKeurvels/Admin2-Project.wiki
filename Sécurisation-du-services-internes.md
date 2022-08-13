@@ -14,6 +14,7 @@
 - Pare-feu, bloquage des ports non utilisés par les services.
 - Fail2ban 
 - Sécurisation de Samba (limiter les utilisateurs ayant accès, droits spécifiques sur les partages, ...)
+- Mise en place de DNSSEC
 
 # Choix des contre-mesures et justification.
 
