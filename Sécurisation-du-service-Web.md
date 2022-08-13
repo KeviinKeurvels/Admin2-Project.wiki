@@ -25,6 +25,13 @@
 
 ..........
 
+1. Installer Snapdragon et vérifier la version : 
+```
+apt-get install snaps
+
+```
+
+
 ## Politique sur les mots de passes
 
 Des mots de passes complexes sont indispensable pour garantir la sécurité de nos installations (serveur web et autres). Des règles concernant les mots de passes doivent êtres établies pour empêcher quelqu'un de les trouver facilement. On peut adopter plusieurs règles concernant : 
