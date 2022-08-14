@@ -5,7 +5,7 @@
 - Attaque de type "Man in the middle" (récolte de données)
 - Mots de passes trop simples à deviner
 - Vulnérabilité logicielle au sein des packets
-- XSS : Cross site scripting -> similaire aux injections SQL mais pour des lancement de script coté serveur web. Permets de récupérer des données ou exécuter des scripts malicieux.
+- XSS : Cross site scripting -> similaire aux injections SQL mais pour des lancement de script coté client. Permets de récupérer des données ou exécuter des scripts malicieux.
 
 
 - Risques physiques / hardware -> accès facile à la machine
