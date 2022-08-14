@@ -108,7 +108,7 @@ Pour protéger les serveurs d'attaques internes on va installer des pare-feu qui
 
 En revanche, les autres serveur sont atteints depuis l'intérieur avec leurs adresses privées. Pour chacun d'eux : 
 
-- Installez ufw et activez le : 
+1. Installez ufw et activez le : 
 ```
 apt-get install ufw
 
@@ -116,14 +116,24 @@ ufw enable
 ```
 Si vous recevez des messages d'erreurs contenant `Permission denied (you must be root)` quittez le container et rejoignez le avec `docker exec -ti --privileged <CONTAINER> /bin/bash`. Vous pouvez aussi régler le problème en utilisant le paramètre `--privileged` dans le `docker run` au lancement du container.
 
-- Autorisez les différents services en fonction des serveurs. Vous pouvez voir la liste des services dans le fichier `/etc/services`.
+2. Autorisez les différents services en fonction des serveurs. ufw ira directement voir la liste des services dans le fichier `/etc/services` et activera les ports correspondants. `ufw allow` autorise le traffic entrant et `ufw allow out` autorise le traffic sortant.
 ```
-
+ufw allow <SERVICE>
+ufw allow out <SERVICE>
 ```
    Services en fonction des serveurs : 
-   - web : http (80), https (443)
-   - 
-
+   - web : http, https
+   - mail : smtp, pop3, imap2, maps, pop3s, submissions
+   - samba : netbios-ns, netbios-dgm, netbios-ssn
+   - soa_priv, resolver, forwarder : domain
+On peut voir l'ensemble de règles mises en place avec : 
+```
+ufw status verbose
+```
+3. Relancez ufw : 
+```
+ufw reload
+```
 
 
 ## Mise en place de Fail2ban
