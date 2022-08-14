@@ -104,16 +104,6 @@ Vu qu'il n'y a pas de switch dans notre réseau interne on pourrait mettre en pl
 
 
 
-
-Pour chaque serveur : 
-- Installer ufw et lancez le : 
-```
-apt-get install ufw
-
-ufw enable
-```
-
-
 ## Mise en place de Fail2ban
 
 Fail2ban est un logiciel anti ados et anti brute force analysant les logs à la recherche de comportement douteux (trop d'erreurs de mots de passes, recherche de vulnérabilités, etc.). Il mettra en place des règles de pare-feu pour bannir des adresses ip suspectes. Nous allons mettre en place Fail2ban sur tous les serveurs internes dans le cas ou la menace viendrait de l'intérieur. 
