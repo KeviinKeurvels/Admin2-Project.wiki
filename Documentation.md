@@ -1,6 +1,6 @@
 
 # Maintenance
-Voyons comment mettre à jour et configurer un VPS vierge. Nous abordons ici toutes les étapes dans le cas où le VPS possède une distribution Ubuntu.
+Voyons comment mettre à jour et configurer un VPS vierge.
 
 
 ## Mise à jour des packets
@@ -168,7 +168,7 @@ docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/confi
 docker run -d -t -p 3500:3500 --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba --network woodytoys_network --name samba samba
 ```
 ```
-docker run -d -t -p 80:80  --network woodytoys_network --name web apache2
+docker run -d -t -p 80:80 -p 443:443 --network woodytoys_network --name web apache2
 ```
 ```
 docker run -d -t -p 25:25 -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993  --network woodytoys_network --name mail mail
@@ -273,9 +273,9 @@ dovecot
 Concernant l'ajout d'utilisateurs pour mail (coté serveur et coté client) référez-vous à la [documentation du service mail](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation-du-service-Mail).
 
 ### Pour le serveur web :
-- On ajoute la configuration d'Apache `apache2.conf` dans `/etc/apache2`. On doit y modifier l'adresse IP du tps utilisé.
+- On ajoute la configuration d'Apache `apache2.conf` dans `/etc/apache2`. On doit y modifier l'adresse IP du vps utilisé.
 - On ajoute les fichiers de configuration pour le virtual hosting dans `/etc/apache2/sites-available`. On doit dans chacun modifier le nom de domaine utilisé. Remplacez `l1-3.ephec-ti.be` par votre nom de domaine.
-- On ajoute dans `/var/www/html` un répertoire par site web et on supprime le fichier `index.html` présent de base.. Ces répertoires contient les fichiers html du site correspondant. Ajoutez les fichier `index.php` pour b2b et `index.html` pour www. 
+- On ajoute dans `/var/www/html` un répertoire par site web et on supprime le fichier `index.html` présent de base.. Ces répertoires contient les fichiers html du site correspondant. Ajoutez les fichier `index.php` et `dbadd.php` pour b2b et `index.html` pour www. 
 - Ajoutez un directory de log par site dans les logs `/var/log/apache2`. Chacun doit prendre le nom du site (ex : www pour www.nomdedomaine.com).
 - Activez chacun des sites avec la commande `a2ensite`. Donnez à la commande un fichier se trouvant dans le répertoire `/etc/apache2/sites-available`.
 ```
@@ -285,7 +285,7 @@ a2ensite b2b-l1-3.conf
 
 - Lancez ensuite le service Apache2 avec :
 ```
-apache2ctl start
+service apache2 start
 ```
 - Installer PHP et vérifier qu'il est bien installé :
  ```
@@ -298,8 +298,9 @@ apt-get install mysql-server -y
 apt-get install php-mysql -y
 ```
 
-- Connectez-vous à la console MySQL : 
+- Lancez MySQL onnectez-vous à la console MySQL : 
  ```
+ service mysql start
  mysql
 ```
 Si vous recevez un message :
