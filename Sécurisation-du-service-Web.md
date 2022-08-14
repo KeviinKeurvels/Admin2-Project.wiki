@@ -83,8 +83,8 @@ unzip v3.3.2.zip
 ```
 5. Déplacez le CRS et les règles dans le dossier modsecurity : 
 ```
-mv coreruleset-3.3.2/crs-setup.conf.example /etc/modsecurity/crs-setup.conf
-mv coreruleset-3.3.2/rules/ /etc/modsecurity/
+cp coreruleset-3.3.2/crs-setup.conf.example /etc/modsecurity/crs-setup.conf
+cp -r coreruleset-3.3.2/rules/ /etc/modsecurity/
 ```
 6. Aller dans le fichier `/etc/apache2/mods-enabled/security2.conf` et ajouter les lignes : 
 ```
