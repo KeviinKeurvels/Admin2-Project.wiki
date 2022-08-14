@@ -13,12 +13,18 @@ Ils ont organisés de la manière suivante :
 
 ## Procédure pour mettre à jour le(s) logiciel(s) serveur
 
-On mets a jour  le conteneur, postfix et dovecot en utilisant `apt update`. Le paramètre -y dans les commandes permets d'ignorer la confirmation demandée.
+On mets a jour  le conteneur, postfix et dovecot en utilisant `apt update` pour chercher les mises à jour et `apt upgrade` pour les installer. Cette mise à jour doit s'effectuer avec des droits root.
 ```
-apt update
-apt update -y postfix
-apt update -y dovecot
+apt-get update
+apt-get upgrade 
 ```
+
+Si vous souhaitez mettre à jour un des deux services, postfix ou dovecot, utilisez : 
+```
+apt-get upgrade postfix
+apt-get upgrade dovecot
+```
+
 
 
 ## Procédure en cas d'ajout d'un nouvel utilisateur
