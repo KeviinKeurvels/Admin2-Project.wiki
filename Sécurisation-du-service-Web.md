@@ -140,6 +140,18 @@ Vous allez suite à cela devoir donner une adresse mail valide. Elle sera utilis
 
 Certbot ira chercher dans les fichiers utilisés pour le Virtual host les différents domaines disponibles. Vous pouvez sélectionner les noms de domaines voulus ou si vous voulez tous les sélectionner laissez le champ vide et appuyez sur enter.
 
-Après un petit temps d'attente certbot vous demandera si vous voulez rediriger le traffic HTTP sur vos sites vers HTTPS. Le plus pratique est d'accepter.
+Après un petit temps d'attente certbot vous confirme la mise en place de HTTPS pour vos domaines. Vérifier en allant sur les sites en utilisant HTTPS.
+
+<br>
+
+Les certificats Let's Encrypt ne durent que 90 jours. Cependant Certbot a mis en place un script `/etc/cron.d` qui va se lancer deux fois par jour. Ce script automatise le renouvellement du certificat SSL.
+
+Pour vérifier le fonctionnement de ce renouvellement automatique on peut taper les commandes suivantes : 
+```
+systemctl status certbot.timer
+certbot renew --dry-run
+```
+
+Le premier affiche si le renouvellement est activé et quand il se relancera. La deuxième simule un renouvellement de certificat.
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
