@@ -153,25 +153,25 @@ sudo systemctl restart NetworkManager
 
 On va ensuite lancer les différents containers. Les premiers utilisent des bid mounts et la plupart de leurs fichiers de configurations sont installés. Il faudra éventuellement les modifier pour qu'ils correspondent au VPS. D'autre n'utilisent pas de bind mounts. Pour ces derniers il faudra y placer les fichiers de configurations à la main.
 ```
-docker run -d -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_soa_publique/bind,target=/etc/bind  --network woodytoys_network --name soa_pub soa_pub
+docker run -d -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_soa_publique/bind,target=/etc/bind  --network woodytoys_network --privileged --name soa_pub soa_pub
 ``` 
 ```
-docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_soa_prive/bind,target=/etc/bind --network woodytoys_network --name soa_priv soa_priv
+docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_soa_prive/bind,target=/etc/bind --network woodytoys_network --privileged --name soa_priv soa_priv
 ```
 ```
-docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_forwarder/bind,target=/etc/bind --network woodytoys_network --name forwarder forwarder
+docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_forwarder/bind,target=/etc/bind --network woodytoys_network --privileged --name forwarder forwarder
 ```
 ```
-docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_resolver/bind,target=/etc/bind --network woodytoys_network --name resolver resolver
+docker run -d  --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_resolver/bind,target=/etc/bind --network woodytoys_network --privileged --name resolver resolver
 ```
 ```
-docker run -d -t -p 3500:3500 --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba --network woodytoys_network --name samba samba
+docker run -d -t -p --mount type=bind,source=/home/<UTILISATEUR>/Admin2-Project/config_samba/etc/samba,target=/etc/samba --network woodytoys_network --privileged --name samba samba
 ```
 ```
 docker run -d -t -p 80:80 -p 443:443 --network woodytoys_network --name web apache2
 ```
 ```
-docker run -d -t -p 25:25 -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993  --network woodytoys_network --name mail mail
+docker run -d -t -p 25:25 -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993  --network woodytoys_network --privileged --name mail mail
 ```
 À l'intérieur du container mail on installe tous ce dont on a besoin et qu'on a pas pu faire avec le Dockerfile (voir plus haut) :
 ```
