@@ -94,6 +94,24 @@ Nous avons mis en place deux utilisateur pour la base de donnée : user et user2
 
 ## Mise en place d'un pare-feu
 
+Dans un réseau réel, un pare-feu doit se trouver à un emplacement stratégique. Le placer sur le routeur entre notre réseau privé et internet permets de protéger notre réseau depuis l'extérieur. Pour filtrer le traffic à l'intérieur du réseau il faudrait le mettre sur le/les switch(s) du réseau privé vu que tout le traffic interne y passe.  
+
+Pour ce projet ce n'est pas possible (pas de routeur et switch). Nous allons donc mettre en place un pare-feu directement sur le VPS vu que tout le traffic depuis ou vers l'extérieur passe par lui.  [Nous abordons ce point dans la sécurisation prototype](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Sécurisation). 
+
+Vu qu'il n'y a pas de switch dans notre réseau interne on pourrait mettre en place un pare-feu sur chacun des serveurs. Mais ça ne sert en fait à rien dans notre cas de vouloir bloquer des ports vu que nous décidons lors d'un `docker run` quels ports seront mappés. On décide déjà quels ports seront ouverts.
+
+
+
+
+Pour chaque serveur : 
+- Installer ufw et lancez le : 
+```
+apt-get install ufw
+
+ufw enable
+```
+
+
 ## Mise en place de Fail2ban
 
 Fail2ban est un logiciel anti ados et anti brute force analysant les logs à la recherche de comportement douteux (trop d'erreurs de mots de passes, recherche de vulnérabilités, etc.). Il mettra en place des règles de pare-feu pour bannir des adresses ip suspectes. Nous allons mettre en place Fail2ban sur tous les serveurs internes dans le cas ou la menace viendrait de l'intérieur. 
