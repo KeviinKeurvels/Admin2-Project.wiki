@@ -13,11 +13,13 @@
 # Contre-mesures contrant les risques identifiés
 - HTTPS
 - Politique sur les mots de passes
-- Proxy web ?
+- Proxy web / proxy web reverse
 - Limiter les services et paquets / désactiver les modules non utilisés ? -> limiter les possibles vulnérabilitées
 - Mise à jour fréquente des packets / installation de patches contre les vulnérabilités 
 - Bloquer les ports/points d'accès non utilisés
 - Désactiver la signature du serveur web 
+- Mise en place d'un WAF détectant les injections SQL et attaques XXS
+- Mettre en place un CSP
 
 # Choix des contre-mesures et justification.
 
@@ -31,9 +33,7 @@ Des mots de passes complexes sont indispensable pour garantir la sécurité de n
 - L'utilisations de logiciels calculant la robustesse de des mots de passes 
 - La mise en place d'un processus à suivre en cas de vol ou perte de mot de passe
 
-## Bloquer les ports non utilisés du serveur web
 
-........
 
 ## Désactiver la signature du serveur web
 
@@ -155,3 +155,5 @@ certbot renew --dry-run
 Le premier affiche si le renouvellement est activé et quand il se relancera. La deuxième simule un renouvellement de certificat.
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
+
+Tous les risques cités ont été abordé par une ou plusieurs solutions. Mais ces solutions ne sont pas fiables à 100% et il existe surement d'autres risques qui n'ont pas été abordés. On aurait pu également désactiver les ports non utilisés sur le serveur web ou bien même un proxy web reverse.
