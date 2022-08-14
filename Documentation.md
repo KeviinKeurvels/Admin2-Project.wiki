@@ -94,9 +94,7 @@ Alexandre a utilisé des bind mounts pour ses containers Docker. Kevin n'a pas u
 
 
 ## Gestion des utilisateurs
-mail -> utilisateurs unix
-samba -> utilisateurs samba
-(Voir les utilisateurs utilisés pour chaque service. Sont ils communs ?)
+On utilisera des utilisateurs samba pour le serveur samba. Pour les postes client (et donc mail) on utilisera des utilisateurs UNIX. On a des utilisateurs de même noms car pour accéder à samba depuis les postes clients on utilise des utilisateurs UNIX. Nous seront l'utilisation de utilisateurs plus en détail dans les explications concernant les différents services.
 
 ## Ajustement des différents services
 Il faut ajuster les différentes configurations au nouveau VPS et si besoin aux nouveaux besoins du projet. Tout se trouve dans les différentes maintenances. Celles des services DNS, web et mail sont disponible dans les différentes parties documentation du wiki. Chaque documentation explique l'organisation des fichiers et les étapes à suivre pour modifier les configurations et ajouter des utilisateurs des ces services.
