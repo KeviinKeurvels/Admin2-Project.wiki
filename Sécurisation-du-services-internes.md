@@ -123,7 +123,7 @@ ufw allow out <SERVICE>
 ```
    Services en fonction des serveurs : 
    - web : http, https
-   - mail : smtp, pop3, imap2, maps, pop3s, submissions
+   - mail : smtp, pop3, imap2, imaps, pop3s, submissions
    - samba : netbios-ns, netbios-dgm, netbios-ssn
    - soa_priv, resolver, forwarder : domain
 On peut voir l'ensemble de règles mises en place avec : 
