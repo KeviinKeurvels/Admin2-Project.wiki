@@ -98,9 +98,31 @@ Nous avons mis en place deux utilisateur pour la base de donnée : user et user2
 
 Dans un réseau réel, un pare-feu doit se trouver à un emplacement stratégique. Le placer sur le routeur entre notre réseau privé et internet permets de protéger notre réseau depuis l'extérieur. Pour filtrer le traffic à l'intérieur du réseau il faudrait le mettre sur le/les switch(s) du réseau privé vu que tout le traffic interne y passe.  
 
-Pour ce projet ce n'est pas possible (pas de routeur et switch). Nous allons donc mettre en place un pare-feu directement sur le VPS vu que tout le traffic depuis ou vers l'extérieur passe par lui.  [Nous abordons ce point dans la sécurisation prototype](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Sécurisation). 
+Pour ce projet ce n'est pas possible (pas de routeur et switch). Vu qu'il n'y a pas de switch dans notre réseau interne on pourrait mettre en place un pare-feu sur chacun des serveurs. Même chose pour l'absence de routeur. On se dit qu'on doit mettre un pare-feu sur le VPS directement.  
 
-Vu qu'il n'y a pas de switch dans notre réseau interne on pourrait mettre en place un pare-feu sur chacun des serveurs. Mais ça ne sert en fait à rien dans notre cas de vouloir bloquer des ports vu que nous décidons lors d'un `docker run` quels ports seront mappés. On décide déjà quels ports seront ouverts.
+Mettre un pare-feu sur le VPS pour bloquer certains traffic en fonction des ports ne sert à rien à notre sécurité réseau vu que nous décidons lors d'un `docker run` quels ports seront mappés, c'est-à-dire quels ports seront ouverts. Lorsque nous mettons un pare-feu directement sur le VPS ([voir sécurisation prototype](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Sécurisation)) c'est uniquement pour protéger le VPS lui-même. Il faudra alors laisser ouvert les différents ports utilisés par les containers docker ([voir documentation prototype](https://github.com/KeviinKeurvels/Admin2-Project/wiki/Documentation)).
+
+<br> 
+
+Pour protéger les serveurs d'attaques internes on va installer des pare-feu qui bloquent les ports non utilisés. Pour le serveur web, les postes client l'atteignent depuis l'adresse IP publique. On revient donc au point d'au dessus, pas besoin de bloquer les ports.
+
+En revanche, les autres serveur sont atteints depuis l'intérieur avec leurs adresses privées. Pour chacun d'eux : 
+
+- Installez ufw et activez le : 
+```
+apt-get install ufw
+
+ufw enable
+```
+Si vous recevez des messages d'erreurs contenant `Permission denied (you must be root)` quittez le container et rejoignez le avec `docker exec -ti --privileged <CONTAINER> /bin/bash`. Vous pouvez aussi régler le problème en utilisant le paramètre `--privileged` dans le `docker run` au lancement du container.
+
+- Autorisez les différents services en fonction des serveurs. Vous pouvez voir la liste des services dans le fichier `/etc/services`.
+```
+
+```
+   Services en fonction des serveurs : 
+   - web : http (80), https (443)
+   - 
 
 
 
