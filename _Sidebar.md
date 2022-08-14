@@ -1,5 +1,6 @@
 * [[Schéma WoodyToys]]
 * [[Utilisation de Docker dans notre projet]]
+* [[Organisation du groupe]]
 
 # Service DNS
 * [[Analyse service DNS]]
