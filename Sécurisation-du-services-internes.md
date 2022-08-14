@@ -6,6 +6,7 @@
 - Accès non autorisé à la base de données 
 - Injection SQL
 - Attaques visant des vulnérabilités logicielles
+- Mots de passes trop faciles à deviner
 
 # Contre-mesures contrant les risques identifiés
 
@@ -15,6 +16,7 @@
 - Fail2ban 
 - Sécurisation de Samba (limiter les utilisateurs ayant accès, droits spécifiques sur les partages, ...)
 - Mise en place de DNSSEC
+- Politique sur les mots de passes
 
 # Choix des contre-mesures et justification.
 
@@ -137,6 +139,18 @@ cat /etc/fail2ban/paths-common.conf | grep <NOM-VARIABLE>
 Dans le cas où cette variable pointe vers une autre, recommencez jusqu'à avoir un path de log et créez le.
 
 Fail2ban possède une configuration de base qu'il est possible de modifier si on a besoin de quelque chose de très spécifique.
+
+
+## Politique sur les mots de passes
+
+Des mots de passes complexes sont indispensable pour garantir la sécurité de nos installations (serveur web et autres). Des règles concernant les mots de passes doivent êtres établies pour empêcher quelqu'un de les trouver facilement. On peut adopter plusieurs règles concernant : 
+- La longueur du mot de passe
+- Leur complexité
+- L'interdiction d'utiliser des mots de tous les jours, des suites logiques de numéros, etc. Des mots de passes pouvant se trouver dans des bibliothèques de mots de passes.
+- La fréquence à laquelle changer ces mots de passes
+- L'utilisations de logiciels calculant la robustesse de des mots de passes 
+- La mise en place d'un processus à suivre en cas de vol ou perte de mot de passe
+
 
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
