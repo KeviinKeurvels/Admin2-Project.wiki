@@ -130,3 +130,6 @@ Serveur parmi lequel les requêtes http transitent (intérieur vers extérieur e
 - filtrer les requêtes
 - utiliser dans les requêtes l'IP du proxy plutôt que du la machine à l'origine de la requête
 
+## DNSSEC 
+DNSSEC permets l'utilisation d'une signature cryptographique qui prouve que la réponse d'une requête DNS est authentique et vient du bon serveur de noms et pas d'une autre machine essayant de renvoyer une réponse malicieuse.
+
