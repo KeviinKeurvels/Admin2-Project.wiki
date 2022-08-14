@@ -202,10 +202,17 @@ sudo apt upgrade
 
 En se connectant aux containers avec `docker exec` on se trouve directement connecté à l'utilisateur root. Ce n'est pas sécurisé du tout. Suivez ces étapes pour chaque container pour changer ça : 
 
-- Ajoutez un mot de passe  au user root :
+- Créez un nouvel utilisateur admin et donnez lui un mot de passe : 
 ```
-passwd root
+adduserr admin
 ```
+
+- Ajoutez admin dans le groupe sudo, de cette manière admin fera partie des suckers, il aura des droits root en utilisant `sudo` devant ses commandes  : 
+```
+usermod -aG sudo admin
+```
+- Désactivez la connexion à root en allant dans le fichier `/etc/passwd` et en remplaçant la ligne `root:x:0:0:root:/root:/bin/bash`en `root:x:0:0:root:/root:/sbin/nologin`
+
 
 <b>Trouver moyen de changer d'utilisateur par défaut !
 
