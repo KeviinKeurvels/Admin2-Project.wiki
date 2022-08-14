@@ -11,8 +11,6 @@
 
 # Contre-mesures mises en place
 
-## Mise en place d'un pare-feu (Rédigé par Alexandre)
-
 
 
 Liste des contre-mesures réellement mises en place sur les VPS et leur configuration (Fail2Ban, Firewall etc.) + état des lieux de leur fonctionnement.  
