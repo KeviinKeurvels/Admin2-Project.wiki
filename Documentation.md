@@ -394,8 +394,7 @@ Vous pourrez ensuite accéder aux répertoires samba en vous connectant avec l'u
 | 14 |University Information Technology Services - Knowledge base |18 Juin 2019| 12 Aout 2022 | Find a user's UID or GID in Unix|https://kb.iu.edu/d/adwf| 
 | 15 |Communauté : Jordamn| 26 Octobre 2013| 12 Aout 2022 | How to list groups with gid in redhat? |https://unix.stackexchange.com/questions/97657/how-to-list-groups-with-gid-in-redhat | 
 | 16 |Communauté : Nux|2 Mai 2024| 12 Aout 2022 | How to delete a user & its home folder safely?|https://askubuntu.com/questions/459365/how-to-delete-a-user-its-home-folder-safely | 
-| 17 |GeeksForGeeks - 
-iamabhijha|6 Décembre 2021| 12 Aout 2022 | How to Install PHP on Linux? |https://www.geeksforgeeks.org/how-to-install-php-on-linux/ | 
+| 17 |GeeksForGeeks - iamabhijha|6 Décembre 2021| 12 Aout 2022 | How to Install PHP on Linux? |https://www.geeksforgeeks.org/how-to-install-php-on-linux/ | 
 | 18 |MySQL|26 Juillet 2022| 12 Aout 2022 | MySQL Documentation - A Quick Guide to Using the MySQL APT Repository|https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/ | 
 | 19 |DigitalOcean - Mark Drake| 26 Avril 2019| 12 Aout 2022 | Comment installer MySQL sur Ubuntu 18.04|https://www.digitalocean.com/community/tutorials/comment-installer-mysql-sur-ubuntu-18-04-fr | 
 | 20 |Liquid Web - Ronald Caldwell|10 Aout 2022| 12 Aout 2022 | Create a MySQL Database on Linux via Command Line|https://www.liquidweb.com/kb/create-a-mysql-database-on-linux-via-command-line/ | 
