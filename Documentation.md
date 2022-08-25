@@ -47,7 +47,7 @@ IdentityFile <PATH_CLÉ_PRIVÉE>
 ```
 Nous ne sommes alors plus obligé de taper l'utilisateur à chaque fois qu'on se connecte au VPS.
 
-Après avoir mis en place les connections par clés nécessaires il est fortement conseillé de désactiver l'authentification par mot de passe. Pour cela il faut aller dans le fichier .ssh/config et de mettre transformer ``PasswordAuthentification yes`` à la place de ``PasswordAuthentification no``.
+Après avoir mis en place les connections par clés nécessaires il est fortement conseillé de désactiver l'authentification par mot de passe. Pour cela il faut aller dans le fichier .ssh/config et mettre ``PasswordAuthentification yes`` à la place de ``PasswordAuthentification no`` et de décommander la ligne.
 
 ## Installation de Docker
 Nous allons suivre le tutoriel de [hostinger.fr](https://www.hostinger.fr/tutoriels/installer-docker-sur-ubuntu)[1].
