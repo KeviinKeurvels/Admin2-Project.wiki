@@ -1,6 +1,6 @@
 # Organisation des configurations 
 
-Les fichiers de configuration du service mail se trouvent [ici](https://github.com/KeviinKeurvels/Admin2-Project/tree/secondeSess/configuration_mail)(exemple avec une adresse mail commerciaux et secrétaire). 
+Les fichiers de configuration du service mail se trouvent [ici](https://github.com/KeviinKeurvels/Admin2-Project/tree/secondeSess/configuration_mail/fichiersUser)(exemple avec une adresse mail commerciaux et secrétaire). 
 
 Ils ont organisés de la manière suivante : 
 
