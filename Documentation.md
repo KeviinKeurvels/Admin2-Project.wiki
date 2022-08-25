@@ -373,7 +373,6 @@ Pour le gid utilisez : `id -G <USER-NAME>` ou `getent group`.
 
 Vous pourrez ensuite accéder aux répertoires samba en vous connectant avec l'utilisateur correspondant.
 
-(lancement des dns (named -f &), Mount Samba, création de nouveaux utilisateurs, ...)
 
 # Bibliographie
 | N°  | Auteur | Date de rédaction | Date de consultation | Titre | Lien | 
