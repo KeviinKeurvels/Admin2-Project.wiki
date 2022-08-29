@@ -215,7 +215,7 @@ usermod -aG sudo admin
 <b>Trouver moyen de changer d'utilisateur par défaut !
 
 ### Pour le SOA publique :
-- modifier le fichier ``named.con``f pour donner à la zone le bon nom.
+- modifier le fichier ``named.conf`` pour donner à la zone le bon nom.
 - modifier le fichier ``db.l1-3.ephec-ti.be`` pour que les RR correspondent au réseau.
 - créer directory de log : ``/var/log/named``, les fichiers se créeront tout seul à l'interieur.
 
