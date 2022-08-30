@@ -135,7 +135,7 @@ Attention : Nous allons faire écouter un des containers sur le port 53 du VPS o
 sudo systemctl disable systemd-resolved
 sudo systemctl stop systemd-resolved
 ```
-On mets ensuite la ligne suivante dans  ``[main]`` section of your ``/etc/NetworkManager/NetworkManager.conf`` :
+On mets ensuite la ligne suivante dans  la section ``[main]`` de ``/etc/NetworkManager/NetworkManager.conf`` :
 ```
 dns=default
 ```
